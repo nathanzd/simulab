@@ -1,0 +1,38 @@
+# Normalizacao de fim de linha
+# O conteudo do produto e lido por um parser de Markdown; CRLF quebra a
+# contagem de linhas e suja o diff. Forcar LF em tudo que o Git trata como texto.
+* text=auto eol=lf
+
+# Arquivos que DEVEM ter LF (conteudo, codigo, config)
+*.md          text eol=lf
+*.json        text eol=lf
+*.js          text eol=lf
+*.mjs         text eol=lf
+*.ts          text eol=lf
+*.tsx         text eol=lf
+*.py          text eol=lf
+*.yml         text eol=lf
+*.yaml        text eol=lf
+*.svg         text eol=lf
+*.css         text eol=lf
+*.html        text eol=lf
+*.sh          text eol=lf
+Dockerfile    text eol=lf
+*.toml        text eol=lf
+*.ini         text eol=lf
+*.txt         text eol=lf
+.env.example text eol=lf
+
+# Binarios -- nunca converter
+*.png         binary
+*.jpg         binary
+*.jpeg        binary
+*.gif         binary
+*.webp        binary
+*.ico         binary
+*.pdf         binary
+*.woff        binary
+*.woff2       binary
+*.ttf         binary
+*.zip         binary
+*.gz          binary
