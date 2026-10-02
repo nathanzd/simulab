@@ -1,0 +1,43 @@
+{
+  "title": "AWS Certified Cloud Practitioner - Simulado de Exemplo",
+  "certifier": "AWS",
+  "certification": "Cloud Practitioner",
+  "examCode": "CLF-C02",
+  "recommendedMinutes": 90,
+  "passThreshold": 70,
+  "passDescription": "70% (46 acertos de 65 questoes)",
+  "domains": [
+    { "name": "Cloud Concepts", "weight": 26 },
+    { "name": "Security and Compliance", "weight": 25 },
+    { "name": "Cloud Technology and Services", "weight": 34 },
+    { "name": "Billing, Pricing and Support", "weight": 15 }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "domain": "Cloud Concepts",
+      "text": "Qual das opcoes descreve melhor a responsabilidade do modelo de responsabilidade compartilhada (shared responsibility model) quanto a seguranca do HOSTS e do sistema operacional convidado, em instancias EC2?",
+      "options": [
+        { "key": "A", "text": "Responsabilidade exclusiva da AWS" },
+        { "key": "B", "text": "Responsabilidade exclusiva do cliente" },
+        { "key": "C", "text": "Responsabilidade compartilhada entre AWS e cliente" },
+        { "key": "D", "text": "Nenhuma das partes e responsavel" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "No EC2, o hypervisor e o hardware fisico sao da AWS, mas o SO convidado, os hosts e as aplicacoes sao do cliente. Por isso o modelo e compartilhado."
+    },
+    {
+      "id": 2,
+      "domain": "Cloud Technology and Services",
+      "text": "Qual servico AWS oferece armazenamento de objetos escalavel e de baixa latencia para conteudo estatico, como imagens e videos?",
+      "options": [
+        { "key": "A", "text": "Amazon S3" },
+        { "key": "B", "text": "Amazon EC2" },
+        { "key": "C", "text": "Amazon RDS" },
+        { "key": "D", "text": "AWS Lambda" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "O Amazon S3 e o servico de armazenamento de objetos. EC2 e computacao, RDS e banco relacional e Lambda e funcao serverless."
+    }
+  ]
+}

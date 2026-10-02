@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://localhost/schema/simulado.schema.json",
+  "title": "Simulado AWS",
+  "description": "Schema do JSON usado para criar/traduzir simulados deste sistema. Clientes podem validar com ferramentas JSON-Schema.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["questions"],
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Titulo curto e descritivo, ex.: 'AWS Certified Cloud Practitioner - Simulado de Exemplo'."
+    },
+    "certifier": {
+      "type": "string",
+      "description": "Nome da certificadora (ex.: AWS, Microsoft, ITIL). Sem acento e aceito de qualquer forma; o servidor normaliza."
+    },
+    "certification": {
+      "type": "string",
+      "description": "Nome da certificacao, ex.: 'Cloud Practitioner' ou 'ITIL 4 Foundation'."
+    },
+    "examCode": {
+      "type": "string",
+      "description": "Codigo da prova, ex.: 'CLF-C02' ou 'AZ-900'. Opcional."
+    },
+    "recommendedMinutes": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Tempo recomendado em minutos para a prova."
+    },
+    "passThreshold": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Percentual de acertos necessario para aprovacao. Opcional."
+    },
+    "passDescription": {
+      "type": "string",
+      "description": "Texto curto explicando a regra de aprovacao. Opcional."
+    },
+    "domains": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          { "type": "string" },
+          {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string" },
+              "weight": { "type": "number", "minimum": 0 }
+            }
+          }
+        ]
+      },
+      "description": "Dominios/areas de conhecimento (opcional; tbm inferido das questoes)."
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["text", "options", "correctAnswer"],
+        "properties": {
+          "text": { "type": "string", "description": "Enunciado da questao." },
+          "id": { "type": ["integer", "string"], "description": "Numero opcional da questao." },
+          "domain": { "type": "string", "description": "Dominio da questao (opcional)." },
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "oneOf": [
+                { "type": "string", "description": "Texto da alternativa; chave atribuida na ordem." },
+                {
+                  "type": "object",
+                  "required": ["key", "text"],
+                  "properties": {
+                    "key": { "type": "string", "minLength": 1 },
+                    "text": { "type": "string" }
+                  }
+                }
+              ]
+            }
+          },
+          "correctAnswer": {
+            "type": "string",
+            "description": "Chave (letra) da alternativa correta, ex.: 'A'. Aceita tambem 'answer'/'resposta' como campos alternativos."
+          },
+          "explanation": {
+            "type": "string",
+            "description": "Explicacao da resposta (opcional; aceita tbm 'explicacao'/'comentario')."
+          }
+        }
+      }
+    }
+  }
+}

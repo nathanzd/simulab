@@ -1,0 +1,13 @@
+{
+  "name": "simulab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Simulab — simulados de certificacao (AWS, Microsoft, ITIL e mais) com timer, correcao, pontuacao e revisao.",
+  "scripts": {
+    "start": "node server.js",
+    "convert": "node scripts/convert-md-to-json.js",
+    "audit": "node scripts/audit-simulado.mjs",
+    "test": "node --test"
+  }
+}

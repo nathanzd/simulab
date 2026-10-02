@@ -1,0 +1,1655 @@
+{
+  "id": "Simulados_AWS_SAA/Simulado_03",
+  "title": "AWS Certified Solutions Architect - Simulado 03 (SAA-C03)",
+  "examCode": "SAA-C03",
+  "sourceFile": "Simulados_AWS_SAA/Simulado_03.md",
+  "totalQuestions": 65,
+  "recommendedMinutes": 130,
+  "passThreshold": 72,
+  "passDescription": "720/1000 (pontuacao escalada) - aproximadamente 72% de acertos",
+  "domains": [
+    {
+      "name": "Design Secure Architectures",
+      "weight": 30
+    },
+    {
+      "name": "Design Resilient Architectures",
+      "weight": 26
+    },
+    {
+      "name": "Design High-Performing Architectures",
+      "weight": 24
+    },
+    {
+      "name": "Design Cost-Optimized Architectures",
+      "weight": 20
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "domain": "Design Secure Architectures",
+      "text": "Uma empresa tem 3.000 instancias EC2 e 40 contas AWS, e o time de seguranca quer deteccao continua de comportamento malicioso, como mineracao de criptomoeda e comunicacao com servidores de comando e controle, sem instalar agente nas maquinas e sem coletar logs de aplicacao. Qual servico atende?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O Amazon GuardDuty, que analisa CloudTrail, VPC Flow Logs e logs de DNS de forma continua"
+        },
+        {
+          "key": "B",
+          "text": "O Amazon Inspector, que varre as instancias em busca de vulnerabilidades conhecidas"
+        },
+        {
+          "key": "C",
+          "text": "O AWS Security Hub, que agrega os achados dos demais servicos de seguranca da conta"
+        },
+        {
+          "key": "D",
+          "text": "O AWS Config, que avalia a configuracao dos recursos contra regras definidas pela empresa"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "A correta e (A). O GuardDuty detecta ameaca sem agente, analisando eventos de gerenciamento do CloudTrail, registros de fluxo da VPC e consultas de DNS. (B) o Inspector procura vulnerabilidades, nao padroes de C2 ou mineracao. (D) o Config avalia configuracao, nao comportamento malicioso. (C) o Security Hub agrega achados de outros servicos, mas nao faz a deteccao sozinho."
+    },
+    {
+      "id": 2,
+      "domain": "Design Secure Architectures",
+      "text": "O time de seguranca recebe todos os dias um finding do GuardDuty de reconhecimento de porta para um scanner de vulnerabilidade interno que roda legitimamente as 2h da manha a partir de um IP conhecido. O requisito e parar o ruido sem reduzir a cobertura de deteccao e sem desligar o servico. O que fazer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Desabilitar o detector do GuardDuty nas contas afetadas e reabilitar quando o scan terminar"
+        },
+        {
+          "key": "B",
+          "text": "Criar um filtro no GuardDuty que casa com o padrao do scanner e definir a acao de arquivar o achado"
+        },
+        {
+          "key": "C",
+          "text": "Enviar os achados para o Security Hub e marcar todos como suprimidos manualmente"
+        },
+        {
+          "key": "D",
+          "text": "Trocar o GuardDuty pelo Amazon Inspector, que nao gera achados de reconhecimento de porta"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "A correta e (B). Um filtro do GuardDuty casa o padrao do scanner conhecido e arquiva o achado automaticamente, mantendo a deteccao ligada para o resto do ambiente. (A) desligar o detector abre um ponto cego. (D) trocar pelo Inspector elimina a deteccao de ameaca de rede. (C) suprimir tudo no Security Hub nao evita o ruido na origem e ainda esconde achados reais."
+    },
+    {
+      "id": 3,
+      "domain": "Design Secure Architectures",
+      "text": "Uma seguradora armazena 80 TB de documentos em buckets S3 e precisa descobrir quais objetos contem CPF, cartao de credito e dados de saude, alem de receber um alerta quando um novo objeto sensivel for gravado. O time ja usa o GuardDuty nas contas. Qual servico atende?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O AWS Config, que grava a linha do tempo das mudancas de configuracao ocorridas em cada objeto S3"
+        },
+        {
+          "key": "B",
+          "text": "O GuardDuty, que inspeciona o conteudo dos objetos e classifica os dados sensiveis neles"
+        },
+        {
+          "key": "C",
+          "text": "O Amazon Macie, que descobre e classifica dados sensiveis nos buckets com aprendizado de maquina"
+        },
+        {
+          "key": "D",
+          "text": "O Amazon Inspector, que avalia os buckets S3 contra a lista de vulnerabilidades conhecidas"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "A correta e (C). O Macie usa aprendizado de maquina e identificadores gerenciados para encontrar e classificar PII em objetos S3 e alertar novos achados. (B) o GuardDuty detecta atividade suspeita, mas nao classifica dados pessoais no conteudo. (A) o Config registra mudancas de configuracao do bucket. (D) o Inspector avalia vulnerabilidade de workload, nao conteudo de PII."
+    },
+    {
+      "id": 4,
+      "domain": "Design Secure Architectures",
+      "text": "Um banco usa um formato proprio de numero de conta, com 14 digitos e um prefixo fixo, em 60 contas da organizacao. A exigencia e identificar esses numeros em 400 buckets e centralizar os achados de todas as contas em uma conta de seguranca. Qual configuracao atende?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Usar o Inspector para varrer os buckets e publicar os relatorios em um topico SNS central"
+        },
+        {
+          "key": "B",
+          "text": "Criar uma regra do AWS Config que verifica o nome do objeto e envia o resultado por e-mail"
+        },
+        {
+          "key": "C",
+          "text": "Ativar o GuardDuty em todas as contas e criar uma lista de IPs confiaveis com o prefixo do banco"
+        },
+        {
+          "key": "D",
+          "text": "Habilitar o Macie com identificador personalizado e uma conta administradora delegada"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "A correta e (D). O Macie aceita identificadores personalizados para formatos proprios e, com uma conta administradora delegada, centraliza os achados das 60 contas. (C) o GuardDuty nao le o conteudo para achar o numero de conta. (B) o Config verifica a configuracao do recurso, nao o dado interno. (A) o Inspector nao classifica dados sensiveis em bucket."
+    },
+    {
+      "id": 5,
+      "domain": "Design Secure Architectures",
+      "text": "Uma empresa faz o build de 250 imagens por semana, publica no Amazon ECR e roda as cargas em 400 instancias EC2 e 90 funcoes Lambda. O time precisa de varredura continua de vulnerabilidades nas imagens, nas instancias e nas funcoes, com priorizacao pelo contexto de rede e exposicao. Qual servico atende?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O Amazon Inspector, com varredura de imagens no ECR, de instancias EC2 e de funcoes Lambda"
+        },
+        {
+          "key": "B",
+          "text": "O AWS Config, com regras gerenciadas de CVE aplicadas aos repositorios e as instancias"
+        },
+        {
+          "key": "C",
+          "text": "O Amazon GuardDuty, com a protecao de runtime habilitada em todas as contas da organizacao"
+        },
+        {
+          "key": "D",
+          "text": "O AWS Trusted Advisor, que lista as vulnerabilidades conhecidas por categoria de servico"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "A correta e (A). O Inspector v2 cobre imagens no ECR, instancias EC2 via SSM e funcoes Lambda, com pontuacao por exposicao e rede. (C) o GuardDuty detecta comportamento, nao CVE de pacote. (B) o Config nao tem base de vulnerabilidades. (D) o Trusted Advisor da recomendacoes gerais de custo e limites e nao varre CVE."
+    },
+    {
+      "id": 6,
+      "domain": "Design Secure Architectures",
+      "text": "A organizacao tem 70 contas e tres equipes recebem achados separados do GuardDuty, do Inspector e do Macie. A diretoria quer um painel unico com todos os achados, um escore de conformidade do CIS e a habilitacao automatica em contas novas. O que implanta?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Um dashboard do CloudWatch que consolida as metricas publicadas por cada servico de seguranca"
+        },
+        {
+          "key": "B",
+          "text": "O Security Hub com conta administradora delegada, padroes habilitados e auto-enable nas contas novas"
+        },
+        {
+          "key": "C",
+          "text": "O Amazon Detective com um grafo que mostra a postura de seguranca de todas as contas juntas"
+        },
+        {
+          "key": "D",
+          "text": "Um agregador do AWS Config que reune a configuracao dos recursos e calcula o escore de risco"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "A correta e (B). O Security Hub recebe achados do GuardDuty, Inspector e Macie em formato comum, aplica padroes como o CIS e habilita contas novas automaticamente pela conta administradora. (A) o CloudWatch mostra metricas, nao findings. (D) o Config mede configuracao, nao postura de seguranca agregada. (C) o Detective investiga um incidente, nao e painel de postura."
+    },
+    {
+      "id": 7,
+      "domain": "Design Secure Architectures",
+      "text": "Apos um finding de credencial de instancia exposta, o time precisa reconstruir o caminho do invasor: quais roles ele assumiu, quais buckets acessou e de quais IPs veio, cruzando CloudTrail, Flow Logs e DNS em uma linha do tempo visual. Qual servico usar?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O AWS Security Hub, que agrega os findings de varias fontes em um formato comum"
+        },
+        {
+          "key": "B",
+          "text": "O Amazon GuardDuty, que gera os findings e permite filtrar por severidade e por tipo"
+        },
+        {
+          "key": "C",
+          "text": "O Amazon Detective, que monta um grafo de comportamento e linha do tempo das entidades"
+        },
+        {
+          "key": "D",
+          "text": "O AWS CloudTrail, que guarda o evento individual sem correlacionar as entidades envolvidas"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "A correta e (C). O Detective correlaciona CloudTrail, VPC Flow Logs e DNS e exibe grafo e linha do tempo das entidades envolvidas, o que reconstroi o caminho do atacante. (B) o GuardDuty so emite o achado, sem a correlacao visual. (A) o Security Hub agrega e prioriza, mas nao investiga o grafo. (D) o CloudTrail guarda eventos isolados, sem montar o grafo."
+    },
+    {
+      "id": 8,
+      "domain": "Design Secure Architectures",
+      "text": "Um time quer que todo achado de alta severidade do Security Hub sobre um bucket S3 sem criptografia dispare, sem intervencao humana, uma funcao que aplica a criptografia padrao e registra a acao. Qual desenho atende?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Uma regra do AWS Config que detecta o bucket e chama o SNS para um operador corrigir"
+        },
+        {
+          "key": "B",
+          "text": "Uma subscricao de e-mail no topico do Security Hub que o time atende no horario comercial"
+        },
+        {
+          "key": "C",
+          "text": "Um alarme do CloudWatch na metrica do GuardDuty que executa um runbook do Systems Manager"
+        },
+        {
+          "key": "D",
+          "text": "Uma regra do EventBridge filtrada pelo achado do Security Hub que invoca o remediador"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "A correta e (D). Uma regra do EventBridge com filtro no formato ASFF do Security Hub dispara a funcao Lambda que corrige o bucket e registra a acao. (A) o encaminhamento por SNS depende de um operador agir. (C) rodar runbook a partir da metrica do GuardDuty nao parte do achado do Security Hub. (B) e-mail tambem depende de acao humana e nao e automatico."
+    },
+    {
+      "id": 9,
+      "domain": "Design Secure Architectures",
+      "text": "Depois de 2.000 objetos sumirem de um bucket, a investigacao olhou o CloudTrail e so encontrou eventos de gerenciamento, como CreateBucket e PutBucketPolicy, sem registro de quem chamou DeleteObject. O trail existia e cobria todas as regioes. Qual a causa?",
+      "options": [
+        {
+          "key": "A",
+          "text": "As chamadas de objeto do S3 sao data events, que precisam ser habilitados explicitamente no trail"
+        },
+        {
+          "key": "B",
+          "text": "O CloudTrail nao registra acoes do S3 e exige o Amazon Macie para ver operacoes de objeto"
+        },
+        {
+          "key": "C",
+          "text": "O bucket tem o Object Lock habilitado, o que impede o CloudTrail de gravar as exclusoes"
+        },
+        {
+          "key": "D",
+          "text": "Os eventos de objeto ficam so no AWS Config, que grava a configuracao de cada objeto no bucket"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "A correta e (A). O CloudTrail grava por padrao os eventos de gerenciamento; as operacoes de objeto do S3 sao data events e precisam ser habilitadas no trail para aparecer. (B) o Macie classifica dados e nao registra chamadas de API. (C) o Object Lock impede a exclusao, nao a gravacao do log. (D) o Config registra configuracao do recurso, nao a chamada DeleteObject."
+    },
+    {
+      "id": 10,
+      "domain": "Design Secure Architectures",
+      "text": "Uma empresa com 55 contas membros e tres regioes ativas precisa que todos os eventos de API cheguem a um unico bucket imutavel da conta de log, inclusive eventos de novas contas criadas depois. Qual recurso entrega isso com o menor esforco de administracao?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O AWS Config habilitado em todas as contas, com agregacao automatica dos eventos de API"
+        },
+        {
+          "key": "B",
+          "text": "Um trail de organizacao no Organizations, entregando para um bucket central em todas as regioes"
+        },
+        {
+          "key": "C",
+          "text": "Um trail por conta, em cada regiao, com envio manual para um bucket compartilhado na conta raiz"
+        },
+        {
+          "key": "D",
+          "text": "O CloudTrail Insights habilitado em cada conta, gravando os eventos anomalos em um bucket"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "A correta e (B). O trail de organizacao cobre automaticamente todas as contas membro, inclusive as criadas depois, e entrega os eventos multi-regiao em um bucket central. (C) trail por conta com envio manual gera trabalho e pontos de falha. (D) o CloudTrail Insights destaca anomalias, mas nao substitui o trail completo. (A) o Config nao registra chamadas de API como o trail faz."
+    },
+    {
+      "id": 11,
+      "domain": "Design Secure Architectures",
+      "text": "O regulador exige prova de que os logs de auditoria nao foram alterados, e a propria equipe de nuvem tem acesso administrativo as contas. O requisito e que nem um administrador consiga apagar ou editar os arquivos de log durante 7 anos. Qual combinacao atende?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Assinar os arquivos com uma chave do KMS e confiar no CloudTrail para impedir a exclusao"
+        },
+        {
+          "key": "B",
+          "text": "Concentrar os logs no bucket da conta de producao e habilitar versionamento com MFA Delete no bucket"
+        },
+        {
+          "key": "C",
+          "text": "Gravar os logs em uma conta separada com politica que nega DeleteObject e usar validacao de arquivo"
+        },
+        {
+          "key": "D",
+          "text": "Exportar os logs para o Security Hub e configurar retencao de 7 anos no armazenamento do servico"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "A correta e (C). A validacao de arquivo gera digest para provar integridade, e gravar em conta separada com politica que nega DeleteObject impede a exclusao ate por admin da conta de origem. (B) o admin da producao ainda consegue apagar. (A) o KMS assina, mas nao impede a exclusao. (D) o Security Hub guarda achados, nao os logs de auditoria."
+    },
+    {
+      "id": 12,
+      "domain": "Design Secure Architectures",
+      "text": "A politica exige que 300 volumes EBS estejam criptografados. O time quer ser avisado quando um volume novo nascer sem criptografia e que a correcao seja aplicada automaticamente, com a acao registrada para auditoria. Qual servico resolve?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O CloudTrail, que registra a criacao do volume e notifica o time por um topico SNS"
+        },
+        {
+          "key": "B",
+          "text": "O Amazon Inspector, que reporta o volume sem criptografia na proxima varredura agendada"
+        },
+        {
+          "key": "C",
+          "text": "O GuardDuty, que gera um finding de criptografia ausente e permite remedia-lo no painel"
+        },
+        {
+          "key": "D",
+          "text": "O AWS Config com uma regra de criptografia e a remediacao automatica via SSM Automation"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "A correta e (D). Uma regra do AWS Config detecta o volume sem criptografia e dispara a remediacao automatica por SSM Automation, registrando a execucao. (B) o Inspector reporta CVE e nao criptografia. (A) o CloudTrail registra a criacao, mas nao avalia nem corrige. (C) o GuardDuty nao gera achado de criptografia ausente."
+    },
+    {
+      "id": 13,
+      "domain": "Design Secure Architectures",
+      "text": "Antes de fechar um contrato com um cliente do setor financeiro, o time de seguranca precisa obter o relatorio SOC 2 da AWS, o certificado PCI DSS e aceitar os termos de confidencialidade diretamente no console. Qual recurso fornece essa documentacao?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O AWS Artifact, que disponibiliza relatorios de auditoria e acordos de conformidade"
+        },
+        {
+          "key": "B",
+          "text": "O AWS Trusted Advisor, que lista os controles de conformidade atendidos por servico"
+        },
+        {
+          "key": "C",
+          "text": "O Security Hub, que gera o relatorio de auditoria a partir dos achados de conformidade"
+        },
+        {
+          "key": "D",
+          "text": "O AWS Config, que emite o certificado de conformidade da conta apos a avaliacao"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "A correta e (A). O AWS Artifact e o portal que entrega relatorios de auditoria da AWS, como SOC e PCI, e permite aceitar os acordos de conformidade no console. (B) o Trusted Advisor da recomendacoes de arquitetura e custo. (D) o Config avalia recursos da conta, nao emite certificado da AWS. (C) o Security Hub agrega achados de seguranca, sem a documentacao de auditoria."
+    },
+    {
+      "id": 14,
+      "domain": "Design Secure Architectures",
+      "text": "A organizacao exige que nenhuma conta membro desative o CloudTrail, o GuardDuty ou o Config, e que nenhuma carga seja criada fora das regioes eu-west-1 e eu-central-1, por residencia de dados. Onde aplicar esse bloqueio de forma que nem o administrador da conta consiga burlar?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Em um permission set do IAM Identity Center com a restricao de sessao curta"
+        },
+        {
+          "key": "B",
+          "text": "Em uma SCP na raiz da organizacao que nega as acoes e as regioes fora da lista"
+        },
+        {
+          "key": "C",
+          "text": "Em uma IAM policy anexada ao usuario administrador de cada conta membro"
+        },
+        {
+          "key": "D",
+          "text": "Em uma regra do AWS Config que corrige os recursos criados na regiao errada"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "A correta e (B). A SCP e o unico controle que o administrador de uma conta membro nao consegue remover, e por isso garante o bloqueio mesmo contra quem tem admin local. (C) a IAM policy do proprio admin seria removivel por ele. (A) o permission set controla a sessao federada, nao as acoes de administracao locais. (D) o Config detecta e remedia, mas nao impede a criacao na regiao errada antes da acao."
+    },
+    {
+      "id": 15,
+      "domain": "Design Secure Architectures",
+      "text": "Uma empresa vai colocar 30 novas contas em producao em 3 meses e quer um ambiente com log central, acesso federado e baseline de seguranca aplicados de forma repetivel, sem montar o pipeline do zero em cada conta. Qual servico usar?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O AWS Service Catalog com um portfolio de produtos aprovados por departamento"
+        },
+        {
+          "key": "B",
+          "text": "O AWS CloudFormation StackSets com templates mantidos por conta nos repositorios"
+        },
+        {
+          "key": "C",
+          "text": "O AWS Control Tower, com Account Factory e os guardrails preventivos e detectivos"
+        },
+        {
+          "key": "D",
+          "text": "O AWS Organizations com uma SCP unica que padroniza todas as contas novas"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "A correta e (C). O Control Tower monta a landing zone com Organizations, IAM Identity Center e CloudTrail central, e a Account Factory cria contas novas ja com os guardrails aplicados. (D) a SCP sozinha nao cria baseline de log nem acesso federado. (B) StackSets aplica templates, mas nao entrega a governanca de contas. (A) o Service Catalog publica produtos, sem o baseline de seguranca."
+    },
+    {
+      "id": 16,
+      "domain": "Design Secure Architectures",
+      "text": "A conta A e dona de uma chave do KMS usada para criptografar dados de clientes, e a conta B precisa descriptografar esses dados. A conta A quer que o time da conta B cuide das permissoes dos seus proprios usuarios, sem que a conta A edite a key policy a cada novo funcionario. Como configurar?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Desabilitar a key policy e confiar apenas nas IAM policies das duas contas envolvidas"
+        },
+        {
+          "key": "B",
+          "text": "Copiar o material da chave para a conta B e criar uma chave local com o mesmo alias"
+        },
+        {
+          "key": "C",
+          "text": "Dar kms:Decrypt a conta raiz da conta A e instruir a conta B a usar a mesma chave"
+        },
+        {
+          "key": "D",
+          "text": "Na key policy, delegar a conta B como principal e permitir kms:CreateGrant para o role dela"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "A correta e (D). A key policy e a base da autorizacao no KMS; delegar a conta B como principal e permitir CreateGrant deixa a propria conta B administrar os grants de seus usuarios. (C) dar Decrypt a conta A nao beneficia a conta B. (B) o material da chave nunca sai do KMS. (A) sem a key policy permitindo, a IAM policy isolada nao autoriza o uso da chave."
+    },
+    {
+      "id": 17,
+      "domain": "Design Secure Architectures",
+      "text": "Um bucket S3 usa SSE-KMS com uma chave da conta dona, e a conta de dados le o bucket entre contas. O time percebe que a conta de dados consegue listar o bucket, mas falha ao abrir o objeto com AccessDenied, mesmo com s3:GetObject liberado nas duas policies. Qual e a causa mais provavel?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Falta kms:Decrypt a conta de dados na key policy da chave que protege o bucket"
+        },
+        {
+          "key": "B",
+          "text": "A conta de dados precisa de s3:PutObject para que o S3 consiga ler o objeto criptografado"
+        },
+        {
+          "key": "C",
+          "text": "O bucket precisa desabilitar o SSE-KMS e usar SSE-S3 para permitir a leitura entre contas"
+        },
+        {
+          "key": "D",
+          "text": "O acesso entre contas do S3 nao aceita SSE-KMS, apenas criptografia gerenciada pela AWS"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "A correta e (A). Com SSE-KMS entre contas, o caller precisa tambem de kms:Decrypt na chave que protege o bucket, alem do s3:GetObject nas duas policies. (C) desligar a criptografia enfraquece a seguranca sem resolver a autorizacao. (B) PutObject nao tem relacao com a leitura. (D) o S3 aceita SSE-KMS em acesso entre contas normalmente."
+    },
+    {
+      "id": 18,
+      "domain": "Design Secure Architectures",
+      "text": "Uma lei exige que os dados pessoais de cidadaos europeus fiquem em repouso na regiao eu-central-1 e que as chaves usadas para criptografa-los tambem residam nessa regiao. A aplicacao roda em varias regioes e usa o KMS. O que garante a exigencia?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Criptografar no cliente com uma chave local e guardar a chave em um bucket na mesma conta"
+        },
+        {
+          "key": "B",
+          "text": "Criar a chave do KMS em eu-central-1 e configurar a criptografia apenas nessa regiao"
+        },
+        {
+          "key": "C",
+          "text": "Habilitar o KMS gerenciado pela AWS, que replica a chave automaticamente entre as regioes"
+        },
+        {
+          "key": "D",
+          "text": "Usar uma chave multi-region do KMS com a primaria em eu-central-1 e replicas nas demais"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "A correta e (B). As chaves do KMS sao regionais, entao criar a chave em eu-central-1 e criptografar so nessa regiao cumpre a exigencia de que dado e chave residam no mesmo pais. (D) a chave multi-region replicaria o material para fora da regiao, violando a lei. (C) nao ha replicacao automatica de chave gerenciada entre regioes. (A) guardar a chave em bucket nao garante a residencia exigida."
+    },
+    {
+      "id": 19,
+      "domain": "Design Secure Architectures",
+      "text": "Uma avaliacao de seguranca mostrou que um role de aplicacao tem a permissao iam:PassRole e iam:AttachRolePolicy sobre um role com permissao de administrador, permitindo que a aplicacao eleve o proprio privilegio. Qual correcao remove a escalacao mantendo a aplicacao funcionando?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ativar o GuardDuty na conta e esperar o finding de mudanca de permissao privilegiada"
+        },
+        {
+          "key": "B",
+          "text": "Anexar uma permissions boundary ampla que permita todas as acoes para o role da aplicacao"
+        },
+        {
+          "key": "C",
+          "text": "Restringir o PassRole ao ARN do role que a aplicacao realmente usa e remover o AttachRolePolicy"
+        },
+        {
+          "key": "D",
+          "text": "Reduzir a duracao maxima da sessao do role para 15 minutos em todas as contas da organizacao"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "A correta e (C). O excesso vem de PassRole amplo somado a AttachRolePolicy; restringir o PassRole ao ARN usado e remover a capacidade de anexar policy corta a escalacao. (D) a duracao da sessao nao impede a elevacao. (A) deteccao posterior nao evita o abuso. (B) uma boundary ampla nao restringe nada e ainda libera mais acoes."
+    },
+    {
+      "id": 20,
+      "domain": "Design Resilient Architectures",
+      "text": "Uma empresa com 120 recursos entre RDS, DynamoDB, EFS e EBS quer uma politica unica de backup definida por tag, com retencao de 35 dias para alguns recursos e envio para armazenamento frio apos 90 dias, alem de um cofre separado por ambiente. Qual servico usar?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O AWS Storage Gateway com um gateway em cada ambiente e snapshots agendados por gateway"
+        },
+        {
+          "key": "B",
+          "text": "O backup nativo de cada servico, com scripts proprios que copiam os dados para o S3 Glacier"
+        },
+        {
+          "key": "C",
+          "text": "O Amazon S3 com replicacao entre regioes e regras de ciclo de vida por classe de armazenamento"
+        },
+        {
+          "key": "D",
+          "text": "O AWS Backup, com planos por tag, ciclo de vida no cofre e cofres separados por ambiente"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "A correta e (D). O AWS Backup centraliza a politica por tag em servicos diferentes, aplica a retencao e o ciclo de vida ate o armazenamento frio dentro do cofre. (B) scripts proprios por servico multiplicam o esforco e nao tem catalogo unico. (C) o S3 cobre objetos e nao os volumes e bancos listados. (A) o Storage Gateway integra ambiente local e nuvem, sem orquestrar a politica."
+    },
+    {
+      "id": 21,
+      "domain": "Design Resilient Architectures",
+      "text": "O time de DR precisa que as copias de backup sobrevivam a exclusao acidental ou maliciosa mesmo na conta de producao, e que uma copia exista em outra conta e outra regiao. Qual combinacao atende?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O AWS Backup com copia entre contas e regioes e o Vault Lock em modo de conformidade"
+        },
+        {
+          "key": "B",
+          "text": "O AWS Backup com um cofre na conta de producao e o MFA Delete no bucket de destino"
+        },
+        {
+          "key": "C",
+          "text": "Um snapshot diario com retencao de 7 dias e uma politica de bucket que nega a exclusao"
+        },
+        {
+          "key": "D",
+          "text": "Backups locais na mesma conta e uma copia manual para o S3 com versionamento habilitado"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "A correta e (A). O Vault Lock em modo de conformidade impede a exclusao das copias nem pelo administrador da conta, e a copia cruzada entre contas e regioes sobrevive a perda de uma delas. (D) versionamento no S3 nao cobre os demais recursos nem a conta. (C) a politica de bucket nao cobre os cofres de backup. (B) o cofre na mesma conta de producao cai junto com ela."
+    },
+    {
+      "id": 22,
+      "domain": "Design Resilient Architectures",
+      "text": "Um RDS PostgreSQL sofreu uma corrupcao de dados hoje as 14h20. O backup automatico tem janela de retencao de 14 dias e a ultima transacao boa foi registrada as 14h05. A equipe quer restaurar o ponto mais recente sem incluir a corrupcao. Qual ponto de restauracao escolher?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O snapshot automatico mais recente gerado durante a janela de backup da madrugada"
+        },
+        {
+          "key": "B",
+          "text": "Um ponto imediatamente anterior as 14h20, dentro dos 14 dias cobertos pelo PITR"
+        },
+        {
+          "key": "C",
+          "text": "O inicio da janela de backup automatica de hoje, as 3h da madrugada"
+        },
+        {
+          "key": "D",
+          "text": "O snapshot manual mais antigo disponivel, por ser o mais consistente dos pontos"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "A correta e (B). O PITR do RDS permite restaurar para qualquer segundo dentro dos 14 dias de retencao, entao o ponto logo antes das 14h20 recupera tudo sem a corrupcao. (A) e (D) restauram o estado do snapshot, que nao corresponde a um horario arbitrario. (C) o inicio da janela de hoje descartaria as transacoes boas entre a madrugada e as 14h05."
+    },
+    {
+      "id": 23,
+      "domain": "Design Resilient Architectures",
+      "text": "Um volume EBS gp3 de 2 TB em producao inicia um snapshot. O time de operacoes quer saber se pode continuar gravando e lendo no volume enquanto o snapshot esta em andamento e qual o impacto esperado. Qual afirmacao descreve o comportamento?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O volume e desanexado automaticamente e so pode ser reanexado apos o termino do snapshot"
+        },
+        {
+          "key": "B",
+          "text": "A gravacao continua, mas o snapshot retrata o estado final do volume no momento em que termina"
+        },
+        {
+          "key": "C",
+          "text": "O volume segue disponivel, o snapshot e incremental e captura o estado no inicio da operacao"
+        },
+        {
+          "key": "D",
+          "text": "O volume fica somente leitura ate o snapshot terminar e volta a aceitar escrita depois"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "A correta e (C). O volume permanece disponivel durante o snapshot, que e incremental e registra o estado no inicio da operacao, enviando depois apenas os blocos alterados. (D) o EBS nao bloqueia a escrita durante o snapshot. (A) o volume nao e desanexado pela operacao. (B) o snapshot nao representa o estado final: ele fixa o inicio para manter a consistencia."
+    },
+    {
+      "id": 24,
+      "domain": "Design Resilient Architectures",
+      "text": "Um banco RDS MySQL de 1,5 TB precisa ser restaurado para uma instancia nova. A empresa pergunta quanto tempo levara e se a instancia original sera sobrescrita. Qual resposta e correta?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A restauracao cria uma instancia nova em poucos segundos, pois o snapshot e montado por referencia"
+        },
+        {
+          "key": "B",
+          "text": "A restauracao substitui a instancia original e o tempo e o mesmo do ultimo snapshot automatico"
+        },
+        {
+          "key": "C",
+          "text": "A restauracao sobrescreve a instancia original no lugar e leva poucos minutos por ser incremental"
+        },
+        {
+          "key": "D",
+          "text": "A restauracao cria uma instancia nova e o tempo depende do tamanho dos dados, sem sobrescrever a original"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "A correta e (D). A restauracao do RDS cria sempre uma instancia nova a partir do snapshot, e o tempo cresce com o volume de dados, podendo levar horas em 1,5 TB. (C) e (B) descrevem sobrescrita no lugar, que o RDS nao faz. (A) o snapshot nao e montado por referencia em segundos; ele e materializado no novo armazenamento."
+    },
+    {
+      "id": 25,
+      "domain": "Design Resilient Architectures",
+      "text": "Uma tabela DynamoDB sofreu um PutItem incorreto que sobrescreveu 8.000 itens as 10h. O time precisa voltar a tabela ao estado de 9h55 de hoje, mantendo a tabela original intacta para comparacao. Qual recurso atende?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Usar o point-in-time recovery, que restaura para uma tabela nova em ate 35 dias atras"
+        },
+        {
+          "key": "B",
+          "text": "Desabilitar o auto scaling da tabela e recriar os itens com um script de correcao em lote"
+        },
+        {
+          "key": "C",
+          "text": "Habilitar o DynamoDB Streams e reprocessar os eventos para desfazer as gravacoes incorretas"
+        },
+        {
+          "key": "D",
+          "text": "Restaurar um backup on-demand da tabela, que captura o estado mais recente conhecido dela"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "A correta e (A). O PITR do DynamoDB restaura a tabela para uma tabela nova em qualquer ponto dos ultimos 35 dias, preservando a original para comparacao. (D) o backup on-demand so devolve o estado do momento do backup. (C) streams registram mudancas, mas nao revertem a tabela sozinhos. (B) recriar itens por script nao garante recuperar o estado exato."
+    },
+    {
+      "id": 26,
+      "domain": "Design Resilient Architectures",
+      "text": "Uma tabela DynamoDB Global Tables tem replicas em us-east-1 e eu-west-1, e as duas regioes aceitam escrita. Dois usuarios gravam o mesmo item em regioes diferentes no mesmo segundo. Qual o comportamento de consistencia e resolucao de conflito?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O item de escrita e bloqueado ate as duas regioes concordarem, garantindo consistencia forte"
+        },
+        {
+          "key": "B",
+          "text": "A resolucao usa last writer wins e a convergencia e eventual, sem ordem global garantida"
+        },
+        {
+          "key": "C",
+          "text": "A regiao primaria decide o vencedor e as demais replicas apenas encaminham as escritas"
+        },
+        {
+          "key": "D",
+          "text": "A replicacao preserva a ordem exata das escritas e aplica a primeira gravacao recebida"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "A correta e (B). Global Tables e multi-master e replicacao assincrona: nao ha ordem global, e o conflito e resolvido por last writer wins com convergencia eventual. (D) nao existe ordenacao global das escritas entre regioes. (A) nao ha consistencia forte entre replicas. (C) nao ha uma regiao primaria que decide o vencedor, pois todas aceitam escrita."
+    },
+    {
+      "id": 27,
+      "domain": "Design Resilient Architectures",
+      "text": "Uma tabela DynamoDB provisionada tem trafego imprevisivel e sofre throttling quando uma AZ fica indisponivel e as particoes migram. O negocio nao tolera erro de leitura e o custo deve ser proporcional ao uso. Qual modo de capacidade adotar?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Manter o modo provisionado e aumentar a RCU e a WCU em 100% de folga permanente"
+        },
+        {
+          "key": "B",
+          "text": "Manter o modo provisionado e reduzir a tabela para uma unica particao de escrita"
+        },
+        {
+          "key": "C",
+          "text": "Mudar para o modo on-demand, que ajusta a capacidade automaticamente ao trafego real"
+        },
+        {
+          "key": "D",
+          "text": "Habilitar o modo provisionado com auto scaling reagindo a metrica a cada 5 minutos"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "A correta e (C). O modo on-demand ajusta a capacidade por requisicao e reage na hora a picos e a perda de uma AZ, sem provisionar folga permanente. (A) dobrar a capacidade provisionada cobra ocioso e ainda pode faltar. (B) uma particao unica limita o throughput. (D) o auto scaling do modo provisionado reage com atraso, o que causa throttling em eventos subitos."
+    },
+    {
+      "id": 28,
+      "domain": "Design Resilient Architectures",
+      "text": "Uma aplicacao usa cache-aside com Redis na frente do banco de precos. Quando um preco muda no banco, o dashboard continua mostrando o valor antigo por horas, mesmo com o dado novo gravado. Qual e a causa e a correcao?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O TTL da chave esta configurado como 0, o que faz o Redis reter o valor inicial para toda leitura"
+        },
+        {
+          "key": "B",
+          "text": "O dashboard usa a replica de leitura do Redis, que recebe a atualizacao com atraso fixo"
+        },
+        {
+          "key": "C",
+          "text": "O Redis esta no modo cluster e por isso ignora as gravacoes feitas no banco relacional"
+        },
+        {
+          "key": "D",
+          "text": "A aplicacao nao invalida nem atualiza a chave do cache na gravacao, entao so corrige apos o TTL"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "A correta e (D). No cache-aside a aplicacao e responsavel por invalidar ou atualizar a chave populada; sem isso, a leitura devolve o valor antigo ate o TTL expirar. (C) o modo cluster nao impede a atualizacao do banco. (B) replica de cache tem atraso de milissegundos, nao de horas. (A) TTL de 0 normalmente significa sem expiracao, o que agrava o dado velho, nao o explica."
+    },
+    {
+      "id": 29,
+      "domain": "Design Resilient Architectures",
+      "text": "O catalogo de produtos de um e-commerce tem 200 mudancas por hora e milhoes de leituras. O time quer reduzir a carga no banco sem servir preco desatualizado por mais de 1 minuto. Qual estrategia atende?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cache com TTL de 60 segundos e invalidacao explicita da chave na gravacao do produto"
+        },
+        {
+          "key": "B",
+          "text": "Replicar o banco em tres regioes e direcionar as leituras para a replica mais proxima do usuario"
+        },
+        {
+          "key": "C",
+          "text": "Cache sem TTL, aquecido uma vez por dia, com o banco como fonte da verdade nas leituras"
+        },
+        {
+          "key": "D",
+          "text": "Aumentar a memoria do banco relacional e remover o cache para evitar inconsistencia"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "A correta e (A). TTL curto limita a janela de dado velho e a invalidacao explicita na gravacao torna a mudanca visivel na hora, reduzindo a carga do banco. (C) cache diario serve informacao desatualizada a maior parte do dia. (B) replica de banco nao e cache e nao evita leituras repetidas. (D) tirar o cache joga toda a carga no banco e nao atende ao requisito de frescor."
+    },
+    {
+      "id": 30,
+      "domain": "Design Resilient Architectures",
+      "text": "Dentro de uma regiao, uma AZ fica indisponivel. A arquitetura usa RDS Multi-AZ, um ALB com destino em duas AZs e um endpoint S3. O time quer saber o que a AWS promove automaticamente e o que exige acao. Qual descricao e correta?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O S3 perde a disponibilidade dos objetos armazenados na AZ afetada ate ela voltar a operar"
+        },
+        {
+          "key": "B",
+          "text": "O RDS Multi-AZ promove a standby em outra AZ e o S3 segue disponivel por ser replicado entre AZs"
+        },
+        {
+          "key": "C",
+          "text": "O ALB para de atender na regiao inteira porque depende de todas as AZs configuradas no balanceador"
+        },
+        {
+          "key": "D",
+          "text": "O RDS Multi-AZ perde os dados da AZ falhada e exige restore a partir do ultimo snapshot automatico"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "A correta e (B). O S3 distribui cada objeto por varias AZs por padrao e o RDS Multi-AZ promove a standby automaticamente, entao a perda de uma AZ nao interrompe esses servicos. (A) a durabilidade do S3 nao depende de uma unica AZ. (C) o ALB continua atendendo pelas AZs saudaveis. (D) a standby recebe as transacoes de forma sincrona, sem perda de dados."
+    },
+    {
+      "id": 31,
+      "domain": "Design Resilient Architectures",
+      "text": "Uma aplicacao le um relatorio de uma read replica do RDS MySQL logo apos gravar um pedido no primario. O pedido novo nao aparece no relatorio por alguns segundos. O negocio quer que a leitura do pedido recem-criado seja imediata. Qual ajuste resolve sem trocar o motor?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Habilitar o Multi-AZ na replica de leitura para reduzir o atraso da replicacao ate o primario"
+        },
+        {
+          "key": "B",
+          "text": "Aumentar a retencao do backup automatico para 35 dias e restaurar os dados nas leituras"
+        },
+        {
+          "key": "C",
+          "text": "Ler do primario os dados que acabaram de ser gravados e do replica para as consultas antigas"
+        },
+        {
+          "key": "D",
+          "text": "Promover a read replica a primaria para que ela pare de receber a replicacao assincrona"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "A correta e (C). A read replica replica de forma assincrona, o que gera atraso; ler do primario o dado recem-gravado garante read-after-write sem abrir mao das consultas antigas no replica. (D) promover a replica nao resolve o lag de forma sustentavel. (B) retencao de backup nao influi na replicacao. (A) Multi-AZ na replica nao reduz o atraso da replicacao para a leitura."
+    },
+    {
+      "id": 32,
+      "domain": "Design Resilient Architectures",
+      "text": "Um pipeline envia arquivos de 8 GB para o S3 por upload multipart. Alguns uploads falham no meio e nunca sao concluidos. O time nota um crescimento inesperado no custo de armazenamento mesmo com poucos objetos no bucket. Qual a causa e a correcao?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O S3 cobra por requisicao de multipart e o volume de chamadas e o que encarece o bucket"
+        },
+        {
+          "key": "B",
+          "text": "O versionamento guarda cada parte como versao e infla o bucket; desabilitar o versionamento resolve"
+        },
+        {
+          "key": "C",
+          "text": "Os objetos concluidos ficam em classes caras por padrao e precisam de regra de ciclo de vida"
+        },
+        {
+          "key": "D",
+          "text": "As partes dos uploads incompletos continuam armazenadas e cobradas; configurar a regra de abortar multipart"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "A correta e (D). Os uploads multipart incompletos mantem as partes armazenadas e cobradas ate serem abortados, por isso o custo sobe sem os objetos aparecerem. (C) a classe de armazenamento nao explica o crescimento por uploads falhos. (B) partes de uploads incompletos nao sao versoes. (A) a cobranca de requisicao existe, mas o volume de partes e a causa principal do custo parado."
+    },
+    {
+      "id": 33,
+      "domain": "Design Resilient Architectures",
+      "text": "Uma empresa faz backup de 90 bancos todas as noites ha dois anos e audita o sucesso do job diariamente, mas nunca restaurou nenhum deles. Um teste real de restore demorou 9 horas, contra o RTO declarado de 2 horas. Qual e a licao e a acao correta?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Backup sem teste de restore nao valida o RTO; incluir ensaios periodicos de restauracao no processo"
+        },
+        {
+          "key": "B",
+          "text": "O RTO declarado estava errado; basta atualizar o documento para 9 horas e manter o processo atual"
+        },
+        {
+          "key": "C",
+          "text": "O problema e a janela de backup; mover os jobs para o horario de menor uso resolve o RTO"
+        },
+        {
+          "key": "D",
+          "text": "A auditoria do job e suficiente, pois o sucesso diario comprova que a restauracao vai funcionar"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "A correta e (A). Um job bem-sucedido comprova que o backup gravou, nao que a restauracao atende ao RTO; so o ensaio real mede o tempo e valida o plano. (B) ajustar o documento esconde o risco sem melhorar a recuperacao. (C) mudar a janela nao altera o tempo de restore. (D) a auditoria diaria do job nao substitui o teste de restauracao."
+    },
+    {
+      "id": 34,
+      "domain": "Design Resilient Architectures",
+      "text": "Uma empresa guarda snapshots diarios de todos os volumes EBS por 7 anos sem exclusao, e o custo de armazenamento ja e o segundo maior da conta. A area de negocio so exige recuperar os ultimos 30 dias; versoes antigas precisam existir por 7 anos por exigencia legal, mas raramente sao lidas. O que fazer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Converter todos os snapshots para AMI e apagar os snapshots originais para reduzir o custo"
+        },
+        {
+          "key": "B",
+          "text": "Mover as copias antigas para o storage frio com o ciclo de vida do AWS Backup e manter 30 dias quentes"
+        },
+        {
+          "key": "C",
+          "text": "Excluir todos os snapshots com mais de 30 dias, pois a exigencia legal nao se aplica a EBS"
+        },
+        {
+          "key": "D",
+          "text": "Desabilitar o backup diario e manter apenas um snapshot mensal, sem mudar a retencao"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "A correta e (B). Manter 30 dias em armazenamento quente para as recuperacoes comuns e mover o restante para o storage frio do AWS Backup preserva a exigencia legal e corta o custo. (C) excluir viola a exigencia de 7 anos. (A) a AMI referencia os snapshots, sem economia. (D) reduzir a frequencia aumenta o RPO e nao ataca o custo das copias antigas."
+    },
+    {
+      "id": 35,
+      "domain": "Design Resilient Architectures",
+      "text": "Um bucket S3 de midia em sa-east-1 precisa manter uma copia em us-east-1 com RPO abaixo de 15 minutos e RTO abaixo de 5 minutos, comprovados por SLA, para atender a um contrato. Qual recurso atende aos dois numeros?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O AWS Backup com copia entre regioes e restauracao sob demanda disparada pelo plantao"
+        },
+        {
+          "key": "B",
+          "text": "O versionamento com MFA Delete e uma politica de bucket que replica os acessos entre contas"
+        },
+        {
+          "key": "C",
+          "text": "A Cross-Region Replication com Replication Time Control, que garante os prazos por SLA"
+        },
+        {
+          "key": "D",
+          "text": "O Same-Region Replication com regras de ciclo de vida para outra classe de armazenamento"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "A correta e (C). A Cross-Region Replication com Replication Time Control entrega 99,99% dos objetos replicados em ate 15 minutos, com SLA e metricas que comprovam os numeros. (D) a replicacao na mesma regiao nao leva a copia para us-east-1. (A) o AWS Backup nao cumpre o RTO de 5 minutos com copia sob demanda. (B) versionamento e politica de bucket nao replicam objetos entre regioes."
+    },
+    {
+      "id": 36,
+      "domain": "Design Resilient Architectures",
+      "text": "Um processo automatizado apagou 5.000 objetos de um bucket sem versionamento habilitado, e o time so percebeu 6 horas depois. A empresa quer poder recuperar objetos apagados acidentalmente nos proximos 30 dias sem mudar a forma como a aplicacao acessa o bucket. Qual recurso atende?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Configurar a replicacao entre regioes e reimportar os objetos a partir do bucket de destino"
+        },
+        {
+          "key": "B",
+          "text": "Habilitar o Object Lock em modo de governanca e recriar os objetos apagados pelo log do CloudTrail"
+        },
+        {
+          "key": "C",
+          "text": "Ativar o versionamento retroativo, que recupera automaticamente as versoes ja apagadas do bucket"
+        },
+        {
+          "key": "D",
+          "text": "Ativar o S3 Recycle Bin com uma regra de retencao de 30 dias para os objetos apagados do bucket"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "A correta e (D). O S3 Recycle Bin guarda objetos apagados por uma regra de retencao e permite recupera-los, sem que a aplicacao mude a forma de acesso ao bucket. (C) o versionamento nao e retroativo e nao recupera o que foi apagado antes de ser habilitado. (B) o Object Lock protege versoes, mas exige versionamento previo. (A) a replicacao depende de versionamento e nao devolve exclusoes antigas."
+    },
+    {
+      "id": 37,
+      "domain": "Design High-Performing Architectures",
+      "text": "Uma tabela DynamoDB usa tenantId como chave de particao. Um parceiro responde por 92% das escritas, com 40.000 WCU em media e picos de 120.000 WCU a cada 15 minutos, enquanto os outros 1.400 tenants somam 6.000 WCU. A tabela esta provisionada em 60.000 WCU e a aplicacao recebe AdaptiveCapacityExceededException todas as noites. Qual modelo resolve sem alterar as consultas de leitura ja gravadas?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Trocar a chave de particao para tenantId com um sufixo de 0 a 15 calculado pela aplicacao"
+        },
+        {
+          "key": "B",
+          "text": "Criar um indice global com chave de particao igual ao nome do contato comercial do parceiro"
+        },
+        {
+          "key": "C",
+          "text": "Recriar a tabela com chave de particao por pedido, invertendo o modelo e migrando as leituras"
+        },
+        {
+          "key": "D",
+          "text": "Elevar a capacidade de escrita provisionada para 200.000 WCU, o que aumenta o numero de particoes da tabela"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "(A) acerta: o teto de uma chave de particao fica perto de 3x a media por particao, e a media nao muda ao subir a capacidade total, entao so o sufixo de 0 a 15 espalha as escritas do parceiro. (D) cria mais particoes, mas mantem a mesma media por particao. (B) o indice global recebe as escritas da tabela e cada item ainda cairia numa unica particao dele. (C) inverter a chave exigiria migrar 60 milhoes de itens e reescrever as leituras."
+    },
+    {
+      "id": 38,
+      "domain": "Design High-Performing Architectures",
+      "text": "A tabela de pedidos tem 40 milhoes de itens e duas chaves: clienteId na particao e dataPedido na ordenacao. A operacao agora precisa listar todos os pedidos com status ENVIADO, de qualquer cliente, em ordem cronologica, e a empresa proibe operacao de varredura na tabela. Qual indice resolve a demanda sem tocar nos 40 milhoes de itens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Criar um indice global com a mesma chave de particao clienteId e ordenacao pelo status do pedido"
+        },
+        {
+          "key": "B",
+          "text": "Criar um indice global com chave de particao igual ao status e chave de ordenacao igual a dataPedido"
+        },
+        {
+          "key": "C",
+          "text": "Recriar a tabela trocando a chave de particao para status e mantendo a dataPedido como ordenacao"
+        },
+        {
+          "key": "D",
+          "text": "Criar um indice local com chave de ordenacao igual ao numero do pedido, mantendo a chave de particao clienteId"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "(B) acerta: o indice global traz chave de particao propria, entao o status passa a distribuir os itens e a data permite ordenar sem varrer a tabela. (D) o indice local nasce da mesma chave de particao e so resolve a consulta dentro de um cliente. (A) com a mesma chave de particao, a consulta cross-cliente continua tendo que percorrer todas as particoes. (C) recriar a tabela quebra a consulta por cliente, que e a mais usada do painel."
+    },
+    {
+      "id": 39,
+      "domain": "Design High-Performing Architectures",
+      "text": "Um aplicativo de mensagens le a mesma tabela em tres canais: app movel, web e um gateway de IoT. Setenta por cento do mes o trafego fica abaixo de 500 leituras por segundo e, nas campanhas de liquidacao, sobe para 20.000, um pico de 40x que ninguem consegue prever. A empresa nao tem como projetar o patamar. Qual modelo de capacidade entrega o pico sem pagar pelo pior caso o dia inteiro?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Provisionar 20.000 RCU como patamar minimo e deixar o auto scaling reagir as campanhas"
+        },
+        {
+          "key": "B",
+          "text": "Reduzir a taxa de requisicao com cache de resposta no API Gateway e manter a capacidade atual"
+        },
+        {
+          "key": "C",
+          "text": "Converter a tabela para on-demand e deixar o DynamoDB entregar a capacidade que a demanda exigir"
+        },
+        {
+          "key": "D",
+          "text": "Distribuir as leituras em 3 indices globais, um por canal, para dividir a carga entre as particoes"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "(C) acerta: o trafego nao tem linha de base, com 70% do mes abaixo de 500 leituras por segundo e picos de 40x, e no on-demand a empresa paga so pelo que consome. (A) o patamar minimo e cobrado todos os dias e o auto scaling reage devagar a um pico de 40x. (B) o cache do API Gateway so cobre o trafego que passa por ele, e a origem sao tres canais distintos. (D) cada indice global duplica a escrita e nao divide as leituras da tabela base."
+    },
+    {
+      "id": 40,
+      "domain": "Design High-Performing Architectures",
+      "text": "Um painel de mercado dispara 480.000 leituras por segundo em rajada, sempre sobre as mesmas 300 chaves de ativo, e o requisito e responder em menos de 1 milissegundo. A tabela esta provisionada em 240.000 RCU e elevar isso para 1,2 milhao passaria de USD 110 mil por mes. Os pods do painel rodam em subnets privadas. Qual alteracao entrega o requisito?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Criar um indice global com a chave de acesso e migrar as leituras repetidas do painel para ele"
+        },
+        {
+          "key": "B",
+          "text": "Migrar as leituras do painel para leitura eventualmente consistente em todas as consultas"
+        },
+        {
+          "key": "C",
+          "text": "Elevar a capacidade de leitura provisionada da tabela para 1,2 milhao de RCU, cobrindo o pico do painel"
+        },
+        {
+          "key": "D",
+          "text": "Implantar um cluster DAX de 3 nos nas subnets da aplicacao e apontar o SDK para o endpoint"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "(D) acerta: o DAX mantem em memoria as 300 chaves mais lidas e responde em microssegundos, aliviando os 480.000 RCU de leitura da tabela sem capacidade provisionada. (C) pagar 1,2 milhao de RCU o mes inteiro para 300 chaves e desperdicio. (A) o indice global guarda outra chave, nao o mesmo item lido 480 mil vezes por segundo. (B) a leitura eventualmente consistente corta o preco pela metade, mas nao entrega o sub-milissegundo pedido."
+    },
+    {
+      "id": 41,
+      "domain": "Design High-Performing Architectures",
+      "text": "Uma tabela de carrinho guarda 60 milhoes de itens e a aplicacao apaga 9 milhoes por dia com um job proprio em lotes de 25, o que consome 15% da capacidade de escrita reservada e gera throttling as 20h. A empresa quer que a expiracao aconteca dentro do proprio banco, sem mexer no codigo, e aceita que o item desapareca em ate 48 horas. Qual configuracao entrega?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ativar o TTL na tabela apontando para o atributo de expiracao em epoch, sem alterar a aplicacao"
+        },
+        {
+          "key": "B",
+          "text": "Migrar os itens expirados para o S3 com um job agendado e esvaziar a tabela no fim do dia"
+        },
+        {
+          "key": "C",
+          "text": "Habilitar o DynamoDB Streams na tabela e consumir as exclusoes em uma funcao Lambda"
+        },
+        {
+          "key": "D",
+          "text": "Aumentar a capacidade de escrita provisionada para que o job de delete acompanhe o volume criado"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "(A) acerta: o TTL apaga em background os itens cujo atributo de expiracao em epoch ja venceu, sem passar pela API e sem alterar a aplicacao. (C) o stream entrega alteracoes, nao exclusoes, e a Lambda so refaz o trabalho que o TTL resolve sozinho. (B) mover para o S3 cria uma segunda copia do dado e ainda depende de job agendado. (D) mais capacidade acelera o delete, mas nao tira a rotina nem o custo dela do codigo."
+    },
+    {
+      "id": 42,
+      "domain": "Design High-Performing Architectures",
+      "text": "Uma frota de 45.000 veiculos conectados publica telemetria de 2 KB por evento e chega a 24.000 eventos por segundo no pico das 17h. O processing de cada veiculo precisa manter a ordem dos eventos, e hoje sao 12 consumidores em paralelo. Qual configuracao do stream e do consumo atende aos dois requisitos?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Criar 24 shards, usar o deviceId como chave de particao e manter 12 consumidores em paralelo"
+        },
+        {
+          "key": "B",
+          "text": "Criar 48 shards, usar o deviceId como chave de particao e distribuir os 12 consumidores por shard"
+        },
+        {
+          "key": "C",
+          "text": "Gravar tudo em um unico shard, garantindo ordem global, e aumentar o paralelismo do consumidor"
+        },
+        {
+          "key": "D",
+          "text": "Criar 8 shards, usar o timestamp do evento como chave de particao e processar com 12 consumidores"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "(B) acerta: 24.000 registros por segundo de 2 KB somam 48 MB por segundo, e cada shard entrega 1 MB por segundo, entao 48 shards e o piso, e o deviceId mantem a ordem por veiculo. (A) 24 shards passam no limite de registros, mas estouram o de bytes e geram throttling. (D) o timestamp espalha a carga e quebra a ordem por veiculo. (C) um shard entrega 1.000 registros por segundo, muito abaixo do pico."
+    },
+    {
+      "id": 43,
+      "domain": "Design High-Performing Architectures",
+      "text": "Um stream de telemetria com 4 shards opera estavel em 3.600 registros por segundo e recebeu uma nova frota que elevou o volume para 9.000 registros por segundo, todos os dias. Os produtores nao podem mudar de codigo e o consumidor nao pode reprocessar evento ja tratado. Qual operacao resolve?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Trocar o stream por uma fila FIFO, que distribui a carga por grupo e nao exige shard"
+        },
+        {
+          "key": "B",
+          "text": "Elevar a retencao do stream de 24 horas para 7 dias, o que aumenta a capacidade de processamento"
+        },
+        {
+          "key": "C",
+          "text": "Chamar UpdateShardCount para dobrar os shards e deixar os consumidores drenar os antigos"
+        },
+        {
+          "key": "D",
+          "text": "Gravar o trafego em um Firehose e deixar o Kinesis apenas para os eventos que exigem ordem"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "(C) acerta: UpdateShardCount dobra os shards e o KCL so avanca para os filhos depois de drenar os antigos, entao 9.000 registros por segundo entram sem perder nem reprocessar evento. (B) estender a retencao guarda mais historico, mas nao cria capacidade de leitura. (D) o Firehose entrega em lote e nao serve de origem para consumidor que exige ordem. (A) a fila FIFO mudaria o contrato dos produtores, que o enunciado proibe tocar."
+    },
+    {
+      "id": 44,
+      "domain": "Design High-Performing Architectures",
+      "text": "Os 40 servicos de uma plataforma gravam 12 milhoes de registros por dia de log de aplicacao, com pico de 4.000 registros por segundo, e hoje cada servico monta o proprio lote e grava no S3 com multipart. A auditoria exige entrega em ate 5 minutos e um arquivo consultavel por 365 dias, em formato de coluna. Qual servico centraliza isso?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gravar os eventos no OpenSearch Service e reindexar para o S3 ao fim de cada dia"
+        },
+        {
+          "key": "B",
+          "text": "Escrever direto no S3 pela aplicacao, com multipart upload e criptografia SSE-KMS a cada lote"
+        },
+        {
+          "key": "C",
+          "text": "Enviar os eventos para o Kinesis Data Streams e grava-los no S3 com uma funcao Lambda a cada hora"
+        },
+        {
+          "key": "D",
+          "text": "Usar o Kinesis Data Firehose com destino S3, conversao para Parquet e prefixo horario nas chaves"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "(D) acerta: o Firehose agrupa os eventos, converte para Parquet e grava com prefixo horario, atendendo a entrega em 5 minutos e o arquivo de 365 dias. (C) o Stream exigiria converter e particionar dentro do codigo, e a Lambda nao acompanha a janela de 5 minutos. (B) a aplicacao passaria a controlar retry, multipart e criptografia de cada lote. (A) o OpenSearch e para busca, e a reindexacao diaria nao garante o prazo de entrega."
+    },
+    {
+      "id": 45,
+      "domain": "Design High-Performing Architectures",
+      "text": "Uma empresa tem 3.000 datasets no S3 em Parquet e CSV, usados por 50 times: marketing consulta com Athena, BI usa Redshift Spectrum e ML roda EMR. Hoje cada time registra o mesmo dataset por conta propria, os schemas divergem e a auditoria acusa 12 colunas faltando por mes. Qual camada centraliza os metadados e descobre as particoes novas?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Centralizar os 3.000 datasets no Glue Data Catalog, com crawler incremental e filtros de pasta"
+        },
+        {
+          "key": "B",
+          "text": "Registrar um dataset por squad no catalogo do Athena, com nomes de particao padronizados pelo time de dados"
+        },
+        {
+          "key": "C",
+          "text": "Migrar o historico para tabelas nativas do Redshift e manter o Spectrum apenas para o ano corrente"
+        },
+        {
+          "key": "D",
+          "text": "Habilitar o Lake Formation e delegar o acesso aos dados por linha e por coluna usando tags"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "(A) acerta: o Glue Data Catalog e o catalogo unico lido por Athena, Redshift Spectrum, EMR e Lake Formation, e o crawler cria as tabelas e as particoes novas sozinho. (D) o Lake Formation cuida de permissao, nao de metadado. (B) registrar por squad mantem as tres copias do mesmo dataset e a divergencia de schema. (C) migrar para o Redshift troca a duplicidade por rotinas de carga diaria."
+    },
+    {
+      "id": 46,
+      "domain": "Design High-Performing Architectures",
+      "text": "A area de marketing tem 60 analistas que fazem consultas ad hoc sobre 4 TB de arquivos Parquet no S3, sem padrao de uso: um dia sao 3 pessoas, no outro 40. Ninguem do time sabe dimensionar cluster, e a diretoria quer que o custo acompanhe o uso. Qual servico atende?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Criar um Glue job diario que replica os arquivos do S3 para uma area de trabalho do Redshift"
+        },
+        {
+          "key": "B",
+          "text": "Consultar os 4 TB no S3 com Athena, particionando por data e em coluna para reduzir os bytes varridos"
+        },
+        {
+          "key": "C",
+          "text": "Subir um cluster EMR efemero com Spark so para formatar o Parquet e consultar com Athena depois"
+        },
+        {
+          "key": "D",
+          "text": "Provisionar um cluster Redshift Serverless e materializar toda noite as tabelas de maior consulta"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "(B) acerta: o Athena e serverless, cobra por TB varrido e nao exige dimensionar cluster para 60 analistas de uso irregular. (D) o Redshift Serverless cobra por hora e ainda exige materializacao noturna, que o time nao tem condicao de manter. (C) subir um cluster EMR so para formatar os dados reintroduz o cluster que o requisito queria eliminar. (A) a replica diaria cria custo fixo e latencia de um dia nos dados."
+    },
+    {
+      "id": 47,
+      "domain": "Design High-Performing Architectures",
+      "text": "Uma ferramenta de BI tem 220 usuarios simultaneos e 18 paineis que rodam de hora em hora sobre 340 TB, com execucoes de 4 a 40 segundos. O contrato de negocio exige resposta abaixo de 5 segundos, e o financeiro quer custo horario previsivel, sem surpresa de fatura por varredura. Qual opcao atende?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Manter tudo no Athena, pagando por TB varrido, porque o custo acompanha o uso dos 220 usuarios"
+        },
+        {
+          "key": "B",
+          "text": "Distribuir os 18 paineis em Athena com materializacoes em tabelas, e as analises ad hoc no S3"
+        },
+        {
+          "key": "C",
+          "text": "Provisionar o Redshift com RA3 e Managed Storage, executando paineis e analises ad hoc nele"
+        },
+        {
+          "key": "D",
+          "text": "Usar o Redshift Spectrum, que le o Parquet direto do S3 sem mover os dados para o cluster"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "(C) acerta: 18 paineis repetidos de hora em hora, 220 usuarios simultaneos e latencia abaixo de 5 segundos pedem warehouse, e o RA3 separa armazenamento gerenciado de compute com custo horario previsivel. (A) no Athena cada execucao paga de novo pelos bytes varridos. (D) o Spectrum le o S3 a cada consulta, sem materializar, e nao segura os 5 segundos. (B) dividir entre Athena e S3 mantem o preco por varredura nos paineis."
+    },
+    {
+      "id": 48,
+      "domain": "Design High-Performing Architectures",
+      "text": "A area de dados de um varejo tem 400 jobs Spark em Scala que rodam em um cluster Hadoop local com YARN, usam 3 JARs proprios e consomem 90 nos com 2 TB de RAM entre 1h e 6h por noite. A migracao nao pode reescrever os jobs. Qual servico executa esse workload com o menor esforco de adaptacao?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rodar os jobs como funcoes Lambda empacotadas, uma por job, com o timeout maximo de 15 minutos"
+        },
+        {
+          "key": "B",
+          "text": "Migrar os 400 jobs para consultas SQL do Athena, executando a logica existente como UDF em Python"
+        },
+        {
+          "key": "C",
+          "text": "Portar os jobs para o Glue, que roda Spark sem cluster e dispensa a gestao de nos e de versao do Spark"
+        },
+        {
+          "key": "D",
+          "text": "Executar os jobs no EMR, com YARN, JARs proprios, nos em Spot e encerramento automatico do cluster"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "(D) acerta: o EMR entrega cluster efemero com YARN, JARs proprios, Spot por grupo e encerramento automatico, que e o que os 400 jobs Spark ja esperam. (B) o Athena e SQL sob demanda e nao executa Spark nem os UDFs existentes. (C) o Glue roda Spark sem cluster, mas nao da o mesmo controle de recursos e bibliotecas e obrigaria a reescrever os jobs. (A) o Lambda para nos 15 minutos e nao comporta os joins de 2 TB do fechamento."
+    },
+    {
+      "id": 49,
+      "domain": "Design High-Performing Architectures",
+      "text": "Uma fintech quer migrar 40 microservicos de EC2 para ECS, mantendo 3 AZs e expondo apenas a API externa por HTTPS. Nao pode haver IP fixo nem porta aberta por instancia, e cada servico precisa descobrir o outro por nome. Qual combinacao de ECS atende?",
+      "options": [
+        {
+          "key": "A",
+          "text": "ECS Service no Fargate com o modo awsvpc, target group do tipo ip e Service Connect para descoberta"
+        },
+        {
+          "key": "B",
+          "text": "Cluster com nos EC2 gerenciados fora do Auto Scaling, task com awsvpc e target group do tipo alb"
+        },
+        {
+          "key": "C",
+          "text": "Task com o modo de rede bridge, ECS Service com 6 tarefas e target group do tipo instance no ALB"
+        },
+        {
+          "key": "D",
+          "text": "Task com o modo de rede host, ECS Service com 6 tarefas e target group do tipo ip no ALB"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "(A) acerta: o Fargate com awsvpc da uma ENI por tarefa, o ALB registra o container pelo alvo do tipo ip e o Service Connect resolve o nome interno sem IP fixo. (C) no modo bridge o trafego passa pela instancia, e o alvo do tipo instance nao acompanha o container que sobe e desce. (D) o modo host compartilha a porta da instancia e limita a um container por porta. (B) alvo do tipo alb e para destinos aninhados, nao para ECS."
+    },
+    {
+      "id": 50,
+      "domain": "Design High-Performing Architectures",
+      "text": "O nucleo de pagamento processa hoje 700 mensagens por segundo em uma fila FIFO e precisa atender um novo parceiro com pico de 12.000 mensagens por segundo, sem exigencia de ordem entre mensagens e com processamento em ate 60 segundos. A cota de transacoes da conta esta no padrao. Qual mudanca entrega o pico?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Manter a FIFO e criar 5 filas em paralelo, replicando a mesma mensagem nas cinco"
+        },
+        {
+          "key": "B",
+          "text": "Migrar para uma fila standard e tratar as duplicatas com chave de idempotencia no consumidor"
+        },
+        {
+          "key": "C",
+          "text": "Manter a FIFO e enviar as mensagens em lotes de 10 por chamada, sem alterar a cota atual"
+        },
+        {
+          "key": "D",
+          "text": "Gravar as mensagens em um bucket S3 e processar o lote a cada 15 minutos com EMR"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "(B) acerta: a FIFO entrega 300 transacoes por segundo por fila na cota padrao, e a standard nao impoe ordem nem esse limite, entao 12.000 mensagens por segundo so pedem consumidor idempotente. (A) replicar em 5 filas embaralha a ordem original e multiplica a despesa. (C) lotes de 10 so passam de 300 por segundo com aumento de cota aprovado, cujo teto e 3.000. (D) processar a cada 15 minutos quebra o requisito de 60 segundos."
+    },
+    {
+      "id": 51,
+      "domain": "Design High-Performing Architectures",
+      "text": "Um cluster EKS roda 200 pods em subnets privadas, e a politica da empresa proibe credencial de longa duracao em manifesto ou variavel de ambiente. Cada workload le um bucket S3 proprio e nenhum pode acessar o bucket do outro. Qual desenho entrega a identidade correta a cada pod?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A role do node group, com permissao restrita aos prefixos de bucket, acessada por todos os pods"
+        },
+        {
+          "key": "B",
+          "text": "Access keys de um usuario do console injetadas como Secret do Kubernetes em cada namespace"
+        },
+        {
+          "key": "C",
+          "text": "Uma role por workload, entregue por IRSA com o provider OIDC e um ServiceAccount anotado"
+        },
+        {
+          "key": "D",
+          "text": "Um unico IAM role com PowerUserAccess no S3, anotado em todos os pods do cluster"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "(C) acerta: o IRSA entrega credencial temporaria por workload via OIDC, atendendo a menos privilegio e a proibicao de chave de longa duracao no cluster. (D) uma role unica com PowerUser no S3 e o oposto de menos privilegio. (B) access key em Secret viola a politica da empresa e ainda vaza em caso de log. (A) a role do node vale para todo pod que roda no no e nao separa workload."
+    },
+    {
+      "id": 52,
+      "domain": "Design High-Performing Architectures",
+      "text": "Uma API publica de cotacao, em API Gateway REST com Lambda por tras, responde 1.800 requisicoes por segundo e tem p99 de 6 segundos; 40% das chamadas recebem 502 porque a funcao estoura a concorrencia. Setenta por cento dos clientes pedem o mesmo ticker, que muda no maximo a cada 60 segundos. Qual mudanca corta a carga no backend?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Elevar o limite de throttling do stage de 2.000 para 8.000 requisicoes por segundo"
+        },
+        {
+          "key": "B",
+          "text": "Aumentar o payload maximo da API de 10 MB para 6 MB e ativar a compressao da resposta"
+        },
+        {
+          "key": "C",
+          "text": "Elevar o timeout de integracao para o maximo permitido e desativar os retries da tabela"
+        },
+        {
+          "key": "D",
+          "text": "Habilitar o cache de resposta do stage, com TTL de 60 segundos, nas rotas de cotacao"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "(D) acerta: 70% das chamadas pedindo o mesmo ticker, que muda no maximo a cada 60 segundos, fazem do cache do stage a via de cortar chamadas ao backend e derrubar o p99 de 6 segundos. (A) subir o throttling nao resolve 502 por concorrencia da funcao, so empurra mais trabalho para ela. (C) o timeout de integracao nao altera a latencia nem o limite de concorrencia. (B) payload maior nao ajuda um GET pequeno, e a compressao nao poupa a invocacao."
+    },
+    {
+      "id": 53,
+      "domain": "Design Cost-Optimized Architectures",
+      "text": "Uma empresa com 4.000 instancias EC2, 900 volumes EBS e 3 meses de metricas quer saber, antes de assinar qualquer compromisso, quais recursos estao superdimensionados, quais migrariam para processadores Arm sem mexer no codigo e quais volumes estao sem uso. Qual leitura do Compute Optimizer esta correta?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dimensionamento de instancia e familia, migracao para processadores Graviton, geracao mais recente de CPU e recurso ocioso, a partir das metricas do CloudWatch"
+        },
+        {
+          "key": "B",
+          "text": "Plano de compromisso por regiao, a partir do historico de 12 meses de Reserved Instances da conta"
+        },
+        {
+          "key": "C",
+          "text": "Evolucao do gasto por conta e por centro de custo, a partir do Cost Explorer e do Cost and Usage Report"
+        },
+        {
+          "key": "D",
+          "text": "Distribuicao geografica das cargas, a partir do historico de latencia de cada regiao e de cada usuario"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "(A) acerta: o Compute Optimizer usa as metricas do CloudWatch e devolve quatro tipos de recomendacao - dimensionamento, migracao para Graviton, geracao mais nova de CPU e recurso ocioso - com a economia estimada. (C) evolucao de gasto por conta e centro de custo e resposta do Cost Explorer e do CUR. (D) distribuicao geografica depende de latencia e nao entra na ferramenta. (B) plano de compromisso e saida do time de financas, nao do otimizador."
+    },
+    {
+      "id": 54,
+      "domain": "Design Cost-Optimized Architectures",
+      "text": "O financeiro pediu duas respostas sobre a conta que subiu 40% em agosto: onde o dinheiro foi gasto e quais recursos estao pagando sem uso hoje. A organizacao tem 38 contas e nenhum time quer contratar ferramenta extra. Qual combinacao responde as duas perguntas?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Usar apenas o Trusted Advisor, que mostra a evolucao diaria do gasto e a quebra por servico"
+        },
+        {
+          "key": "B",
+          "text": "Usar o Cost Explorer para decompor o gasto e o Trusted Advisor para os recursos ociosos e subutilizados"
+        },
+        {
+          "key": "C",
+          "text": "Usar o AWS Budgets, que identifica recursos subutilizados e avisa quando o custo medio do mes sobe"
+        },
+        {
+          "key": "D",
+          "text": "Usar apenas o Cost Explorer, que lista os volumes EBS sem anexo e os IPs elasticos ociosos"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "(B) acerta: o Cost Explorer mostra onde o dinheiro foi gasto, com tendencia e filtro por tag, e o Trusted Advisor aponta recurso ocioso ou subutilizado com a economia estimada. (A) o Trusted Advisor nao mostra tendencia diaria nem quebra por servico. (D) o Cost Explorer mostra o que foi cobrado, nao varre o inventario de recurso. (C) Budget e orcamento com alerta por limite, nao estimativa de economia."
+    },
+    {
+      "id": 55,
+      "domain": "Design Cost-Optimized Architectures",
+      "text": "A conciliacao mensal atende 900 recursos em 11 centros de custo e hoje leva 3 dias em planilha, porque o painel mostra apenas o total do mes. O time de financas precisa ver o gasto diario separado por tag de centro de custo. Qual configuracao entrega isso com o menor esforco?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Manter a granularidade mensal e refazer o rateio no fechamento, porque o dado diario nao altera o total"
+        },
+        {
+          "key": "B",
+          "text": "Exportar o relatorio de uso em CSV toda semana e somar as semanas na planilha antes de ratear"
+        },
+        {
+          "key": "C",
+          "text": "Ativar a granularidade diaria nas preferencias e segmentar por filtro de tag, ciente da cobranca por pagina de uso"
+        },
+        {
+          "key": "D",
+          "text": "Assinar a granularidade horaria, que entrega o mesmo detalhe diario com latencia menor"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "(C) acerta: so a granularidade diaria detalha o dia no Cost Explorer, e o filtro por tag entrega o rateio por centro de custo, com a cobranca por pagina de uso como contrapartida. (A) refazer no fechamento entrega o mesmo dado mensal e o mesmo trabalho. (B) somar CSV semana a semana arredonda e atrasa a conciliacao. (D) granularidade horaria so existe no Cost and Usage Report, nao no Cost Explorer."
+    },
+    {
+      "id": 56,
+      "domain": "Design Cost-Optimized Architectures",
+      "text": "A organizacao tem 60 contas e um orcamento mensal de USD 180.000. Em quatro delas, os testes de integracao disparam maquinas a qualquer hora e consumiram USD 61.000 no mes passado. O financeiro quer ser avisado em 80% do orcamento e ver o ambiente de teste desligado sozinho quando o limite for ultrapassado. Qual servico faz os dois?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Configurar o Cost Explorer com alerta por conta e desligar as instancias manualmente ao receber o aviso"
+        },
+        {
+          "key": "B",
+          "text": "Configurar um alarme do CloudWatch sobre a metrica de cobranca, com acao de parada das instancias"
+        },
+        {
+          "key": "C",
+          "text": "Habilitar a deteccao de anomalia de custo por conta, que dispara o desligamento quando o gasto medio sobe"
+        },
+        {
+          "key": "D",
+          "text": "Criar um Budget com alerta em 80% e acao de parada das contas de teste, autorizada por um IAM role e publicada no SNS"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "(D) acerta: Budget compara o gasto com o teto por conta ou por tag, avisa em 80% e executa a parada com um IAM role autorizado, publicando o alerta no SNS. (B) o alarme de CloudWatch nao conhece o teto consolidado das 60 contas e a metrica de cobranca atrasa ate um dia. (A) aviso por e-mail nao desliga nada e depende de pessoa. (C) anomalia detecta desvio de gasto, nao para recurso por conta."
+    },
+    {
+      "id": 57,
+      "domain": "Design Cost-Optimized Architectures",
+      "text": "A empresa ativou a tag de centro de custo no faturamento e, mesmo assim, 22% do gasto de marco apareceu como nao alocado, porque os desenvolvedores criam recursos sem a tag. A Financeira quer impedir o proximo mes perdido. Qual configuracao trata a causa?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Definir a tag como obrigatoria na tag policy da Organizations e negar a criacao sem ela por SCP"
+        },
+        {
+          "key": "B",
+          "text": "Configurar o AWS Config para corrigir automaticamente todo recurso criado sem a tag de centro de custo"
+        },
+        {
+          "key": "C",
+          "text": "Rodar um job semanal que lista os recursos sem tag e abre chamado para o time responsavel"
+        },
+        {
+          "key": "D",
+          "text": "Exigir a tag em toda requisicao com uma condicao de chave de tag na policy do IAM Identity Center"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "(A) acerta: a tag policy declara a chave obrigatoria na Organizations e o SCP nega a criacao de recurso sem ela, barrando o desperdicio na origem. (D) a condicao de tag em policy so vale nas operacoes que a suportam e nao barra a criacao em geral. (B) o Config detecta a nao conformidade, mas a correcao ainda depende de automacao do cliente. (C) o job semanal e reativo: o custo do mes ja aconteceu."
+    },
+    {
+      "id": 58,
+      "domain": "Design Cost-Optimized Architectures",
+      "text": "A tag de alocacao Centro de custo foi ativada no dia 1 de fevereiro, e o fechamento de janeiro precisa da mesma distribuicao por centro de custo. O time descobre que a data de vigencia da tag pode ser ajustada para tras. Qual leitura do faturamento esta correta?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reativar a tag com a vigencia retroativa, para que o billing reconstrua o mes fechado"
+        },
+        {
+          "key": "B",
+          "text": "Tratar janeiro como custo nao alocado e comecar o rateio no dia seguinte a ativacao da tag"
+        },
+        {
+          "key": "C",
+          "text": "Consultar o Cost Explorer com o filtro de tag, que recompoe o historico anterior a ativacao"
+        },
+        {
+          "key": "D",
+          "text": "Consultar o Cost and Usage Report de janeiro com Athena, que guarda a tag aplicada na data de origem"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "(B) acerta: a informacao de tag de alocacao so existe no dado de faturamento a partir da ativacao, e nao ha como reconstruir janeiro; o caminho e aceitar o mes anterior como nao alocado. (C) o filtro do Cost Explorer devolve vazio para o periodo anterior. (D) o CUR tambem so guarda a tag depois da ativacao. (A) nao existe vigencia retroativa para tag de alocacao no faturamento."
+    },
+    {
+      "id": 59,
+      "domain": "Design Cost-Optimized Architectures",
+      "text": "O CloudWatch mostra 18% de CPU media em 40 instancias m5.2xlarge nos ultimos 30 dias, e o time quer cortar para m5.large. No ultimo fechamento mensal a CPU chegou a 94% por 25 minutos e a pool de conexao do banco esgotou. Qual criterio decide o tamanho?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reduzir para m5.large com base na media de 18% e deixar o auto scaling crescer durante o fechamento"
+        },
+        {
+          "key": "B",
+          "text": "Migrar as 40 instancias para Spot, com checkpoint a cada 10 minutos e retomada na manha seguinte"
+        },
+        {
+          "key": "C",
+          "text": "Basear a decisao no percentil 99 e nas metricas de memoria e de rede, preservando folga para o pico de mes a mes"
+        },
+        {
+          "key": "D",
+          "text": "Assinar um Compute Savings Plan de 1 ano nas 40 instancias atuais e revisar o tamanho no vencimento"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "(C) acerta: o pico de 25 minutos no fechamento estourou a pool de conexao apesar da CPU media baixa, entao a decisao tem de olhar percentil 99, memoria e rede, e nao a media. (A) a instancia reduzida trava antes e o auto scaling reage depois do estrago. (B) o fechamento tem prazo e nao tolera checkpoint nem retomada. (D) o plano de 1 ano trava as 40 instancias no tamanho grande e paga o pico o ano inteiro."
+    },
+    {
+      "id": 60,
+      "domain": "Design Cost-Optimized Architectures",
+      "text": "A empresa tem um Compute Savings Plan de USD 60.000 por mes e o relatorio mostra 92% de cobertura e 71% de utilizacao, com o compromisso renovando no fim do trimestre. O que esses dois numeros indicam?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Os dois indicadores medem a mesma grandeza, e a diferenca vem da granularidade escolhida no relatorio"
+        },
+        {
+          "key": "B",
+          "text": "Com 92% de cobertura nao ha desperdicio, porque o plano esta pagando quase toda a demanda elegivel"
+        },
+        {
+          "key": "C",
+          "text": "Cobertura mede quanto do compromisso foi consumido e utilizacao mede quanto do uso elegivel esta coberto"
+        },
+        {
+          "key": "D",
+          "text": "Cobertura e quanto do uso elegivel o plano paga e utilizacao e quanto do plano e usado; 71% indica compromisso acima da demanda"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "(D) acerta: cobertura e quanto do uso elegivel o plano paga - 92% - e utilizacao e quanto do compromisso foi usado - 71% -, logo sobram USD 17.400 por mes de compromisso ocioso, sinal de plano maior que a demanda. (C) inverte os dois indicadores. (A) sao grandezas distintas e a diferenca nao vem de granularidade. (B) alta cobertura convive com desperdicio: falta uso, nao pagamento."
+    },
+    {
+      "id": 61,
+      "domain": "Design Cost-Optimized Architectures",
+      "text": "Numa terca-feira a fatura de um dia passou de USD 12.000 para USD 41.000, concentrada no EC2 de uma regiao, sem mudanca registrada pelo time. O financeiro quer o alerta em horas, com o servico e a regiao identificados, e quer que ele chegue junto com o aviso de proximidade do orcamento. Qual servico entrega?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ativar a deteccao de anomalia de custo com monitor por servico e regiao, notificada por SNS, ligada a um Budget"
+        },
+        {
+          "key": "B",
+          "text": "Assinar um plano de suporte Business, que avisa sobre desperdicios e desvios de gasto da conta"
+        },
+        {
+          "key": "C",
+          "text": "Rodar o Cost Explorer com granularidade horaria e consultar o grafico toda semana para antecipar a deteccao"
+        },
+        {
+          "key": "D",
+          "text": "Habilitar um alarme do CloudWatch sobre a metrica de cobranca, que dispara assim que o gasto do dia muda"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "(A) acerta: a deteccao de anomalia aprende o padrao do gasto e avisa em horas o pico por servico e regiao, publicando no SNS e acionando o alerta do Budget, sem depender de alguem olhar grafico. (D) a metrica de cobranca do CloudWatch chega com ate um dia de atraso e nao isola o servico. (B) plano de suporte cobre casos tecnicos, nao gasto. (C) o Cost Explorer so tem granularidade diaria e nao notifica."
+    },
+    {
+      "id": 62,
+      "domain": "Design Cost-Optimized Architectures",
+      "text": "A area financeira precisa listar os 20 recursos mais caros por tag, com o id do recurso, hora a hora, nos ultimos 14 meses, e o Cost Explorer nao mostra esse detalhe. O relatorio mensal ocupa cerca de 900 GB. Qual desenho entrega essa visao sem banco dedicado?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Habilitar a granularidade diaria no Cost Explorer e filtrar os 20 recursos mais caros por tag no grafico"
+        },
+        {
+          "key": "B",
+          "text": "Publicar o Cost and Usage Report no S3 com as colunas de tag e de resource id e consultar com Athena por data"
+        },
+        {
+          "key": "C",
+          "text": "Baixar a fatura mensal em PDF para o S3 e usar o QuickSight para extrair o detalhamento por recurso"
+        },
+        {
+          "key": "D",
+          "text": "Abrir um chamado no AWS Support pedindo o detalhamento de custo por recurso dos ultimos 14 meses"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "(B) acerta: o CUR entrega a linha de uso com resource id e coluna de tag, e o Athena com particionamento por data vira relatorio operacional de 14 meses sobre 900 GB mensais. (A) o grafico do Cost Explorer mostra uso e servico, nao a linha com o recurso. (C) a fatura em PDF nao traz detalhamento por recurso. (D) o suporte AWS reporta a infraestrutura AWS, nao o uso de recurso do cliente."
+    },
+    {
+      "id": 63,
+      "domain": "Design Cost-Optimized Architectures",
+      "text": "Uma empresa de software tem 6.000 clientes e roda a plataforma inteira em uma conta, com ALB, NAT, cluster EKS e RDS compartilhados. O preco do contrato depende do custo por cliente ativo, e 40% do gasto esta em recurso compartilhado. Qual metodo entrega essa metrica de negocio?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Migrar cada cliente para uma conta AWS propria, o que isola o custo sem depender de nenhuma regra de rateio"
+        },
+        {
+          "key": "B",
+          "text": "Dividir o custo dos recursos compartilhados igualmente entre os 6.000 clientes, ja que todos usam a mesma plataforma"
+        },
+        {
+          "key": "C",
+          "text": "Marcar os recursos dedicados com CustomerId e aplicar uma chave de custo nos recursos compartilhados, medindo o resultado por cliente"
+        },
+        {
+          "key": "D",
+          "text": "Apurar o custo por cliente na fatura consolidada da conta, que ja traz a dimensao de cliente no detalhamento"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "(C) acerta: com CustomerId nos recursos dedicados e uma chave de custo para a plataforma compartilhada, o time chega ao custo por cliente ativo e consegue precificar os 6.000 contratos. (B) divisao igual distorce, porque 40 clientes concentram 70% das chamadas de API. (A) 6.000 contas nao sao viaveis e o control plane ainda exigiria rateio. (D) a fatura consolidada nao tem dimensao de cliente, so de conta e servico."
+    },
+    {
+      "id": 64,
+      "domain": "Design Cost-Optimized Architectures",
+      "text": "Um ambiente de homologacao mantem 15 RDS MySQL db.r6g.xlarge com 200 GB cada, parados nas madrugadas e aos fins de semana, e 6 balanceadores, 4 ALB e 2 NLB, que ficaram sem trafego apos a retirada de um sistema. A infraestrutura esperava custo proximo de zero e a fatura mostra USD 1.900 por mes. Qual leitura do custo esta correta?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Parar as instancias RDS encerra a cobranca do servico, e o custo restante vem so dos snapshots manuais"
+        },
+        {
+          "key": "B",
+          "text": "Os balanceadores ociosos continuam gerando cobranca de uso por requisicao, que e a maior parte da fatura"
+        },
+        {
+          "key": "C",
+          "text": "O custo e inevitavel enquanto as 15 instancias existirem na conta, mesmo paradas, por cobranca de instancia declarada"
+        },
+        {
+          "key": "D",
+          "text": "O RDS parado ainda cobra armazenamento provisionado, backups e I/O provisionada, e cada balanceador mantem a tarifa por hora"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "(D) acerta: parar a instancia RDS zera o consumo de instancia, mas armazenamento provisionado, backups e I/O provisionada continuam na fatura, e cada balanceador ocioso mantem a tarifa por hora. (A) a parada nao encerra a cobranca do servico inteiro. (B) sem trafego nao ha uso de load balancer a cobrar, e o peso da fatura esta no armazenamento. (C) instancia RDS parada nao e cobrada por hora de instancia."
+    },
+    {
+      "id": 65,
+      "domain": "Design Cost-Optimized Architectures",
+      "text": "A diretoria cortou 18% do orcamento de nuvem do proximo trimestre. Os 24 sistemas de producao tem contrato de RTO e nao podem ser desligados, e 100% do gasto atual esta coberto por compromissos de 3 anos ja assinados e nao renegociaveis. Qual caminho entrega a reducao?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tratar o compromisso ja assinado como piso do gasto e cortar primeiro o que nao tem SLA: recurso ocioso, batch em Spot e ambientes de desenvolvimento"
+        },
+        {
+          "key": "B",
+          "text": "Migrar as 24 instancias de producao para Spot, com checkpoint a cada 5 minutos e retomada automatica"
+        },
+        {
+          "key": "C",
+          "text": "Reduzir 18% cortando 6 horas de disponibilidade de 6 dos 24 sistemas de producao durante o expediente"
+        },
+        {
+          "key": "D",
+          "text": "Assinar Savings Plans adicionais de 1 ano para as instancias restantes, o que baixa o custo medio por hora"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "(A) acerta: compromisso de 3 anos e o piso do gasto, entao o corte tem de vir das camadas sem SLA, como recurso ocioso, batch tolerante a interrupcao em Spot com checkpoint e ambiente descartavel. (C) derrubar horario de atendimento fere os contratos de RTO com o cliente. (D) Savings Plan novo aumenta o compromisso e trava a reducao. (B) Spot nao serve a sistema com RTO de minutos e carga transacional."
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Simulab — Simulados de certificação</title>
+  <script>
+    (function () {
+      var theme = 'light';
+      try {
+        theme = localStorage.getItem('simulados_theme');
+        if (!theme) {
+          theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+            ? 'dark'
+            : 'light';
+        }
+      } catch (e) { /* storage indisponivel */ }
+      document.documentElement.setAttribute('data-theme', theme === 'dark' ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" id="brandHome" role="button" tabindex="0" title="Início">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l8 3.5v5.3c0 5-3.4 9.6-8 11.2-4.6-1.6-8-6.2-8-11.2V5.5z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </span>
+          <span class="logo">Simulab</span>
+          <span class="tagline">Simulados de certificação</span>
+        </div>
+        <div class="topbar-actions">
+          <button id="btnGoAdd" class="btn topbar-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Adicionar
+          </button>
+          <button id="themeToggle" class="theme-toggle" type="button"
+            aria-label="Alternar tema claro/escuro" title="Alternar tema claro/escuro">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div id="timebar" class="timebar" hidden aria-hidden="true"><div id="timebarFill" class="timebar-fill"></div></div>
+
+    <!-- ============ HOME ============ -->
+    <main id="view-home" class="container view">
+      <div id="resumeBanner" class="resume-banner" hidden>
+        <div>
+          <strong>Prova em andamento:</strong> <span id="resumeTitle"></span>
+          <div class="muted" id="resumeMeta"></div>
+        </div>
+        <button id="btnResumeBanner" class="btn primary">Continuar</button>
+        <button id="btnDiscardBanner" class="btn ghost">Descartar</button>
+      </div>
+
+      <div class="home-head">
+        <div>
+          <h1>Simulados</h1>
+          <p class="muted">Simulados organizados por certificadora de TI. <a href="javascript:void(0)" id="btnAddFromHome">Adicionar um novo</a>.</p>
+        </div>
+        <div class="home-tools">
+          <input id="searchBox" class="search-input" type="search" placeholder="Buscar por título, certificação ou código…" autocomplete="off" />
+          <div id="filterChips" class="filter-chips"></div>
+        </div>
+      </div>
+
+      <div id="sim-groups"></div>
+    </main>
+
+    <!-- ============ ADICIONAR ============ -->
+    <main id="view-add" class="container view" hidden>
+      <div class="add-head">
+        <div>
+          <h1>Adicionar simulado</h1>
+          <p class="muted">Declare a certificadora e a certificação, depois inclua as questões via JSON ou pelo editor manual.</p>
+        </div>
+        <button id="btnCancelAdd" class="btn ghost">Cancelar</button>
+      </div>
+
+      <form id="addForm" class="add-form">
+        <section class="panel add-panel">
+          <h2>Certificadora e certificação</h2>
+          <div class="form-grid">
+            <div class="field">
+              <label>Certificadora</label>
+              <div id="certChooser" class="cert-chooser"></div>
+            </div>
+            <div class="field new-cert-fields" id="newCertFields" hidden>
+              <label for="newCertName">Nome da nova certificadora</label>
+              <input id="newCertName" type="text" placeholder="Ex.: Oracle" />
+              <label for="newCertColor">Cor</label>
+              <input id="newCertColor" type="color" value="#555f6d" />
+            </div>
+            <div class="field">
+              <label for="certification">Certificação</label>
+              <input id="certification" type="text" list="certificationDl" placeholder="Ex.: Cloud Practitioner, AZ-900, ITIL 4 Foundation…" />
+              <datalist id="certificationDl"></datalist>
+            </div>
+            <div class="field">
+              <label for="examCode">Código da prova (opcional)</label>
+              <input id="examCode" type="text" placeholder="Ex.: SAA-C03" />
+            </div>
+            <div class="field">
+              <label for="simTitle">Título do simulado (opcional)</label>
+              <input id="simTitle" type="text" placeholder="Ex.: AWS Certified Cloud Practitioner – Simulado 01 (CLF-C02)" />
+            </div>
+            <div class="field">
+              <label for="filename">Nome do arquivo (opcional)</label>
+              <input id="filename" type="text" placeholder="Ex.: Simulado_01" />
+            </div>
+            <div class="field">
+              <label for="domainsText">Domínios (um por linha)</label>
+              <textarea id="domainsText" rows="3" placeholder="Cloud Concepts&#10;Security and Compliance"></textarea>
+            </div>
+            <div class="field field-row">
+              <div>
+                <label for="recMinutes">Tempo recomendado (min)</label>
+                <input id="recMinutes" type="number" min="0" placeholder="90" />
+              </div>
+              <div>
+                <label for="passThreshold">Nota de aprovação (%)</label>
+                <input id="passThreshold" type="number" min="0" max="100" placeholder="70" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel add-panel">
+          <div class="add-panel-head">
+            <h2>Questões</h2>
+            <div class="tabbar" role="tablist">
+              <button type="button" class="tab active" data-tab="json" role="tab">Colar / Upload JSON</button>
+              <button type="button" class="tab" data-tab="manual" role="tab">Editor manual</button>
+            </div>
+          </div>
+
+          <div id="tab-json" class="tab-panel">
+            <p class="muted">Cole o conteúdo de um <code>.json</code> ou selecione um arquivo. O import preenche certificadora, certificação e as questões. <a href="/modelos/simulado_modelo.json" download>Baixar modelo</a> · <a href="/modelos/schema.json" download>Schema (JSON Schema)</a></p>
+            <label class="btn file-btn" for="addJsonFile">
+              Selecionar arquivo .json
+            </label>
+            <input type="file" id="addJsonFile" accept=".json,application/json" hidden />
+            <textarea id="addJsonText" rows="8" placeholder='{"certifier": "aws", "certification": "Cloud Practitioner", "examCode": "CLF-C02", "questions": [{"text": "...", "options": ["...", "..."], "answer": "A"}]}'></textarea>
+            <div id="addJsonStatus" class="add-json-status" hidden></div>
+            <button id="btnImportJson" type="button" class="btn primary">Importar JSON</button>
+          </div>
+
+          <div id="tab-manual" class="tab-panel" hidden>
+            <div id="manualEmpty" class="empty-hint">Nenhuma questão ainda — clique em “Adicionar questão”.</div>
+            <div id="manualEditor"></div>
+            <button id="btnAddQuestion" type="button" class="btn ghost">+ Adicionar questão</button>
+          </div>
+        </section>
+
+        <div class="add-actions">
+          <button id="btnSaveSimulado" type="button" class="btn primary big">Salvar simulado</button>
+          <span id="addSaveError" class="error" hidden></span>
+        </div>
+      </form>
+    </main>
+
+    <!-- ============ PROVA ============ -->
+    <main id="view-exam" class="container view" hidden>
+      <div class="exam-top">
+        <div class="exam-title-block">
+          <h2 id="exam-title"></h2>
+          <span id="progress" class="muted"></span>
+        </div>
+        <span id="timer" class="timer">--:--</span>
+      </div>
+
+      <div id="setupPanel" class="setup-panel">
+        <p>Defina o tempo da prova e clique em <strong>Iniciar</strong>.</p>
+        <div class="setup-row">
+          <label for="durSelect">Tempo:</label>
+          <select id="durSelect"></select>
+        </div>
+        <div class="setup-row">
+          <button id="btnBegin" class="btn primary">Iniciar prova</button>
+          <button id="btnResume" class="btn" hidden>Continuar prova anterior</button>
+          <button id="btnDiscard" class="btn ghost" hidden>Descartar progresso</button>
+        </div>
+      </div>
+
+      <div class="exam-layout">
+        <section class="question-area">
+          <div class="q-domain" id="q-domain"></div>
+          <div class="q-num" id="q-num"></div>
+          <div class="q-text" id="q-text"></div>
+          <div id="q-options" class="q-options"></div>
+          <div class="q-actions">
+            <button id="btnFlag" class="btn ghost">Marcar para revisar</button>
+          </div>
+        </section>
+        <aside class="palette-area">
+          <h4>Questões</h4>
+          <div id="palette" class="palette"></div>
+          <div class="legend">
+            <span><i class="dot answered"></i> respondida</span>
+            <span><i class="dot current"></i> atual</span>
+            <span><i class="dot flagged"></i> revisar</span>
+          </div>
+        </aside>
+      </div>
+
+      <div class="nav-bar">
+        <button id="btnPrev" class="btn">◀ Anterior</button>
+        <button id="btnSubmit" class="btn danger">Finalizar prova</button>
+        <button id="btnNext" class="btn">Próxima ▶</button>
+      </div>
+    </main>
+
+    <!-- ============ RESULTADO ============ -->
+    <main id="view-result" class="container view" hidden>
+      <div id="result-content"></div>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

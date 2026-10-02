@@ -1,0 +1,1655 @@
+{
+  "id": "Simulados_AWS_CCP/Simulado_01",
+  "title": "AWS Certified Cloud Practitioner - Simulado 01 (CLF-C02)",
+  "examCode": "CLF-C02",
+  "sourceFile": "Simulados_AWS_CCP/Simulado_01.md",
+  "totalQuestions": 65,
+  "recommendedMinutes": 90,
+  "passThreshold": 70,
+  "passDescription": "70% (46 acertos de 65 questoes)",
+  "domains": [
+    {
+      "name": "Cloud Concepts",
+      "weight": 24
+    },
+    {
+      "name": "Security and Compliance",
+      "weight": 30
+    },
+    {
+      "name": "Cloud Technology and Services",
+      "weight": 34
+    },
+    {
+      "name": "Billing, Pricing, and Support",
+      "weight": 12
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "domain": "Cloud Concepts",
+      "text": "Uma area de TI posiciona um sistema de arquivos que so e acessado das 8h as 18h, em dias uteis. Fora desse horario o acesso e incomodo, e o orcamento nao permite comprar hardware. Qual opcao melhor explica a decisao?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ajustar a capacidade do ambiente conforme a demanda real"
+        },
+        {
+          "key": "B",
+          "text": "Migrar para a nuvem reduz o custo inicial de hardware"
+        },
+        {
+          "key": "C",
+          "text": "Migrar elimina a necessidade de manutencao do ambiente"
+        },
+        {
+          "key": "D",
+          "text": "Substituir os servidores por um servico gerenciado qualquer"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "O cenario descreve elasticidade: a capacidade acompanha a demanda, cresce quando necessario e reduz quando nao. (B) trata de custo inicial, mas nao e o fatorque decide aqui - o cenario nao fala em investimento em hardware. (D) e generico demais e nao descreve o problema. (C) e falso: mesmo na nuvem, o cliente continua responsavel por patches e configuracao."
+    },
+    {
+      "id": 2,
+      "domain": "Cloud Concepts",
+      "text": "Uma empresa migrou 40 servidores para a AWS e reduziu o tempo de manutencao agendada. Qual mudanca no modelo de operacao explica esse ganho?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A AWS passa a responder por patches do sistema operacional"
+        },
+        {
+          "key": "B",
+          "text": "A equipe deixou de precisar monitorar a infraestrutura fisica"
+        },
+        {
+          "key": "C",
+          "text": "A empresa passou a usar o modelo de responsabilidade compartilhada"
+        },
+        {
+          "key": "D",
+          "text": "Os servidores passaram a executar em hardware dedicado da AWS"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "No modelo de responsabilidade compartilhada a AWS cuida do hardware, da rede fisica e do datacenter, e o cliente cuida do que roda dentro. (A) e falso: patches do SO sao responsabilidade do cliente em EC2. (D) nao tem relacao com manutencao. (C) descreve a causa, mas nao a mudanca concreta que libera a equipe."
+    },
+    {
+      "id": 3,
+      "domain": "Cloud Concepts",
+      "text": "Um cliente relata que a aplicacao web fica lenta em horario de pico, mas o uso de CPU dos servidores permanece em 15%. Qual e a causa mais provavel?",
+      "options": [
+        {
+          "key": "A",
+          "text": "As instancias estao subdimensionadas para a carga atual"
+        },
+        {
+          "key": "B",
+          "text": "A regiao escolhida esta longe dos usuarios finais"
+        },
+        {
+          "key": "C",
+          "text": "A rede de entrega de conteudo nao esta bem configurada"
+        },
+        {
+          "key": "D",
+          "text": "O volume de armazenamento das instancias e insuficiente"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "CPU ociosa com lentidao em horario de pico costuma indicar gargalo de entrega de conteudo ou de conexao, nao de capacidade de computacao. (A) e contradita pelos 15% de CPU. (B) poderia aumentar a latencia, mas nao produziria lentidao apenas nos picos. (D) afetaria gravacao, nao tempo de resposta web."
+    },
+    {
+      "id": 4,
+      "domain": "Cloud Concepts",
+      "text": "Qual das afirmacoes sobre o modelo de responsabilidade compartilhada da AWS esta CORRETA?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ambas as partes assumem a mesma responsabilidade em tudo"
+        },
+        {
+          "key": "B",
+          "text": "A AWS e responsavel por todos os dados armazenados na conta"
+        },
+        {
+          "key": "C",
+          "text": "O cliente delega a seguranca dos dados a provedora do servico"
+        },
+        {
+          "key": "D",
+          "text": "A AWS administra a nuvem e o cliente administra o que usa"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "A AWS e responsavel pela seguranca DA nuvem (hardware, rede, hipervisor) e o cliente pela seguranca DOS dados e pela configuracao do que implanta. (B) e (C) inverteem o modelo. (A) ignora que a divisao varia conforme o servico contratado - em RDS gerenciado, por exemplo, a AWS applies patches do SO."
+    },
+    {
+      "id": 5,
+      "domain": "Cloud Concepts",
+      "text": "Uma empresa de varejo precisa processar imagens de catalogo por 20 horas, sem deadline, e aceita esperar ate 6 horas. Qual combinacao e a mais economica?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Instancias Spot com checkpoint da fila a cada 5 minutos"
+        },
+        {
+          "key": "B",
+          "text": "Instancias dedicated hosts com instancia reservada"
+        },
+        {
+          "key": "C",
+          "text": "Instancias reservadas por 3 anos com pagamento antecipado"
+        },
+        {
+          "key": "D",
+          "text": "Instancias On-Demand com escalabilidade automatica"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Spot_instances custam ate 90% menos e o trabalho e tolerante a interrupcao, entao o checkpoint periodico torna a interrupcao um custo aceitavel. (D) e o mais caro por hora e nao usa o perfil do caso. (C) pressupoe compromisso de 1 ou 3 anos, o que nao combina com trabalho temporario. (B) e a opcao mais cara das quatro."
+    },
+    {
+      "id": 6,
+      "domain": "Cloud Concepts",
+      "text": "Uma equipe precisa executar 40 tarefas de processamento de imagem, cada uma durando cerca de 15 minutos, com picos e vales acentuados ao longo do dia. Qual servico evita provisionar servidores e cobra apenas o tempo de execucao?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon S3 com versionamento"
+        },
+        {
+          "key": "B",
+          "text": "AWS Lambda com concorrencia configurada"
+        },
+        {
+          "key": "C",
+          "text": "Amazon EC2 com Auto Scaling"
+        },
+        {
+          "key": "D",
+          "text": "Amazon ECS com service autoscaling"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Lambda executa tarefas orientadas a evento sem gerenciar servidores, cobrando por gb-segundo de execucao, o que se ajusta bem a trabalho com picos. (C) ainda exige gerenciar instancias, mesmo com auto scaling. (A) e armazenamento. (D) tambem exige manter um cluster e o custo segue ligado a capacidade provisionada."
+    },
+    {
+      "id": 7,
+      "domain": "Cloud Concepts",
+      "text": "Qual pilar do AWS Well-Architected Framework trata da capacidade de recuperar o servico apos falhas e de sustentar a operacao em face da demanda?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Excelencia Operacional"
+        },
+        {
+          "key": "B",
+          "text": "Eficiencia de Desempenho"
+        },
+        {
+          "key": "C",
+          "text": "Confiabilidade"
+        },
+        {
+          "key": "D",
+          "text": "Otimizacao de Custos"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Confiabilidade cobre a recuperacao de falhas e a capacidade de atender a demanda de forma consistente. (A) Excelencia Operacional trata de rodar, observar e melhorar processos. (B) trata de uso eficiente de recursos computacionais. (D) trata de gasto."
+    },
+    {
+      "id": 8,
+      "domain": "Cloud Concepts",
+      "text": "Uma empresa quer a menor latencia possivel para usuarios na Asia e na Europa, servindo arquivos estaticos. Qual opcao atende melhor a esse requisito?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Habilitar o EBSGp3 com tipo de volume gp3 nas instancias"
+        },
+        {
+          "key": "B",
+          "text": "Criar uma instancia EC2 grande na regiao us-east-1"
+        },
+        {
+          "key": "C",
+          "text": "Copiar os arquivos manualmente entre buckets em duas regioes"
+        },
+        {
+          "key": "D",
+          "text": "Ativar o CloudFront e apontar o dominio para a distribuicao"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "O CloudFront usa a rede de borda da AWS para entregar o conteudo a partir de pontos proximos ao usuario, reduzindo latencia sem exigir sincronizacao manual. (B) centraliza o trafego em um unico ponto. (C) resolve disponibilidade, nao latencia, e exige manutencao manual. (A) melhora desempenho de disco, nao de entrega pela internet."
+    },
+    {
+      "id": 9,
+      "domain": "Cloud Concepts",
+      "text": "A AWS mede disponibilidade de um servico gerenciado por meio de:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Do percentual de tempo em que o servico responde conforme o SLA"
+        },
+        {
+          "key": "B",
+          "text": "Do numero medio de requisicoes atendidas por segundo"
+        },
+        {
+          "key": "C",
+          "text": "Do percentual de recursos de CPU Ms alocados sem uso"
+        },
+        {
+          "key": "D",
+          "text": "Do tempo medio de resposta de uma requisicao em milissegundos"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Disponibilidade e a proporcao de tempo em que o servico esta operacional dentro do que o SLA define. (D) descreve latencia, uma metrica diferente. (B) descreve throughput. (C) nao tem relacao com disponibilidade do servico."
+    },
+    {
+      "id": 10,
+      "domain": "Cloud Concepts",
+      "text": "Qual das afirmacoes sobre a infraestrutura como codigo e FALSA?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Permite revisar mudancas de infraestrutura antes de aplica-las"
+        },
+        {
+          "key": "B",
+          "text": "Substitui a necessidade de qualquer monitoramento apos a implantacao"
+        },
+        {
+          "key": "C",
+          "text": "Reduz erros manuales de configuracao em implantacoes repetidas"
+        },
+        {
+          "key": "D",
+          "text": "Reproduz o mesmo ambiente a partir de um template versionado"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "IaC automatiza a criacao, nao a operacao. O ambiente continua precisando de observabilidade, alarmes e ajustes. (A), (D) e (C) descrevem beneficios reais de IaC."
+    },
+    {
+      "id": 11,
+      "domain": "Cloud Concepts",
+      "text": "Uma startup precisa validar uma ideia de negocio com o menor investimento possivel, sem compromisso de prazo. Qual modelo de compromisso de custo se aplica?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Instancias reservadas com pagamento parcial antecipado"
+        },
+        {
+          "key": "B",
+          "text": "Contrato de compromisso de gasto com a AWS"
+        },
+        {
+          "key": "C",
+          "text": "Instancias Spot para componentes que toleram interrupcao"
+        },
+        {
+          "key": "D",
+          "text": "Savings Plans de tres anos para workloads estaveis"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Sem compromisso de prazo, Spot usa capacidade ociosa sem compromisso contratual e sem investimento inicial relevante. (A) e (D) exigem compromisso de 1 a 3 anos. (B) exige compromisso de gasto, que e exatamente o que a startup quer evitar."
+    },
+    {
+      "id": 12,
+      "domain": "Cloud Concepts",
+      "text": "Um architecte quer que um servico interno continue disponivel mesmo se uma instancia especifica falhar. Qualrequirement AWS atende a esse objetivo?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Uma instancia EC2 com volume EBS anexado"
+        },
+        {
+          "key": "B",
+          "text": "Uma instancia EC2 com escalabilidade automatica em uma AZ"
+        },
+        {
+          "key": "C",
+          "text": "Um RDS Single-AZ com backup diario habilitado"
+        },
+        {
+          "key": "D",
+          "text": "Um RDS Multi-AZ com failover automatico"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Multi-AZ mantem uma replica sincronizada em outra zona e promove automaticamente em caso de falha, atendendo a disponibilidade continua. (C) o backup diario nao garante disponibilidade, apenas recuperacao posterior. (B) a auto scaling atua por demanda, nao por indisponibilidade de instancia, e em uma unica zona."
+    },
+    {
+      "id": 13,
+      "domain": "Security and Compliance",
+      "text": "Uma empresa quer que seus desenvolvedores criem recursos na AWS sem poder alterar politicas de IAM nem acessar outros ambientes. Qual opcao atende a essa separacao?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Criar papeis IAM com permissões especificas e conceda-los via grupo"
+        },
+        {
+          "key": "B",
+          "text": "Conceder acesso total e restringir com policas de firewall"
+        },
+        {
+          "key": "C",
+          "text": "Criar uma conta AWS por desenvolvedor sem restricoes adicionais"
+        },
+        {
+          "key": "D",
+          "text": "Compartilhar o usuario raiz com todos os desenvolvedores da equipe"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Papeis com permissoes especificas, atribuidos por grupo, limitam o escopo de acao de cada pessoa e podem impedir alteracao das proprias politicas. (D) e o pior cenario possivel. (C) e (B) nao limitam privilege de verdade - firewall nao restringe acoes de API."
+    },
+    {
+      "id": 14,
+      "domain": "Security and Compliance",
+      "text": "Uma aplicacao em EC2 precisa escrever no S3. Qual o modo mais seguro de conceder acesso?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Compartilhar as credenciais do usuarioroot com a aplicacao"
+        },
+        {
+          "key": "B",
+          "text": "Criar um papel IAM para a instancia e anexa-lo a ela"
+        },
+        {
+          "key": "C",
+          "text": "Incluir as chaves de acesso da conta na imagem da maquina"
+        },
+        {
+          "key": "D",
+          "text": "Liberar o bucket publicamente e restringir por IP"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "O papel de instancia da credenciais temporarias com rotacao automatica via CloudTrail, sem segredo estatico na imagem. (C) e (A) vazam credenciais permanentes e sao o que se deve evitar. (D) depende de IP, que muda e nao e controle de acesso real."
+    },
+    {
+      "id": 15,
+      "domain": "Security and Compliance",
+      "text": "Uma empresa precisa que usuarios internos usem MFA no console e na AWS CLI. Qual recurso atende a isso?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Politicas de endpoint do VPC Endpoint"
+        },
+        {
+          "key": "B",
+          "text": "Criptografia de volumes EBS com chave do KMS"
+        },
+        {
+          "key": "C",
+          "text": "Identidades federadas com MFA condicional"
+        },
+        {
+          "key": "D",
+          "text": "Grupos de seguranca com regras de saida restritas"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "MFA condicional em identidades federadas exige o segundo fator no momento do login, tanto no console quanto na CLI. (B) protege dados em repouso, nao o acesso. (A) controla trafego de rede. (D) tambem e controle de rede."
+    },
+    {
+      "id": 16,
+      "domain": "Security and Compliance",
+      "text": "Qual das afirmacoes sobre o AWS Organizations esta CORRETA?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ele substitui o AWS Control Tower na criacao de contas"
+        },
+        {
+          "key": "B",
+          "text": "Ele consolida todos os custos em um unico boleto da AWS"
+        },
+        {
+          "key": "C",
+          "text": "Ele distribui o trafego entre varias contas da organizacao"
+        },
+        {
+          "key": "D",
+          "text": "Ele permite governs centralized de varias contas da organizacao"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "O Organizations centraliza o gerenciamento de varias contas, permitindo aplicar politicas de controle de servico, tags e politicas de IAM em lote. (C) e o papel de um balanceador. (B) existe consolidacao de fatura, mas nao e a funcao do servico. (A) sao complementares, nao substitutos."
+    },
+    {
+      "id": 17,
+      "domain": "Security and Compliance",
+      "text": "Uma empresa quer imobilizar as versoes 5, 6 e 7 do seu S3 por 7 anos contra exclusao acidental ou maliciosa. Qual recurso e o mais adequado?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Marcar os objetos com o S3 Object Lock em modo de compliance"
+        },
+        {
+          "key": "B",
+          "text": "Habilitar o Server Side Encryption com chave do KMS"
+        },
+        {
+          "key": "C",
+          "text": "Configurar o versionamento do bucket e limpar versoes antigas"
+        },
+        {
+          "key": "D",
+          "text": "Criar uma copia dos buckets em outra conta da organizacao"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "O Object Lock em modo de compliance impede a exclusao ate mesmo pelo proprietario da conta dentro do prazo retido. (C) nao impede exclusao de versao atual e depende de processo manual. (B) protege confidencialidade, nao integridade temporal. (D) cria copia, mas a original continua excluivel."
+    },
+    {
+      "id": 18,
+      "domain": "Security and Compliance",
+      "text": "Qual servico monitora e classifica continuamente dados sensiveis em buckets S3 para detectar exposicao acidental?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AWS Security Hub"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Macie"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Inspector"
+        },
+        {
+          "key": "D",
+          "text": "AWS GuardDuty"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "O Macie usa aprendizado automatizado para descobrir dados sensiveis e classificar o uso de dados sensiveis, com alertas de exposicao. (D) o GuardDuty detecta atividade maliciosa na conta. (C) o Inspector avalia vulnerabilidades em workloads. (A) o Security Hub agrega alertas de varios servicos."
+    },
+    {
+      "id": 19,
+      "domain": "Security and Compliance",
+      "text": "Um alerta de seguranca indica credenciais de acesso usadas de uma regiao que a empresa nao utiliza. Qual servico detectou esse padrao?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AWS Config"
+        },
+        {
+          "key": "B",
+          "text": "AWS Trusted Advisor"
+        },
+        {
+          "key": "C",
+          "text": "Amazon GuardDuty"
+        },
+        {
+          "key": "D",
+          "text": "AWS CloudTrail"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "O GuardDuty correlaciona sinais de ameaca, como uso de credenciais em regioes nao confiaveis, e gera achados de Possible Credential Exfiltration. (D) o CloudTrail e a fonte da informacao, mas nao classifica como ameaca. (A) e (B) auditam configuracao e otimizacao."
+    },
+    {
+      "id": 20,
+      "domain": "Security and Compliance",
+      "text": "Uma empresa precisa de auditoria de quais politicas de bucket estao violando um padrao interno. Qual servico atende a isso?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon CloudWatch com alarms de BytesDownloaded"
+        },
+        {
+          "key": "B",
+          "text": "Amazon S3 Inventory com classes de armazenamento"
+        },
+        {
+          "key": "C",
+          "text": "AWS Shield Advanced com regras de mitigacao"
+        },
+        {
+          "key": "D",
+          "text": "AWS Config com regras de conformidade avaliadas"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "O Config avalia continuamente a configuracao dos recursos contra regras definidas e sinaliza desvios, podendo corrigir automaticamente. (A) alerta sobre volume, nao sobre politica. (C) trata de DDoS. (B) e relatorio de inventario, nao de conformidade."
+    },
+    {
+      "id": 21,
+      "domain": "Security and Compliance",
+      "text": "Um desenvolvedor precisa consultar somente os buckets com o prefixo \"relatorios/\". Qual solucao segue o principio do menor privilegio?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Conceder acesso restrito aos recursos que correspondem ao prefixo"
+        },
+        {
+          "key": "B",
+          "text": "Compartilhar o usuario administrador com o desenvolvedor"
+        },
+        {
+          "key": "C",
+          "text": "Conceder s3:GetObject em todos os recursos da conta"
+        },
+        {
+          "key": "D",
+          "text": "Conceder s3:* em todos os buckets da organizacao"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Restringir o recurso ao prefixo entrega exatamente o que a tarefa exige, negando o resto por padrao. (C) e (D) dao acesso amplo demais. (B) concede privilege total e nao e menor privilegio."
+    },
+    {
+      "id": 22,
+      "domain": "Security and Compliance",
+      "text": "Qual dos casos abaixo e responsabilidade do CLIENTE no modelo de responsabilidade compartilhada?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Disponibilidade fisica dos racks do datacenter"
+        },
+        {
+          "key": "B",
+          "text": "Patches do sistema operacional da instancia EC2"
+        },
+        {
+          "key": "C",
+          "text": "Criptografia do trafego entre a AWS e a internet"
+        },
+        {
+          "key": "D",
+          "text": "Isolamento fisico entre datacenters"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Em EC2 o cliente administra o sistema operacional, incluindo patches, firewall do host e conta do sistema. (A) e (D) sao da AWS. (C) e ambigua: TLS entre cliente e AWS e responsabilidade de quem implementa a chamada."
+    },
+    {
+      "id": 23,
+      "domain": "Security and Compliance",
+      "text": "Uma empresa quer impedir que um bucket fique publico por engano. Qual combinacao e a mais efetiva?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Configurar o CloudFront sem origem direta do S3"
+        },
+        {
+          "key": "B",
+          "text": "Desativar o versionamento e confiar na revisao manual"
+        },
+        {
+          "key": "C",
+          "text": "Bloquear todo o acesso publico no nivel da conta e no bucket"
+        },
+        {
+          "key": "D",
+          "text": "Usar uma chave KMS compartilhada entre todos os buckets"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "As configuracoes de acesso publico no nivel da conta e do bucket sao o controle que impede a exposicao; as demais opcoes nao tratam do problema. (A) ainda permite acesso direto ao S3."
+    },
+    {
+      "id": 24,
+      "domain": "Security and Compliance",
+      "text": "Qual das afirmacoes sobre criptografia na AWS esta FALSA?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O AWS KMS permite criptografar dados em transito e em repouso"
+        },
+        {
+          "key": "B",
+          "text": "O S3, o EBS e o RDS oferecem criptografia em repouso"
+        },
+        {
+          "key": "C",
+          "text": "O TLS protege dados em transito entre o cliente e o servico"
+        },
+        {
+          "key": "D",
+          "text": "A criptografia em repouso e aplicada somente a volumes EBS"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "A criptografia em repouso existe em S3, EBS, RDS, DynamoDB e na maioria dos servicos com dado persistido; ela nao e exclusiva do EBS. (A) e (C) descrevem usos corretos."
+    },
+    {
+      "id": 25,
+      "domain": "Security and Compliance",
+      "text": "Uma empresa precisa de evidencias de que a AWS atende a ISO 27001 para um auditor externo. Qual servico fornece isso?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AWS Artifact"
+        },
+        {
+          "key": "B",
+          "text": "AWS Config Advanced"
+        },
+        {
+          "key": "C",
+          "text": "AWS Audit Manager"
+        },
+        {
+          "key": "D",
+          "text": "AWS Trusted Advisor"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "O Artifact disponibiliza relatorios de conformidade e certificacoes como ISO, SOC e PCI, assinados pela AWS e aceitaveis em auditoria. (C) o Audit Manager gera evidencias de um processo interno, nao substitui os relatorios da AWS. (D) e (B) sao de configuracao e recomendacao."
+    },
+    {
+      "id": 26,
+      "domain": "Security and Compliance",
+      "text": "Um|time precisa acessar recursos entre duas contas AWS mantendo as politicas de cada conta separadas. Qual opcao atende a isso?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Usar a mesma chave de API com escopo global"
+        },
+        {
+          "key": "B",
+          "text": "Usar papeis entre contas assumidos por cada conta"
+        },
+        {
+          "key": "C",
+          "text": "Compartilhar o mesmo usuario IAM nas duas contas"
+        },
+        {
+          "key": "D",
+          "text": "Criar um unico grupo de seguranca compartilhado"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Papeis entre contas permitem a cada conta manter suas proprias politicas enquanto a outra conta assume um papel limitado. (C) e (A) misturam identidades, o que impede revogar acesso de forma independente. (D) nao se aplica a identidade entre contas."
+    },
+    {
+      "id": 27,
+      "domain": "Security and Compliance",
+      "text": "Qual das opcoes e uma pratica de seguranca inadequada na AWS?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Manter a conta root sem uso e com MFA habilitado"
+        },
+        {
+          "key": "B",
+          "text": "Conceder acesso via grupo IAM em vez de usuario individual"
+        },
+        {
+          "key": "C",
+          "text": "Compartilhar uma chave de acesso entre aplicacoes distintas"
+        },
+        {
+          "key": "D",
+          "text": "Auditar acessos periodicamente com o AWS CloudTrail"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Compartilhar chave de acesso impede revogacao independente, complica a atribuicao de responsabilidade e dificulta a rotacao. (B), (D) e (A) sao recomendacoes validas."
+    },
+    {
+      "id": 28,
+      "domain": "Cloud Technology and Services",
+      "text": "Uma aplicacao precisa de armazenamento de objetos acessado por aplicacoes em varias regioes, com acesso restrito por identidade. Qual servico atende a isso?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon EBS"
+        },
+        {
+          "key": "B",
+          "text": "Amazon EBS Multi-Attach"
+        },
+        {
+          "key": "C",
+          "text": "Amazon EFS"
+        },
+        {
+          "key": "D",
+          "text": "Amazon S3"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "O S3 e o armazenamento de objetos com controle de acesso por identidade, replicacao entre regioes e alta durabilidade. (A) e (C) sao armazenamento de bloco e de arquivos ligados a instancia. (B) e um recurso de volume de bloco, nao de objetos."
+    },
+    {
+      "id": 29,
+      "domain": "Cloud Technology and Services",
+      "text": "Qual e a principal diferenca entre Amazon S3 e Amazon EBS?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O S3 escala horizontalmente, o EBS se anexa a uma instancia"
+        },
+        {
+          "key": "B",
+          "text": "O EBS e global, o S3 e restrito a uma regiao"
+        },
+        {
+          "key": "C",
+          "text": "O S3 exige conta Enterprise, o EBS aceita conta Free"
+        },
+        {
+          "key": "D",
+          "text": "O S3 cobra por armazenamento, o EBS cobra por IOPS"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "O S3 nao se anexa a maquinas e escala de forma independente; o EBS e um volume de bloco ligado a uma instancia dentro de uma Availability Zone. (D) simplifica demais e o EBS tambem cobra por GB. (B) esta invertido: ambos sao regionais. (C) e falso."
+    },
+    {
+      "id": 30,
+      "domain": "Cloud Technology and Services",
+      "text": "Uma empresa precisa de um banco relacional com patches e backups gerenciados, mantendo controle sobre o schema. Qual servico atende a isso?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon DynamoDB"
+        },
+        {
+          "key": "B",
+          "text": "Amazon RDS"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Redshift"
+        },
+        {
+          "key": "D",
+          "text": "Amazon ElastiCache"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "O RDS entrega motor relacional gerenciado com patches, backups e alta disponibilidade, mantendo o cliente responsavel pelo schema e pelos dados. (A) e NoSQL. (C) e data warehouse analitico. (D) e cache em memoria."
+    },
+    {
+      "id": 31,
+      "domain": "Cloud Technology and Services",
+      "text": "Quando um banco relacional nao atende aos requisitos de escala da empresa, qual opcao substitui o DynamoDB por menor complexidade operacional?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon ElastiCache com Redis"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Athena sobre arquivos no S3"
+        },
+        {
+          "key": "C",
+          "text": "Amazon RDS com Aurora Serverless"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Kinesis com modo provisionado"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Aurora Serverless escala automaticamente o banco relacional conforme a carga, sem a complexidade de gerenciar particionamento. (A) e cache, nao banco primario. (B) e consulta analitica sobre arquivos, sem transacoes. (D) e streaming de eventos."
+    },
+    {
+      "id": 32,
+      "domain": "Cloud Technology and Services",
+      "text": "Qual e a diferenca funcional entre AWS WAF e AWS Shield?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Shield filtra por IP e WAF filtra por camada de aplicacao"
+        },
+        {
+          "key": "B",
+          "text": "WAF gerencia chaves e Shield gerencia o balanceamento"
+        },
+        {
+          "key": "C",
+          "text": "Ambos protegem contra DDoS e voce paga pelo mesmo recurso"
+        },
+        {
+          "key": "D",
+          "text": "WAF filtra requisicoes e Shield absorve ataques volumetricos"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "WAF e uma camada de filtragem de requisicoes baseada em regras, enquanto Shield absorve volumetricos e inclui protecao gerenciada contra DDoS. (A) inverte as camadas. (B) nao corresponde a nenhum dos dois servicos."
+    },
+    {
+      "id": 33,
+      "domain": "Cloud Technology and Services",
+      "text": "Uma aplicacao precisa de execucao de funcoes disparadas por eventos, sem servidor para gerenciar. Qual modelo de precificacao se aplica?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cobrar por gb-segundo de tempo de execucao"
+        },
+        {
+          "key": "B",
+          "text": "Cobrar uma mensalidade fixa por funcao implantada"
+        },
+        {
+          "key": "C",
+          "text": "Cobrar por instancia reservada, independentemente do uso"
+        },
+        {
+          "key": "D",
+          "text": "Cobrar por trafego de entrada na regiao"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "O Lambda cobra apenas pelo tempo de execucao e memoria alocada, em blocos de gb-segundo, sem custo quando ocioso. (B) e (C) correspondem a outros modelos. (D) descreve cobranca de rede."
+    },
+    {
+      "id": 34,
+      "domain": "Cloud Technology and Services",
+      "text": "Um time precisa executar containers sem gerenciar o orquestrador. Qual servico de orquestracao gerenciada atende a isso?",
+      "options": [
+        {
+          "key": "A",
+          "text": "EC2 Self-Service com AMI customizada"
+        },
+        {
+          "key": "B",
+          "text": "Amazon ECS com Fargate"
+        },
+        {
+          "key": "C",
+          "text": "Amazon EKS sem gerenciar o cluster"
+        },
+        {
+          "key": "D",
+          "text": "AWS Batch em fila de prioridade"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "O ECS com Fargate e a opcao gerenciada que voce gerencia so os containers, sem provisionar servidores. (A) nao e orquestrador. (C) descreve um servico que exige gerenciar o cluster. (D) e processamento em lote, nao orquestracao contínua."
+    },
+    {
+      "id": 35,
+      "domain": "Cloud Technology and Services",
+      "text": "Qual servico resolve distribuicao geografica com roteamento DNS e baixa latencia para o usuario final?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon CloudFront com origem em EC2"
+        },
+        {
+          "key": "B",
+          "text": "AWS Global Accelerator com listener UDP"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Route 53"
+        },
+        {
+          "key": "D",
+          "text": "Elastic Load Balancing em modo Application"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "O Route 53 combina resolucao DNS com roteamento baseado em latencia, localizacao e saude dos destinos. (B) e aceleracao estatica, sem DNS proprio. (D) e balanceamento, nao resolucao de nomes. (A) e CDN de conteudo, com papel diferente."
+    },
+    {
+      "id": 36,
+      "domain": "Cloud Technology and Services",
+      "text": "Um workload precisa de acesso a dados compartilhados entre dezenas de instancias EC2, com baixa latencia e protocolo POSIX. Qual servico atende a isso?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon S3 com sitio único"
+        },
+        {
+          "key": "B",
+          "text": "Amazon EBS"
+        },
+        {
+          "key": "C",
+          "text": "Amazon EBS com io2"
+        },
+        {
+          "key": "D",
+          "text": "Amazon EFS"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "O EFS e um sistema de arquivos de rede que pode ser montado por varias instancias simultaneamente e oferece semantica de arquivos. (B) e (C) sao volumes de bloco que se anexam a uma instancia por vez. (A) e armazenamento de objetos, sem semantica de arquivo."
+    },
+    {
+      "id": 37,
+      "domain": "Cloud Technology and Services",
+      "text": "Qual das afirmacoes sobre AWS Lambda esta CORRETA?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ela suporta funcoes de ate 15 minutos de duracao maxima"
+        },
+        {
+          "key": "B",
+          "text": "Ela permite apenas linguagens compiladas, sem interpretadas"
+        },
+        {
+          "key": "C",
+          "text": "Ela exige uma instancia sempre ativa para executar as funcoes"
+        },
+        {
+          "key": "D",
+          "text": "Ela cobra pela memoria reservada mesmo sem execucao"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "O tempo maximo de execucao por requisicao no Lambda e de 15 minutos. (C) e falso: e serverless. (D) e falso: sem execucao, sem cobranca. (B) e falso: Python e Node.js sao interpretados e suportados."
+    },
+    {
+      "id": 38,
+      "domain": "Cloud Technology and Services",
+      "text": "Uma empresa quer auditar quem fez cada alteracao de configuracao, incluindo as feitas pelo console. Qual servico registra isso?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AWS Config"
+        },
+        {
+          "key": "B",
+          "text": "AWS CloudTrail"
+        },
+        {
+          "key": "C",
+          "text": "AWS X-Ray"
+        },
+        {
+          "key": "D",
+          "text": "Amazon CloudWatch Logs"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "O CloudTrail registra chamadas de API, incluindo as feitas pelo console, com identidade, hora, origem e recurso afetado. (D) e o armazenamento de logs, nao o registro de acoes. (A) guarda o estado da configuracao, nao o historico de quem alterou. (C) rastrea requisicoes em distributed tracing."
+    },
+    {
+      "id": 39,
+      "domain": "Cloud Technology and Services",
+      "text": "Qual e a diferenca entre AWS CloudWatch Logs e AWS CloudWatch Metrics?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Logs so aceitam JSON e metrics so aceitam CSV"
+        },
+        {
+          "key": "B",
+          "text": "Metrics exigem agente e Logs nao exigem nenhuma integração"
+        },
+        {
+          "key": "C",
+          "text": "Logs guardam eventos e metrics sao valores numericos no tempo"
+        },
+        {
+          "key": "D",
+          "text": "Logs substituem metrics em painel de monitoramento"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Logs sao registros temporais de eventos; metrics sao medidas numericas agregadas por janela de tempo. (A) e (B) sao falsas: ambos suportam varios formatos e coleta flexivel. (D) sao complementares."
+    },
+    {
+      "id": 40,
+      "domain": "Cloud Technology and Services",
+      "text": "Uma aplicacao em RDS apresenta conexoes excedentes no maximo. Qual alteracao tem o efeito mais direto no limite de conexoes?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Elevar o parametro max_connections e provisionar mais capacidade"
+        },
+        {
+          "key": "B",
+          "text": "Ativar o Auto Scaling no RDS sem ajuste de parametro"
+        },
+        {
+          "key": "C",
+          "text": "Aumentar a classe da instancia do RDS"
+        },
+        {
+          "key": "D",
+          "text": "Habilitar o RDS Proxy com pool de conexao"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "O RDS Proxy faz pool de conexao, permitindo que muitas conexoes de aplicacao compartilhem um numero menor de conexoes reais no banco. (A) tambem ajuda, mas exige mudar parametros e acompanhar o limite de memoria. (C) e (B) nao alteram diretamente o limite de conexoes."
+    },
+    {
+      "id": 41,
+      "domain": "Cloud Technology and Services",
+      "text": "Qual caso de uso se ajusta melhor ao Amazon SQS, e nao ao Amazon SNS?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Desacoplar componentes que processam tarefas com velocidade diferente"
+        },
+        {
+          "key": "B",
+          "text": "Notificar usuarios por e-mail em tempo quase real"
+        },
+        {
+          "key": "C",
+          "text": "Fazer fan-out de eventos para varios consumidores"
+        },
+        {
+          "key": "D",
+          "text": "Enviar a mesma mensagem para assinantes de varios topicos"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "SQS e fila: armazena a mensagem ate que um consumidor a processe, aliviando picos e desacoplando ritmos. (D), (B) e (C) sao casos de assinatura e fan-out, que correspondem ao SNS. (D) e (C) sao essencialmente o mesmo padrao de publicacao."
+    },
+    {
+      "id": 42,
+      "domain": "Cloud Technology and Services",
+      "text": "Qual das afirmacoes sobre AWS Trusted Advisor e AWS Config esta FALSA?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Config pode avaliar regras de conformidade continuamente"
+        },
+        {
+          "key": "B",
+          "text": "Config detecta uso malicioso de credenciais na conta"
+        },
+        {
+          "key": "C",
+          "text": "Trusted Advisor exibe recomendacoes que exigem acao humana"
+        },
+        {
+          "key": "D",
+          "text": "Trusted Advisor recomenda otimizacoes de custo e desempenho"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "A deteccao de uso malicioso de credenciais e feita pelo GuardDuty, nao pelo Config, que avalia configuracao em vez de ameacas. (D), (A) e (C) descrevem os dois servicos corretamente."
+    },
+    {
+      "id": 43,
+      "domain": "Cloud Technology and Services",
+      "text": "Qual e o proposito do AWS Elastic Disaster Recovery?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Orquestrar migracao de servidores para a nuvem"
+        },
+        {
+          "key": "B",
+          "text": "Otimizar consultas em um data warehouse"
+        },
+        {
+          "key": "C",
+          "text": "Fazer backup de um banco relacional em uma regiao"
+        },
+        {
+          "key": "D",
+          "text": "Gerenciar a distribuicao global de DNS para o site"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "O Elastic Disaster Recovery e um conjunto de recursos de recuperacao para bancos de dados relacionais, com replicacao, point-in-time recovery e criacao de clones. (D) e Route 53. (A) e CloudEndure Migration. (B) e Redshift."
+    },
+    {
+      "id": 44,
+      "domain": "Cloud Technology and Services",
+      "text": "Um desenvolvedor quer que o pipeline de CI/CD suba a infraestrutura de forma reprodutivel. Qual servico atende a isso?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AWS CodeStar Connections"
+        },
+        {
+          "key": "B",
+          "text": "AWS Elastic Beanstalk"
+        },
+        {
+          "key": "C",
+          "text": "Amazon EventBridge"
+        },
+        {
+          "key": "D",
+          "text": "AWS CloudFormation"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "O CloudFormation provisiona infraestrutura a partir de templates versionados, tornando a execucao reprodutivel e revisavel. (B) faz deploy de aplicacao sem gerenciar a infraestrutura subjacente. (A) integra repositorios git. (C) roteia eventos entre servicos."
+    },
+    {
+      "id": 45,
+      "domain": "Cloud Technology and Services",
+      "text": "Qual e a diferenca entre AWS Global Accelerator e Amazon CloudFront?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CloudFront acelera a entrega de conteudo e o Global Accelerator e para aplicacoes"
+        },
+        {
+          "key": "B",
+          "text": "Ambos usam exclusivamente o protocolo HTTP na borda"
+        },
+        {
+          "key": "C",
+          "text": "Global Accelerator e para JOGOS, CloudFront e para sites"
+        },
+        {
+          "key": "D",
+          "text": "Global Accelerator aceita enderecos IP estaticos como origem"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "O Global Accelerator e voltado a aceleracao de aplicacoes, com IPs estaticos, e funciona com TCP, UDP e HTTP. O CloudFront e CDN de conteudo com foco em HTTP. (B) e falso: o Global Accelerator tambem trata TCP e UDP."
+    },
+    {
+      "id": 46,
+      "domain": "Cloud Technology and Services",
+      "text": "Qual das afirmacoes sobre AWS Secrets Manager esta CORRETA?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ele substitui o CloudWatch Logs em logging de auditoria"
+        },
+        {
+          "key": "B",
+          "text": "Ele armazena e rotaciona segredos de aplicacao de forma automatica"
+        },
+        {
+          "key": "C",
+          "text": "Ele e um substituto do AWS KMS para criptografar volumes"
+        },
+        {
+          "key": "D",
+          "text": "Ele obrigatoriamente armazena senhas em texto claro"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Secrets Manager centraliza credenciais de aplicacao, suporta rotacao automatica e integracao com RDS. (C) e (A) sao falsas: nao substitui KMS nem CloudWatch. (D) e falsa: os segredos sao criptografados em repouso."
+    },
+    {
+      "id": 47,
+      "domain": "Cloud Technology and Services",
+      "text": "Qual e o proposito das AWS Network ACLs em relacao aos security groups?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sao applied na mesma camada, apenas mais rapidas"
+        },
+        {
+          "key": "B",
+          "text": "Substituem os security groups em todas as instancias"
+        },
+        {
+          "key": "C",
+          "text": "Sao subnet-level, stateful e permitem negacao explicita"
+        },
+        {
+          "key": "D",
+          "text": "Sao network-wide, stateful e permitem negacao explicita"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Network ACLs sao aplicadas a subnet, sao stateless e suportam negao explicita e ordenacao de regras. Security groups sao stateful, a nivel de instancia ou ENI. (A), (D) e (B) descrevem o modelo errado."
+    },
+    {
+      "id": 48,
+      "domain": "Cloud Technology and Services",
+      "text": "Uma empresa quer mover petabytes de dados do datacenter para a AWS com o menor tempo possivel. Qual opcao atende a isso?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AWS DataSync sobre a internet"
+        },
+        {
+          "key": "B",
+          "text": "AWS Direct Connect com 10 Gbps"
+        },
+        {
+          "key": "C",
+          "text": "AWS Storage Gateway com gateway de fita"
+        },
+        {
+          "key": "D",
+          "text": "AWS Snowball com dispositivos fisicos"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "O Snowball envia dispositivos fisicos ate a regiao, aproveitando a velocidade do transporte, dominantando qualquer transferencia de rede. (B) e mais rapido que (A), mas muito mais lento que transporte fisico. (C) usa fita, o que exige acesso fisico no local."
+    },
+    {
+      "id": 49,
+      "domain": "Cloud Technology and Services",
+      "text": "Qual servico AWS permite que o usuario decodifique uma mensagem encriptada com a chave publica de uma empresa?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AWS KMS"
+        },
+        {
+          "key": "B",
+          "text": "AWS CloudHSM"
+        },
+        {
+          "key": "C",
+          "text": "AWS Certificate Manager"
+        },
+        {
+          "key": "D",
+          "text": "AWS Secrets Manager"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "O KMS suporta pares de chaves assimetricas, permitindo encriptar com a chave publica da empresa e decodificar com a privada. (D) e para segredos. (C) gerencia certificados X.509. (B) e um hardware security module dedicado."
+    },
+    {
+      "id": 50,
+      "domain": "Cloud Technology and Services",
+      "text": "Qual dos servicos abaixo tem operacao SERVERLESS por definicao?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Aurora"
+        },
+        {
+          "key": "B",
+          "text": "AWS Lambda"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Redshift"
+        },
+        {
+          "key": "D",
+          "text": "Amazon S3"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Lambda e serverless: o cliente nao gerencia servidor, capacidade nem sistema operacional. (C) e (A) exigem um cluster de banco provisionado. (D) e um servico gerenciado, mas de armazenamento, nao de execucao."
+    },
+    {
+      "id": 51,
+      "domain": "Billing, Pricing, and Support",
+      "text": "Qual e a diferenca entre AWS Budgets e AWS Cost Explorer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Budgets analisa e Cost Explorer executa"
+        },
+        {
+          "key": "B",
+          "text": "Budgets e gratuito e Cost Explorer e pago"
+        },
+        {
+          "key": "C",
+          "text": "Budgets alerta e Cost Explorer visualize e analisa"
+        },
+        {
+          "key": "D",
+          "text": "Ambos apuralmente o mesmo relatorio"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Budgets define orcamento e dispara alertas; Cost Explorer visualiza, agrupa e projeta custos. (A) inverte as funcoes. (D) sao recursos complementares. (B) e falso: ambos fazem parte da camada de custo sem custo adicional."
+    },
+    {
+      "id": 52,
+      "domain": "Billing, Pricing, and Support",
+      "text": "Qual ferramenta deve ser usada para estimar o custo de uma migracao antes de construir a arquitetura?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AWS Cost and Usage Report"
+        },
+        {
+          "key": "B",
+          "text": "AWS Compute Optimizer"
+        },
+        {
+          "key": "C",
+          "text": "AWS Trusted Advisor"
+        },
+        {
+          "key": "D",
+          "text": "AWS Pricing Calculator"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "O Pricing Calculator estima custo por workload antes do provisionamento. (A) e um relatorio de uso real, util para analise pos-implantacao. (B) recomenda tamanhos de instancia apos observar o uso."
+    },
+    {
+      "id": 53,
+      "domain": "Billing, Pricing, and Support",
+      "text": "Uma empresa com previsao de demanda estavel e continua ao longo de tres anos quer reduzir o custo de EC2. Qual opcao oferece o maior desconto sustentado?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Savings Plans de tres anos para compute"
+        },
+        {
+          "key": "B",
+          "text": "Instancias reservadas de um ano para o S3"
+        },
+        {
+          "key": "C",
+          "text": "Instancias On-Demand com compromisso none"
+        },
+        {
+          "key": "D",
+          "text": "Instancias Spot com capacidade reservada"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Savings Plans de tres anos trocam compromisso de uso por desconto maior e se ajustam a uma familia de servicos. (C) nao tem desconto. (D) Spot nao e garantido e nao combina com previsao estavel. (B) instancia reservada de S3 nao existe: RDS e o alvo tipico."
+    },
+    {
+      "id": 54,
+      "domain": "Billing, Pricing, and Support",
+      "text": "Qual e a definicao correta do AWS Free Tier?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Acesso a todos os servicos sem limite por 12 meses"
+        },
+        {
+          "key": "B",
+          "text": "Servicos com limites de uso, incluindo sempre gratuito e por 12 meses"
+        },
+        {
+          "key": "C",
+          "text": "Desconto automatico aplicado a todo servico de consumo"
+        },
+        {
+          "key": "D",
+          "text": "Creditos mensais renovaveis enquanto a conta existir"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "O Free Tier combina tres categorias: sempre gratuito, 12 meses e creditos de teste, todas com limites de uso definidos. (A) e (D) descrevem acesso irrestrito, o que nao existe. (C) confunde com desconto comercial."
+    },
+    {
+      "id": 55,
+      "domain": "Billing, Pricing, and Support",
+      "text": "Uma empresa de ecommerce sofre com custos imprevisiveis apos o Black Friday. Qual opcao AWS reduz esse risco?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reduzir todas as instancias On-Demand para Spot"
+        },
+        {
+          "key": "B",
+          "text": "Ativar o AWS Cost Explorer Forecasts"
+        },
+        {
+          "key": "C",
+          "text": "Configurar AWS Budgets com alertas de custo"
+        },
+        {
+          "key": "D",
+          "text": "Migrar o banco de dados para o DynamoDB on-demand"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Budgets com alertas detectam desvios de gasto em tempo real e permitem agir antes que a conta dispare. (B) e analitico, avisa depois. (A) e (D) sao mudancas de arquitetura, nao de controle de custo."
+    },
+    {
+      "id": 56,
+      "domain": "Billing, Pricing, and Support",
+      "text": "Um cliente usa recursos fora do horario comercial e percebeu que a conta subiu. Qual e a acao recomendada para a curto prazo?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Contatar o suporte para obter desconto"
+        },
+        {
+          "key": "B",
+          "text": "Reduzir todas as instancias Spot para Spot"
+        },
+        {
+          "key": "C",
+          "text": "Migrar recursos ociosos para instâncias reservadas"
+        },
+        {
+          "key": "D",
+          "text": "Encerrar recursos nao utilizados e agendar desligamento"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Encerrar recursos ociosos e agendar o desligamento de ambientes fora do horario elimina o gasto parado imediatamente. (C) e (B) sao recomendacoes para workloads de producao, nao para ociosidade. (A) nao e uma acao de reducao imediata."
+    },
+    {
+      "id": 57,
+      "domain": "Billing, Pricing, and Support",
+      "text": "Qual dos servicos de suporte da AWS e gratuito, mas NAO oferece atendimento por telefone?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Suporte Basico"
+        },
+        {
+          "key": "B",
+          "text": "Suporte Business"
+        },
+        {
+          "key": "C",
+          "text": "Suporte Developer"
+        },
+        {
+          "key": "D",
+          "text": "Suporte Enterprise"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "O suporte Basico e gratuito, com documentacao e foruns, sem atendimento por telefone. (C) Developer e pago e ainda sem telefone. (B) e (D) oferecem atendimento 24/7 por telefone."
+    },
+    {
+      "id": 58,
+      "domain": "Billing, Pricing, and Support",
+      "text": "Um cliente precisa de tempo de resposta garantido de menos de 15 minutos para incidentes criticos de producao. Qual plano atende a esse requisito?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Suporte Developer"
+        },
+        {
+          "key": "B",
+          "text": "Suporte Business"
+        },
+        {
+          "key": "C",
+          "text": "Nenhum plano garante tempo de resposta"
+        },
+        {
+          "key": "D",
+          "text": "Suporte Basico"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "O Business oferece acesso 24/7 por telefone, chat e e-mail, com tempo de resposta de ate 1 hora, sendo o plano que cobre o requisito. (D) e (A) sao restritos. (C) e falso: os planos pagos trazem SLA de resposta."
+    },
+    {
+      "id": 59,
+      "domain": "Billing, Pricing, and Support",
+      "text": "Qual e a finalidade do AWS Organizations em um contexto de custos?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Consolidar o uso de Savings Plans entre contas"
+        },
+        {
+          "key": "B",
+          "text": "Otimizar o tamanho das instancias automaticamente"
+        },
+        {
+          "key": "C",
+          "text": "Aplicar orcamentos e politicas de custo de forma centralizada"
+        },
+        {
+          "key": "D",
+          "text": "Enviar notificacoes de custo por e-mail"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "O Organizations permite definir orcamentos e politicas de governanca de custo aplicados a todas as contasmember. (A) e (D) sao recursos de outros servicos. (B) e o Compute Optimizer."
+    },
+    {
+      "id": 60,
+      "domain": "Billing, Pricing, and Support",
+      "text": "Qual e a diferenca entre AWS Organizations e AWS Control Tower?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Control Tower agrupa e Organizations aplica IAM"
+        },
+        {
+          "key": "B",
+          "text": "Organizations esubstitui o Control Tower em toda situacao"
+        },
+        {
+          "key": "C",
+          "text": "Organizations e mais antigo e ambas fazem o mesmo"
+        },
+        {
+          "key": "D",
+          "text": "Organizations agrupa contas e Control Tower as governa com guardrails"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Organizations organiza e consolida as contas; Control Tower aplica regras de governanca e padroes de conta em cima dessas contas. (C) e (B) sao falsas. (A) inverte os papeis."
+    },
+    {
+      "id": 61,
+      "domain": "Billing, Pricing, and Support",
+      "text": "Um cliente quer reduzir custos. Qual e a recomendacao mais adequada?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fechar recursos ociosos e usar instancias Spot quando tolerante"
+        },
+        {
+          "key": "B",
+          "text": "Ativar o Amazon CloudFront para reduzir a banda"
+        },
+        {
+          "key": "C",
+          "text": "Reduzir a taxa de replicacao de dados do S3"
+        },
+        {
+          "key": "D",
+          "text": "Migrar para o servico mais barato em todos os cenarios"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Oeconomia vem de eliminar desperdicio: encerrar o que nao e usado e usar capacidade de menor preco quando o trabalho tolera interrupcao. (B) e (D) sao genericas e nao garantem economia. (C) pode comprometer a resiliencia sem economia relevante."
+    },
+    {
+      "id": 62,
+      "domain": "Billing, Pricing, and Support",
+      "text": "Qual o AWS Compute Optimizer e sua principal funcao?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Alertar quando o orcamento do mes e excedido"
+        },
+        {
+          "key": "B",
+          "text": "Recomendar o tamanho otimo de instancia com base no uso real"
+        },
+        {
+          "key": "C",
+          "text": "Distribuir o trafego entre instancias em multiplas regioes"
+        },
+        {
+          "key": "D",
+          "text": "Corrigir automaticamente a configuracao fora de conformidade"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "O Compute Optimizer analisa metricas de uso e recomenda familia e tamanho de instancia com melhor custo-beneficio. (D) e o AWS Config. (A) e o Budgets. (C) e o balanceamento global."
+    },
+    {
+      "id": 63,
+      "domain": "Billing, Pricing, and Support",
+      "text": "Qual das afirmacoes sobre AWS Marketplace e FALSA?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oferece cobrancas consolidada na fatura da AWS"
+        },
+        {
+          "key": "B",
+          "text": "Permite comprar software de terceiros e executar na sua conta"
+        },
+        {
+          "key": "C",
+          "text": "Substitui a AWS Organizations na governanca de contas"
+        },
+        {
+          "key": "D",
+          "text": "Oferece produtos open-source e comerciais de terceiros"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Marketplace e catalogo comercial; nao substitui a governanca de contas, que e funcao do Organizations e do Control Tower. (B), (D) e (A) sao corretas."
+    },
+    {
+      "id": 64,
+      "domain": "Billing, Pricing, and Support",
+      "text": "Qual e a acao recomendada quando a empresa percebe que uma conta AWS esta comprometida?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Apagar a conta e criar outra imediatamente"
+        },
+        {
+          "key": "B",
+          "text": "Renovar todas as instancias EC2 com o menor custo"
+        },
+        {
+          "key": "C",
+          "text": "Reativar a conta root para gerenciar os recursos"
+        },
+        {
+          "key": "D",
+          "text": "Desabilitar as chaves de acesso afetadas e preservar as evidencias"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Desabilitar as credenciais afetadas corta o acesso do atacante e preservar as evidencias do CloudTrail e do GuardDuty permite a investigacao. (A) pode destruir as evidencias. (B) nao contem o incidente. (C) o uso de root sem necessidade agrava a exposicao."
+    },
+    {
+      "id": 65,
+      "domain": "Billing, Pricing, and Support",
+      "text": "Qual das afirmacoes sobre AWS Organizations, AWS Control Tower e AWS Landing Zone e CORRETA?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Organizations organiza e consolida, Control Tower governa, Landing Zone e um padrao"
+        },
+        {
+          "key": "B",
+          "text": "Control Tower substitui Landing Zone em contas unicas"
+        },
+        {
+          "key": "C",
+          "text": "Sao tres nomes do mesmo servico da AWS"
+        },
+        {
+          "key": "D",
+          "text": "Landing Zone substitui Organizations em contas multiplas"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Organizations organiza e consolida as contas; Control Tower aplica regras de governanca; Landing Zone designa o padrao de contas, identidade, rede e governanca definido para a organizacao. (C), (D) e (B) tratam os tres como equivalentes."
+    }
+  ]
+}

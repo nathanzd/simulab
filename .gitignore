@@ -1,0 +1,111 @@
+# ---------------------------------------------------------------------------
+# Segredos -- NUNCA versionar
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+!.gitkeep
+
+# ---------------------------------------------------------------------------
+# Python (apps/api)
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# ---------------------------------------------------------------------------
+# Node / monorepo (packages/content, apps/landing)
+# ---------------------------------------------------------------------------
+node_modules/
+.pnpm-store/
+*.tsbuildinfo
+.npm/
+.yarn/
+
+# ---------------------------------------------------------------------------
+# Expo / React Native (apps/app)
+# ---------------------------------------------------------------------------
+.expo/
+.expo-shared/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+web-build/
+dist/
+expo-env.d.ts
+
+# ---------------------------------------------------------------------------
+# Infraestrutura
+# ---------------------------------------------------------------------------
+infra/compose/.env
+infra/data/
+infra/caddy/data/
+infra/caddy/config/
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.gz
+
+# ---------------------------------------------------------------------------
+# Logs e temporarios
+# ---------------------------------------------------------------------------
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+tmp/
+.temp/
+.partes/
+*.part
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------------------
+# Editores / SO
+# ---------------------------------------------------------------------------
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+
+# ---------------------------------------------------------------------------
+# Testes
+# ---------------------------------------------------------------------------
+coverage/
+.nyc_output/
+
+# ===========================================================================
+# NAO IGNORAR (conteudo do produto -- precisa ser versionado)
+# ===========================================================================
+# Os arquivos abaixo sao o produto e DEVEM estar no git:
+#   simulados/**/*.json            -- catalogo de simulados
+#   Simulados_AWS_*/*.md           -- fonte Markdown dos simulados
+#   public/modelos/*.json          -- schema e modelo de exemplo
+#   docs/*.md                      -- plano e decisoes
+#   infra/                         -- docker-compose, Caddyfile, scripts
+# ===========================================================================

@@ -1,0 +1,16 @@
+﻿{
+    "version":  1,
+    "builtin":  [
+                    "aws",
+                    "microsoft",
+                    "itil",
+                    "comptia",
+                    "google",
+                    "cisco",
+                    "pmi",
+                    "oracle"
+                ],
+    "custom":  [
+
+               ]
+}
