@@ -1,0 +1,81 @@
+# Orquestracao de desenvolvimento do Simulab.
+#
+# Este arquivo NAO e o compose de producao. Ele sobe API + PostgreSQL e nao
+# expoe o Postgres no host alem de loopback, porque o objetivo aqui e o
+# feedback curto do ciclo de desenvolvimento. O compose de producao, com Caddy,
+# backups e dominio, e `infra/compose/docker-compose.prod.yml`.
+#
+# Uso:
+#   docker compose --env-file ../../.env up -d db
+#   docker compose --env-file ../../.env up -d api
+#   docker compose run --rm api alembic upgrade head
+#   docker compose run --rm api python -m app.scripts.seed
+
+name: simulab
+
+x-db-env: &db-env
+  POSTGRES_DB: ${POSTGRES_DB:-simulab}
+  POSTGRES_USER: ${POSTGRES_USER:-simulab}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+  POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+
+x-db-health: &db-health
+  test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-simulab} -d ${POSTGRES_DB:-simulab}"]
+  interval: 5s
+  timeout: 5s
+  # 12 tentativas x 5s = 60s de tolerancia. Postgres em container costuma
+  # subir em poucos segundos; uma imagem grande baixando pela primeira vez e
+  # o caso lento, e nao queremos a API reiniciando em loop por causa disso.
+  retries: 12
+  start_period: 10s
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      <<: *db-env
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck: *db-health
+    # Dumpar o dump no log da mao. `docker compose down` sem -v preserva os
+    # dados; para zerar de verdade e preciso `down -v`.
+    command:
+      - postgres
+      - -c
+      - log_min_duration_statement=200
+
+  api:
+    build:
+      context: ../..
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DEBUG: ${DEBUG:-false}
+      DATABASE_URL: >-
+        postgresql+asyncpg://${POSTGRES_USER:-simulab}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-simulab}
+      # Os nomes sao os do config.py: SECRET_KEY e PASSWORD_PEPPER.
+      SECRET_KEY: ${SECRET_KEY:?defina SECRET_KEY no .env}
+      PASSWORD_PEPPER: ${PASSWORD_PEPPER:?defina PASSWORD_PEPPER no .env}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8081,http://localhost:19006}
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  pgdata:
