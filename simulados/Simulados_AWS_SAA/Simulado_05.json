@@ -6,7 +6,7 @@
   "totalQuestions": 65,
   "recommendedMinutes": 130,
   "passThreshold": 72,
-  "passDescription": "720/1000 (pontuacao escalada) - aproximadamente 72% de acertos",
+  "passDescription": "720/1000 (pontuação escalada) - aproximadamente 72% de acertos",
   "domains": [
     {
       "name": "Design Secure Architectures",
@@ -29,7 +29,7 @@
     {
       "id": 1,
       "domain": "Design Secure Architectures",
-      "text": "Uma empresa com 6.500 colaboradores usa o Azure AD como provedor de identidade e hoje cria IAM users com chaves de acesso em 40 contas members da organizacao. A meta e permitir login unico no console sem credencial de longa duracao. Qual desenho atende com menos trabalho de operacao?",
+      "text": "Uma empresa com 6.500 colaboradores usa o Azure AD como provedor de identidade e hoje cria usuários do IAM com chaves de acesso em 40 contas-membro da organização. A meta é permitir login único no console sem credencial de longa duração. Qual arquitetura atende com menor esforço operacional?",
       "options": [
         {
           "key": "A",
@@ -41,24 +41,24 @@
         },
         {
           "key": "C",
-          "text": "Cadastrar os 6.500 colaboradores como IAM users e trocar a senha de cada um a cada 90 dias"
+          "text": "Cadastrar os 6.500 colaboradores como usuários do IAM e trocar a senha de cada um a cada 90 dias"
         },
         {
           "key": "D",
-          "text": "Criar uma role por grupo de usuario com trust de AssumeRole e guardar as chaves no Parameter Store"
+          "text": "Criar uma role por grupo de usuário com trust de AssumeRole e guardar as chaves no Parameter Store"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "A correta e (A). O IAM aceita SAML 2.0 como provedor federado, e a trust policy da role passa a confiar nas assercoes assinadas do IdP: o login entra no console e a credencial continua temporaria. (C) conserva 6.500 identidades e 40 contas para sincronizar, que e o problema original. (D) devolve a tarefa de guardar segredo, o oposto de federar. (B) o console nao e publicado atras de gateway, e um JWT so vale onde existe recurso que o valide."
+      "explanation": "A alternativa correta é (A). O IAM aceita SAML 2.0 como provedor federado, e a trust policy da role passa a confiar nas asserções assinadas do IdP: o login entra no console e a credencial continua temporária. (C) conserva 6.500 identidades e 40 contas para sincronizar, que é o problema original. (D) devolve a tarefa de guardar segredo, o oposto de federar. (B) O console não é publicado atrás de gateway, e um JWT só vale onde existe recurso que o valide."
     },
     {
       "id": 2,
       "domain": "Design Secure Architectures",
-      "text": "O pipeline de integracao continua roda em um provedor de CI de terceiros, dentro de uma conta AWS de producao, e hoje recebe uma access key de longa duracao guardada no cofre do provedor. A politica da empresa proibe chave estatica. Como a federacao resolve isso?",
+      "text": "O pipeline de integração contínua roda em um provedor de CI de terceiros, dentro de uma conta AWS de produção, e hoje recebe uma access key de longa duração guardada no cofre do provedor. A política da empresa proíbe chave estática. Como a federação resolve isso?",
       "options": [
         {
           "key": "A",
-          "text": "Publicar o provedor de CI como provedor SAML 2.0 e assinar os jobs com um token de sessao do console"
+          "text": "Publicar o provedor de CI como provedor SAML 2.0 e assinar os jobs com um token de sessão do console"
         },
         {
           "key": "B",
@@ -66,24 +66,24 @@
         },
         {
           "key": "C",
-          "text": "Cadastrar o provedor de CI como IAM user e rotacionar a access key a cada 30 dias pelo cofre do provedor"
+          "text": "Cadastrar o provedor de CI como usuário do IAM e rotacionar a access key a cada 30 dias pelo cofre do provedor"
         },
         {
           "key": "D",
-          "text": "Criar uma role com trust de Service e entregar a credencial do pipeline por referencia dinamica"
+          "text": "Criar uma role com trust de Service e entregar a credencial do pipeline por referência dinâmica"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "A correta e (B). Com OIDC o provedor emite um token assinado para a audience da conta, e a trust policy confere issuer e audience: o pipeline recebe credencial temporaria e nenhuma chave estatica e criada. (C) a chave continua existindo, que e o que a politica proibe. (A) SAML 2.0 serve para federar pessoas ao console, nao um pipeline de CI. (D) trust de Service exige que um servico da AWS assuma a role, o que nao e o provedor externo."
+      "explanation": "A alternativa correta é (B). Com OIDC o provedor emite um token assinado para a audience da conta, e a trust policy confere issuer e audience: o pipeline recebe credencial temporária e nenhuma chave estática é criada. (C) A chave continua existindo, que é o que a política proíbe. (A) SAML 2.0 serve para federar pessoas ao console, não um pipeline de CI. (D) trust de Service exige que um serviço da AWS assuma a role, o que não é o provedor externo."
     },
     {
       "id": 3,
       "domain": "Design Secure Architectures",
-      "text": "Depois de migrar 40 contas para o IAM Identity Center, sobraram 3.200 IAM users criados por uma plataforma de CRM, um por cliente. Qual e a leitura correta sobre o que o Identity Center substitui?",
+      "text": "Depois de migrar 40 contas para o IAM Identity Center, sobraram 3.200 usuários do IAM criados por uma plataforma de CRM, um por cliente. Qual é a leitura correta sobre o que o Identity Center substitui?",
       "options": [
         {
           "key": "A",
-          "text": "Ele substitui as policies de recurso, permitindo negar acesso a um bucket por atributo do usuario"
+          "text": "Ele substitui as policies de recurso, permitindo negar acesso a um bucket por atributo do usuário"
         },
         {
           "key": "B",
@@ -91,20 +91,20 @@
         },
         {
           "key": "C",
-          "text": "Ele substitui o IAM user e a chave de longa duracao, com roles criadas na conta de destino e credencial temporaria"
+          "text": "Ele substitui o usuário do IAM e a chave de longa duração, com roles criadas na conta de destino e credencial temporária"
         },
         {
           "key": "D",
-          "text": "Ele substitui o provedor de identidade, que passa a ser a fonte unica de autenticacao com senha gerenciada"
+          "text": "Ele substitui o provedor de identidade, que passa a ser a fonte única de autenticação com senha gerenciada"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "A correta e (C). O Identity Center substitui identidade distribuida dentro da conta por identidade federada no IdP: o login cria uma role na conta de destino, com sessao temporaria e sem access key. (A) quem nega por atributo continua sendo a policy de recurso ou a SCP. (D) o provedor externo segue autenticando, e senha gerenciada e opcional. (B) service-linked role e criatura da AWS por servico, nao do Identity Center."
+      "explanation": "A alternativa correta é (C). O Identity Center substitui identidade distribuída dentro da conta por identidade federada no IdP: o login cria uma role na conta de destino, com sessão temporária e sem access key. (A) quem nega por atributo continua sendo a policy de recurso ou a SCP. (D) O provedor externo segue autenticando, e senha gerenciada é opcional. (B) A função vinculada ao serviço é criada pela AWS para cada serviço, não do Identity Center."
     },
     {
       "id": 4,
       "domain": "Design Secure Architectures",
-      "text": "A organizacao tem 310 contas e a conta de cobranca e a mesma conta de gerenciamento. Um time pediu para hospedar nessa conta o portal interno de Pricing, que hoje roda em 6 instancias EC2. Qual recomendacao de arquitetura atende as duas restricoes?",
+      "text": "A organização tem 310 contas e a conta de cobrança é a mesma conta de gerenciamento. Um time pediu para hospedar nessa conta o portal interno de Pricing, que hoje roda em 6 instâncias EC2. Qual recomendação de arquitetura atende às duas restrições?",
       "options": [
         {
           "key": "A",
@@ -112,49 +112,49 @@
         },
         {
           "key": "B",
-          "text": "Mover o portal para uma conta member e criar uma SCP de excecao que libere o uso de EC2 nessa conta"
+          "text": "Mover o portal para uma conta-membro e criar uma SCP de exceção que libere o uso de EC2 nessa conta"
         },
         {
           "key": "C",
-          "text": "Criar a organizacao com a conta de cobranca separada da conta de gerenciamento e manter o portal na antiga"
+          "text": "Criar a organização com a conta de cobrança separada da conta de gerenciamento e manter o portal na antiga"
         },
         {
           "key": "D",
-          "text": "Manter a conta de gerenciamento so para Governanca, Organizations e cobranca, e usar uma conta member"
+          "text": "Manter a conta de gerenciamento só para Governança, Organizations e cobrança, e usar uma conta-membro"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "A correta e (D). A conta de gerenciamento concentra governanca, Organizations e pagamento; o workload vai para uma conta member, isolado do escopo de governanca e com ciclo de vida proprio. (A) SCP nao concede instancia: ela apenas limita o que a conta pode fazer. (C) separar cobranca de gerenciamento e valido, mas deixa o portal onde ele nao deveria estar. (B) SCP de excecao e remendo, porque o problema e o local da carga, nao a permissao."
+      "explanation": "A alternativa correta é (D). A conta de gerenciamento concentra governança, Organizations e pagamento; o workload vai para uma conta-membro, isolado do escopo de governança e com ciclo de vida próprio. (A) SCP não concede instância: ela apenas limita o que a conta pode fazer. (C) separar cobrança de gerenciamento é válido, mas deixa o portal onde ele não deveria estar. (B) SCP de exceção é um paliativo, porque o problema é o local da carga, não a permissão."
     },
     {
       "id": 5,
       "domain": "Design Secure Architectures",
-      "text": "Uma OU nova tem 40 contas. O time de governanca anexa uma SCP com Allow para s3 e sts e nenhuma NotAction, esperando que isso libere as duas acoes. No teste, o usuario continua recebendo AccessDenied. Qual e o comportamento correto de uma SCP?",
+      "text": "Uma OU nova tem 40 contas. O time de governança anexa uma SCP com Allow para s3 e sts e nenhuma NotAction, esperando que isso libere as duas ações. No teste, o usuário continua recebendo AccessDenied. Qual é o comportamento correto de uma SCP?",
       "options": [
         {
           "key": "A",
-          "text": "A SCP atua como teto: um Allow nao concede nada, e a permissao vem da policy de identidade ou de recurso"
+          "text": "A SCP atua como teto: um Allow não concede nada, e a permissão vem da policy de identidade ou de recurso"
         },
         {
           "key": "B",
-          "text": "A SCP e somada a policy de identidade, e as acoes permitidas pela SCP ficam liberadas para todos"
+          "text": "A SCP é somada a policy de identidade, e as ações permitidas pela SCP ficam liberadas para todos"
         },
         {
           "key": "C",
-          "text": "A SCP so e avaliada depois que a conta assina o termo de uso de cada servico novo liberado"
+          "text": "A SCP só é avaliada depois que a conta assina o termo de uso de cada serviço novo liberado"
         },
         {
           "key": "D",
-          "text": "A SCP nao alcanca contas criadas antes da anexacao, que precisam de adesao explicita a politica"
+          "text": "A SCP não alcança contas criadas antes da anexação, que precisam de adesão explícita a política"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "A correta e (A). A SCP e um limite superior e nao cria permissao: o Allow dela so evita que um teto mais restrito bloqueie, e o acesso continuaDepending de policy de identidade ou de recurso. (C) a assinatura de termo e do servico, nao da conta. (B) nao e union: e interseccao com identidade e recurso, e Deny explicito vence em qualquer camada. (D) vale para todas as contas sob a OU, criadas antes ou depois."
+      "explanation": "A alternativa correta é (A). A SCP é um limite superior e não cria permissão: o Allow dela só evita que um teto mais restrito bloqueie, e o acesso continua dependendo da política de identidade ou de recurso. (C) A assinatura de termo e do serviço, não dá conta. (B) não é union: e intersecção com identidade e recurso, e Deny explícito vence em qualquer camada. (D) vale para todas as contas sob a OU, criadas antes ou depois."
     },
     {
       "id": 6,
       "domain": "Design Secure Architectures",
-      "text": "Um contractor tem uma role de SSO com AdministratorAccess na conta de auditoria, mas a empresa quer limitar o efeito a s3:GetObject e s3:ListBucket em um unico bucket, por 90 dias. Onde a restricao deve ser escrita?",
+      "text": "Um contractor tem uma role de SSO com AdministratorAccess na conta de auditoria, mas a empresa quer limitar o efeito a s3:GetObject e s3:ListBucket em um único bucket, por 90 dias. Onde a restrição deve ser escrita?",
       "options": [
         {
           "key": "A",
@@ -162,78 +162,78 @@
         },
         {
           "key": "B",
-          "text": "Em uma permissions boundary anexada a role, com as duas acoes e o ARN do bucket com o prefixo de objeto"
+          "text": "Em uma permissions boundary anexada à role, com as duas ações e o ARN do bucket com o prefixo de objeto"
         },
         {
           "key": "C",
-          "text": "Em uma SCP na conta, negando s3:PutObject e s3:DeleteObject em todos os buckets da organizacao"
+          "text": "Em uma SCP na conta, negando s3:PutObject e s3:DeleteObject em todos os buckets da organização"
         },
         {
           "key": "D",
-          "text": "Em uma policy de recurso do bucket, negando o contractor e liberando leitura por um principal de servico"
+          "text": "Em uma policy de recurso do bucket, negando o contractor e liberando leitura por um principal de serviço"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "A correta e (B). A permissions boundary limita o teto de qualquer identidade que a carrega, e o efeito final e a interseccao dela com a policy de identidade. (C) a SCP valeria para as 40 contas, nao so para esse contractor. (A) a key policy trata de cifragem, e nao da leitura do objeto. (D) negar o contractor no bucket ate resolve, mas a policy de identidade continua dando administratoraccess a ele."
+      "explanation": "A alternativa correta é (B). A permissions boundary limita o teto de qualquer identidade que a carrega, e o efeito final é a intersecção dela com a policy de identidade. (C) A SCP valeria para as 40 contas, não só para esse contractor. (A) A key policy trata de cifragem, e não dá leitura do objeto. (D) negar o contractor no bucket até resolve, mas a policy de identidade continua dando administratoraccess a ele."
     },
     {
       "id": 7,
       "domain": "Design Secure Architectures",
-      "text": "Um sistema assume uma role em conta de terceiro para descompactar um arquivo. A permissions boundary permite sts:AssumeRole e s3:GetObject, a SCP da OU proibe AssumeRole quando o principal vem de fora da organizacao, e a policy de identidade tem a acao. A sessao nem chega a ser criada. Qual e a leitura correta?",
+      "text": "Um sistema assume uma role em conta de terceiro para descompactar um arquivo. A permissions boundary permite sts:AssumeRole e s3:GetObject, a SCP da OU proíbe AssumeRole quando o principal vem de fora da organização, e a policy de identidade tem a ação. A sessão nem chega a ser criada. Qual é a leitura correta?",
       "options": [
         {
           "key": "A",
-          "text": "O Deny da SCP so vale depois que a sessao existe, porque a policy de recurso e avaliada por ultimo"
+          "text": "O Deny da SCP só vale depois que a sessão existe, porque a policy de recurso é avaliada por último"
         },
         {
           "key": "B",
-          "text": "A sessao e criada sem credencial valida, e a primeira chamada de API devolve AccessDenied ao usuario"
+          "text": "A sessão é criada sem credencial válida, e a primeira chamada de API devolve AccessDenied ao usuário"
         },
         {
           "key": "C",
-          "text": "A ordem e SCP, boundary e identidade, e o Deny explicito da SCP impede ate a criacao da sessao"
+          "text": "A ordem e SCP, boundary e identidade, e o Deny explícito da SCP impede até a criação da sessão"
         },
         {
           "key": "D",
-          "text": "A permissions boundary e a unica camada que pode negar a criacao da sessao, porque vem antes da SCP"
+          "text": "A permissions boundary é a única camada que pode negar a criação da sessão, porque vem antes da SCP"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "A correta e (C). A avaliacao vai de fora para dentro: SCP, boundary, identidade e recurso. O Deny explicito vence em qualquer camada, e o Implicit Deny impede a criacao da sessao, a nao ser que a trust policy ou uma policy de recurso tragam Allow para AssumeRole. (A) o Deny da SCP e avaliado antes de qualquer recurso. (D) a boundary nao precede a SCP. (B) a falha na criacao devolve erro na propria chamada AssumeRole."
+      "explanation": "A alternativa correta é (C). A avaliação vai de fora para dentro: SCP, boundary, identidade e recurso. O Deny explícito vence em qualquer camada, e o Implicit Deny impede a criação da sessão, a não ser que a trust policy ou uma policy de recurso tragam Allow para AssumeRole. (A) O Deny da SCP é avaliado antes de qualquer recurso. (D) A boundary não precede a SCP. (B) A falha na criação devolve erro na própria chamada AssumeRole."
     },
     {
       "id": 8,
       "domain": "Design Secure Architectures",
-      "text": "A conta 111122223333 concedeu leitura no repositorio privado de container para o ARN de uma role da conta 444455556666. O time de seguranca quer o inventario de tudo que a conta 111122223333 expoe a terceiros. Qual recurso entrega isso?",
+      "text": "A conta 111122223333 concedeu leitura no repositório privado de contêiner para o ARN de uma role da conta 444455556666. O time de segurança quer o inventário de tudo que a conta 111122223333 expõe a terceiros. Qual recurso entrega isso?",
       "options": [
         {
           "key": "A",
-          "text": "O AWS Organizations com uma SCP de negacao de tag publica anexada a toda a organizacao"
+          "text": "O AWS Organizations com uma SCP de negação de tag pública anexada a toda a organização"
         },
         {
           "key": "B",
-          "text": "O CloudTrail com consulta de eventos de API de politicas anexadas nos ultimos 30 dias"
+          "text": "O CloudTrail com consulta de eventos de API de políticas anexadas nos últimos 30 dias"
         },
         {
           "key": "C",
-          "text": "O AWS Config com regra de compliance que caca tag publica nos repositorios de container da conta"
+          "text": "O AWS Config com regra de compliance que procura a tag pública nos repositórios de contêiner da conta"
         },
         {
           "key": "D",
-          "text": "O IAM Access Analyzer com um analisador externo configurado na propria conta"
+          "text": "O IAM Access Analyzer com um analisador externo configurado na própria conta"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "A correta e (D). O analisador externo do IAM Access Analyzer lista os recursos da conta cuja policy de recurso permite acesso a principal de outra conta ou publico, e passa a recusar novos grants enquanto o finding existir. (C) o Config verifica tags, nao quem tem acesso. (B) o CloudTrail mostra o que foi executado, nao o que esta exposto. (A) SCP age antes do recurso e nao gera inventario de exposicao."
+      "explanation": "A alternativa correta é (D). O analisador externo do IAM Access Analyzer lista os recursos da conta cuja policy de recurso permite acesso a principal de outra conta ou público, e passa a recusar novos grants enquanto o finding existir. (C) O Config verifica tags, não quem tem acesso. (B) O CloudTrail mostra o que foi executado, não o que está exposto. (A) SCP age antes do recurso e não gera inventário de exposição."
     },
     {
       "id": 9,
       "domain": "Design Secure Architectures",
-      "text": "A conta tem 640 roles criadas ao longo de 4 anos, das quais 512 nao foram assumidas e 47 foram usadas pela ultima vez ha 14 meses. A reducao da superficie de credencial foi pedida pelo risco. Qual e a leitura correta do IAM Access Analyzer?",
+      "text": "A conta tem 640 roles criadas ao longo de 4 anos, das quais 512 não foram assumidas e 47 foram usadas pela última vez há 14 meses. A redução da superfície de credencial foi pedida pelo risco. Qual é a leitura correta do IAM Access Analyzer?",
       "options": [
         {
           "key": "A",
-          "text": "Ele aponta roles sem uso em 90 dias e permissoes sem uso, mas a remocao e decisao do administrador"
+          "text": "Ele aponta roles sem uso em 90 dias e permissões sem uso, mas a remoção e decisão do administrador"
         },
         {
           "key": "B",
@@ -241,49 +241,49 @@
         },
         {
           "key": "C",
-          "text": "Ele aponta apenas service-linked roles, porque roles de aplicacao nao geram registro de uso no CloudTrail"
+          "text": "Ele aponta apenas service-linked roles, porque roles de aplicação não geram registro de uso no CloudTrail"
         },
         {
           "key": "D",
-          "text": "Ele apaga as roles nao usadas e as access keys das 47 roles antigas ao fim de 30 dias de analise"
+          "text": "Ele apaga as roles não usadas e as access keys das 47 roles antigas ao fim de 30 dias de análise"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "A correta e (A). O analisador de acesso nao usado gera findings de role e de permissao sem uso nos ultimos 90 dias, e o administrador decide o que remover: o servico reporta e nao altera. (D) remocao automatica exigiria rotina externa reagindo ao alerta. (C) toda chamada de AssumeRole gera log, de qualquer tipo de role. (B) tag de owner nao e requisito do analisador nem muda o que ele mede."
+      "explanation": "A alternativa correta é (A). O analisador de acesso não usado gera findings de role e de permissão sem uso nos últimos 90 dias, e o administrador decide o que remover: o serviço reporta e não altera. (D) remoção automática exigiria rotina externa reagindo ao alerta. (C) toda chamada de AssumeRole gera log, de qualquer tipo de role. (B) tag de owner não é requisito do analisador nem muda o que ele mede."
     },
     {
       "id": 10,
       "domain": "Design Secure Architectures",
-      "text": "Um desenvolvedor colou uma policy que cita a acao s3:GetObjectVersion, o recurso arn:aws:s3:::relatorios-prod e a variavel de condicao aws:userid, e o console recusou o envio. Qual verificacao o IAM Access Analyzer faz e o que ele nao cobre?",
+      "text": "Um desenvolvedor colou uma policy que cita a ação s3:GetObjectVersion, o recurso arn:aws:s3:::relatorios-prod e a variável de condição aws:userid, e o console recusou o envio. Qual verificação o IAM Access Analyzer faz e o que ele não cobre?",
       "options": [
         {
           "key": "A",
-          "text": "Ele valida apenas a sintaxe do JSON e ignora se a acao existe no servico indicado pelo prefixo do ARN"
+          "text": "Ele valida apenas a sintaxe do JSON e ignora se a ação existe no serviço indicado pelo prefixo do ARN"
         },
         {
           "key": "B",
-          "text": "Ele valida acao, recurso e variaveis de condicao antes de anexar, mas nao detecta escalacao de privilegio"
+          "text": "Ele valida ação, recurso e variáveis de condição antes de anexar, mas não detecta escalação de privilégio"
         },
         {
           "key": "C",
-          "text": "Ele verifica se a policy concede acesso externo e descarta a policy quando o recurso e de outra conta"
+          "text": "Ele verifica se a policy concede acesso externo e descarta a policy quando o recurso é de outra conta"
         },
         {
           "key": "D",
-          "text": "Ele valida a policy depois de anexada e bloqueia o primeiro uso que violar um Deny explicito da organizacao"
+          "text": "Ele valida a policy depois de anexada e bloqueia o primeiro uso que violar um Deny explícito da organização"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "A correta e (B). A validacao de policy checa sintaxe, nome de acao, formato de ARN e variaveis de condicao suportadas antes da anexacao, e nao faz analise de privilegio da identidade. (A) acao inexistente e justamente o que a validacao aponta. (C) acesso externo e tema do analisador externo, nao da validacao. (D) a validacao e previa, e nao existe bloqueio de uso por essa via."
+      "explanation": "A alternativa correta é (B). A validação de policy checa sintaxe, nome de ação, formato de ARN e variáveis de condição suportadas antes da anexação, e não faz análise de privilégio da identidade. (A) ação inexistente é justamente o que a validação aponta. (C) acesso externo e tema do analisador externo, não dá validação. (D) A validação e prévia, e não existe bloqueio de uso por essa via."
     },
     {
       "id": 11,
       "domain": "Design Secure Architectures",
-      "text": "Um deploy criou 3 roles por servico e por ambiente em 340 contas members, e 6 contas estouraram a cota padrao de 1.000 roles do IAM, o que travou a criacao de pipelines novos. Qual acao resolve sem esperar aumento de cota?",
+      "text": "Um deploy criou 3 roles por serviço e por ambiente em 340 contas-membro, e 6 contas estouraram a cota padrão de 1.000 roles do IAM, o que travou a criação de pipelines novos. Qual ação resolve sem esperar aumento de cota?",
       "options": [
         {
           "key": "A",
-          "text": "Elevar a cota padrao com Service Quotas e aguardar a aprovacao antes de voltar a criar roles na conta"
+          "text": "Elevar a cota padrão com Service Quotas e aguardar a aprovação antes de voltar a criar roles na conta"
         },
         {
           "key": "B",
@@ -291,32 +291,32 @@
         },
         {
           "key": "C",
-          "text": "Consolidar as 3 roles de cada servico em uma por conta e apagar as que o analisador marcar como nao usadas"
+          "text": "Consolidar as 3 roles de cada serviço em uma por conta e apagar as que o analisador marcar como não usadas"
         },
         {
           "key": "D",
-          "text": "Criar uma SCP de excecao que libere a criacao de roles mesmo com a cota estourada na conta"
+          "text": "Criar uma SCP de exceção que libere a criação de roles mesmo com a cota estourada na conta"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "A correta e (C). A cota e contada por conta e nao existe contorno: o caminho e reduzir o consumo, com uma role por workload e remocao do que o analisador de acesso nao usado marca em 90 dias. (D) SCP limita acoes, ela nao altera contagem de recurso. (B) AssumeRole cria sessao, nao role, entao o limite por conta continua. (A) elevar a cota e valido as vezes, mas nao elimina o excesso ja criado."
+      "explanation": "A alternativa correta é (C). A cota é contada por conta e não existe contorno: o caminho é reduzir o consumo, com uma role por workload e remoção do que o analisador de acesso não usado marca em 90 dias. (D) SCP limita ações, ela não altera contagem de recurso. (B) AssumeRole cria sessão, não role, então o limite por conta continua. (A) elevar a cota é válido as vezes, mas não elimina o excesso já criado."
     },
     {
       "id": 12,
       "domain": "Design Secure Architectures",
-      "text": "A auditoria encontrou um par de access keys na conta raiz criado em 2019, senha compartilhada por tres administradores e console sem MFA. Qual conjunto de acoes e o correto para a conta raiz?",
+      "text": "A auditoria encontrou um par de access keys na conta raiz criado em 2019, senha compartilhada por três administradores e console sem MFA. Qual conjunto de ações é o correto para a conta raiz?",
       "options": [
         {
           "key": "A",
-          "text": "Criar IAM users com AdministratorAccess e desativar a conta raiz assim que o uso das chaves terminar"
+          "text": "Criar usuários do IAM com AdministratorAccess e desativar a conta raiz assim que o uso das chaves terminar"
         },
         {
           "key": "B",
-          "text": "Rotacionar a senha raiz a cada 60 dias e delegar a emissao de access keys ao administrador de suporte"
+          "text": "Rotacionar a senha raiz a cada 60 dias e delegar a emissão de access keys ao administrador de suporte"
         },
         {
           "key": "C",
-          "text": "Manter as chaves para integracao legado e proteger o console com MFA e alerta de uso das chaves"
+          "text": "Manter as chaves para integração legado e proteger o console com MFA e alerta de uso das chaves"
         },
         {
           "key": "D",
@@ -324,16 +324,16 @@
         }
       ],
       "correctAnswer": "D",
-      "explanation": "A correta e (D). Nenhuma policy do IAM alcanca a conta raiz, nem SCP, nem boundary, nem permission set, e por isso o uso dela e um risco sem contencao. Apagar as chaves e aceitavel porque integracao usa role. (C) manter chaves de 2019 mantem o vetor. (A) migrar para IAM users troca um problema antigo por outro. (B) a conta raiz nao tem delegacao: ou se usa, ou se desativa."
+      "explanation": "A alternativa correta é (D). Nenhuma policy do IAM alcança a conta raiz, nem SCP, nem boundary, nem permission set, e por isso o uso dela é um risco sem contenção. Apagar as chaves é aceitável porque integração usa role. (C) manter chaves de 2019 mantém o vetor. (A) migrar para usuários do IAM troca um problema antigo por outro. (B) A conta raiz não tem delegação: ou se usa, ou se desativa."
     },
     {
       "id": 13,
       "domain": "Design Secure Architectures",
-      "text": "A politica corporativa exige que as contas members nao usem a conta raiz, mas duas contas legadas de aquisicao ainda tem senha ativa. A conta de gerenciamento e a conta de cobranca estao separadas. Qual procedimento atende sem impacto nas contas members?",
+      "text": "A política corporativa exige que as contas-membro não usem a conta raiz, mas duas contas legadas de aquisição ainda tem senha ativa. A conta de gerenciamento e a conta de cobrança estão separadas. Qual procedimento atende sem impacto nas contas-membro?",
       "options": [
         {
           "key": "A",
-          "text": "Remover as credenciais da conta raiz das contas members, mantendo o acesso por IAM Identity Center"
+          "text": "Remover as credenciais da conta raiz das contas-membro, mantendo o acesso por IAM Identity Center"
         },
         {
           "key": "B",
@@ -341,45 +341,45 @@
         },
         {
           "key": "C",
-          "text": "Manter a senha ativa e aplicar uma SCP de negacao de acao em todos os servicos da organizacao"
+          "text": "Manter a senha ativa e aplicar uma SCP de negação de ação em todos os serviços da organização"
         },
         {
           "key": "D",
-          "text": "Desativar a conta raiz em todas as contas da organizacao, inclusive na conta de gerenciamento"
+          "text": "Desativar a conta raiz em todas as contas da organização, inclusive na conta de gerenciamento"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "A correta e (A). As credenciais da conta raiz podem ser removidas nas contas members, que seguem operando por IAM Identity Center ou por role assumida. A conta de gerenciamento e a de cobranca exigem credencial raiz ativa. (D) remover a raiz da conta de gerenciamento e o que a organizacao proibe. (B) senha em cofre compartilhado e o proprio compartilhamento de credencial. (C) SCP nao alcanca a conta raiz."
+      "explanation": "A alternativa correta é (A). As credenciais da conta raiz podem ser removidas nas contas-membro, que seguem operando por IAM Identity Center ou por role assumida. A conta de gerenciamento e a de cobrança exigem credencial raiz ativa. (D) remover a raiz da conta de gerenciamento é o que a organização proíbe. (B) senha em cofre compartilhado é o próprio compartilhamento de credencial. (C) SCP não alcança a conta raiz."
     },
     {
       "id": 14,
       "domain": "Design Secure Architectures",
-      "text": "O Auto Scaling precisa criar e encerrar instancias EC2 e elastic load balancing na conta 555566667777, e isso hoje e feito por uma role IAM customizada com AmazonEC2FullAccess. Qual e a forma recomendada de entregar essas permissoes?",
+      "text": "O Auto Scaling precisa criar e encerrar instâncias EC2 e elastic load balancing na conta 555566667777, e isso hoje é feito por uma role IAM customizada com AmazonEC2FullAccess. Qual é a forma recomendada de entregar essas permissões?",
       "options": [
         {
           "key": "A",
-          "text": "Manter a role customizada e revisar as permissoes manualmente a cada trimestre de governanca"
+          "text": "Manter a role customizada e revisar as permissões manualmente a cada trimestre de governança"
         },
         {
           "key": "B",
-          "text": "Substituir a role customizada pela service-linked role do Auto Scaling, que e gerenciada pela AWS"
+          "text": "Substituir a role customizada pela service-linked role do Auto Scaling, que é gerenciada pela AWS"
         },
         {
           "key": "C",
-          "text": "Manter a role customizada e anexar um condition que limite o uso da sessao as tags da organizacao"
+          "text": "Manter a role customizada e anexar um condition que limite o uso da sessão as tags da organização"
         },
         {
           "key": "D",
-          "text": "Criar uma role por regiao e uma por conta, todas com a mesma policy de administracao da conta"
+          "text": "Criar uma role por região e uma por conta, todas com a mesma policy de administração da conta"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "A correta e (B). A service-linked role e criada e gerenciada pela AWS, tem escopo restrito ao servico e nao pode ser editada, o que corta a AmazonEC2FullAccess sem desmontar o desenho. (C) condition sobre sessao nao restringe o que a role pode fazer. (D) replicar a policy de administracao amplia o problema. (A) revisao manual nao evita a janela em que a permissao e maior que o necessario."
+      "explanation": "A alternativa correta é (B). A service-linked role é criada e gerenciada pela AWS, tem escopo restrito ao serviço e não pode ser editada, o que corta a AmazonEC2FullAccess sem desmontar o desenho. (C) condition sobre sessão não restringe o que a role pode fazer. (D) replicar a policy de administração amplia o problema. (A) revisão manual não evita a janela em que a permissão e maior que o necessário."
     },
     {
       "id": 15,
       "domain": "Design Secure Architectures",
-      "text": "A politica permite sessao de 12 horas quando existe role chaining. Um processo assume a role Leitura com DurationSeconds de 10.800 e, 7 horas depois, precisa assumir a role Escrita para gravar no bucket. Quanto tempo de sessao a role Escrita pode ter?",
+      "text": "A política permite sessão de 12 horas quando existe role chaining. Um processo assume a role Leitura com DurationSeconds de 10.800 e, 7 horas depois, precisa assumir a role Escrita para gravar no bucket. Quanto tempo de sessão a role Escrita pode ter?",
       "options": [
         {
           "key": "A",
@@ -387,11 +387,11 @@
         },
         {
           "key": "B",
-          "text": "10.800 segundos de novo, porque o segundo AssumeRole reinicia o relogio da duracao da sessao"
+          "text": "10.800 segundos de novo, porque o segundo AssumeRole reinicia o relógio da duração da sessão"
         },
         {
           "key": "C",
-          "text": "3 horas, porque sem DurationSeconds no segundo AssumeRole vale o que resta da sessao ativa"
+          "text": "3 horas, porque sem DurationSeconds no segundo AssumeRole vale o que resta da sessão ativa"
         },
         {
           "key": "D",
@@ -399,66 +399,66 @@
         }
       ],
       "correctAnswer": "C",
-      "explanation": "A correta e (C). No encadeamento, o tempo maximo do segundo papel e o que resta da sessao ativa: 10.800 segundos menos as 7 horas ja consumidas, algo em torno de 3 horas. (D) o limite de 12 horas e teto do conjunto, nao de cada salto. (A) a soma vale para o encadeamento inteiro, e nao um saldo a descontar. (B) o relogio nao reinicia, porque a segunda role nasce da credencial da primeira."
+      "explanation": "A alternativa correta é (C). No encadeamento, o tempo máximo do segundo papel é o que resta da sessão ativa: 10.800 segundos menos as 7 horas já consumidas, algo em torno de 3 horas. (D) O limite de 12 horas e teto do conjunto, não de cada salto. (A) A soma vale para o encadeamento inteiro, e não um saldo a descontar. (B) O relógio não reinicia, porque a segunda role nasce da credencial da primeira."
     },
     {
       "id": 16,
       "domain": "Design Secure Architectures",
-      "text": "Uma role de integracao criada para o time de cobranca tem na trust policy o bloco de principal com o asterisco para o tipo AWS, e a policy de identidade anexada concede sts:AssumeRole a seis pessoas. Qual e o risco e a correcao?",
+      "text": "Uma role de integração criada para o time de cobrança tem na trust policy o bloco de principal com o asterisco para o tipo AWS, e a policy de identidade anexada concede sts:AssumeRole a seis pessoas. Qual é o risco é a correção?",
       "options": [
         {
           "key": "A",
-          "text": "O risco e baixo, porque o servico ja limita quais contas podem assumir uma role com esse bloco de confianca"
+          "text": "O risco é baixo, porque o serviço já limita quais contas podem assumir uma role com esse bloco de confiança"
         },
         {
           "key": "B",
-          "text": "Nao ha risco relevante, porque uma policy de identidade vazia impede qualquer terceiro de assumir a role"
+          "text": "Não há risco relevante, porque uma policy de identidade vazia impede qualquer terceiro de assumir a role"
         },
         {
           "key": "C",
-          "text": "Com o asterisco, a role fica assumivel por terceiros, e a correcao e publicar a trust policy em vez do ARN"
+          "text": "Com o asterisco, a role pode ser assumida por terceiros, e a correção é publicar a trust policy em vez do ARN"
         },
         {
           "key": "D",
-          "text": "Com o asterisco, qualquer conta assume a role, e a correcao e usar o ARN do principal ou uma condicao de origem"
+          "text": "Com o asterisco, qualquer conta assume a role, e a correção é usar o ARN do principal ou uma condição de origem"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "A correta e (D). Confiar em todos os principais do tipo AWS torna a role assumivel por qualquer conta, que chega ate a sessao com as permissoes da role: e o padrao de acesso indireto. (B) policy de identidade vazia nao protege, apenas nao concede do lado de quem assume. (A) o tipo Service e outro principal e nao restringe a entrada. (C) o conserto e restringir o ARN, com condicao de origem quando necessario."
+      "explanation": "A alternativa correta é (D). Confiar em todos os principais do tipo AWS permite que a função seja assumida por qualquer conta, que chega até a sessão com as permissões da role: é o padrão de acesso indireto. (B) policy de identidade vazia não protege, apenas não concede do lado de quem assume. (A) O tipo Service e outro principal e não restringe a entrada. (C) O conserto e restringir o ARN, com condição de origem quando necessário."
     },
     {
       "id": 17,
       "domain": "Design Secure Architectures",
-      "text": "A policy de identidade do usuario de BI concede s3:GetObject no recurso arn:aws:s3:::relatorios-financeiros, e o usuario recebe AccessDenied em todos os objetos do bucket. O nome do bucket esta certo. Qual e o ajuste?",
+      "text": "A policy de identidade do usuário de BI concede s3:GetObject no recurso arn:aws:s3:::relatorios-financeiros, e o usuário recebe AccessDenied em todos os objetos do bucket. O nome do bucket está certo. Qual é o ajuste?",
       "options": [
         {
           "key": "A",
-          "text": "Acrescentar o prefixo de recurso, usando arn:aws:s3:::relatorios-financeiros/* na acao de leitura"
+          "text": "Acrescentar o prefixo de recurso, usando arn:aws:s3:::relatorios-financeiros/* na ação de leitura"
         },
         {
           "key": "B",
-          "text": "Trocar s3:GetObject por s3:GetObjectAttribute, que e a acao correta para ler o conteudo do objeto"
+          "text": "Trocar s3:GetObject por s3:GetObjectAttribute, que é a ação correta para ler o conteúdo do objeto"
         },
         {
           "key": "C",
-          "text": "Mover a declaracao para a policy de recurso do bucket, mantendo o ARN do objeto fora do escopo"
+          "text": "Mover a declaração para a policy de recurso do bucket, mantendo o ARN do objeto fora do escopo"
         },
         {
           "key": "D",
-          "text": "Corrigir a regiao do ARN do recurso, porque o ARN sem regiao aponta para us-east-1 por padrao"
+          "text": "Corrigir a região do ARN do recurso, porque o ARN sem região aponta para us-east-1 por padrão"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "A correta e (A). No S3 o ARN do bucket sem barra alcanca o proprio bucket, usado por acoes como ListBucket, enquanto os objetos vivem no caminho com o prefixo /*. (B) GetObjectAttribute devolve atributo, nao conteudo. (D) o ARN de recurso do S3 nao carrega regiao, o que torna essa troca invalida. (C) escrever no recurso e valido, mas o padrao do ARN continua sendo o mesmo."
+      "explanation": "A alternativa correta é (A). No S3 o ARN do bucket sem barra alcança o próprio bucket, usado por ações como ListBucket, enquanto os objetos vivem no caminho com o prefixo /*. (B) GetObjectAttribute devolve atributo, não conteúdo. (D) O ARN de recurso do S3 não carrega região, o que torna essa troca inválida. (C) escrever no recurso é válido, mas o padrão do ARN continua sendo o mesmo."
     },
     {
       "id": 18,
       "domain": "Design Secure Architectures",
-      "text": "Uma fila SQS na conta 777788889999 tem policy permitindo sqs:SendMessage para a role da conta 111122223333. A role existe, o ARN esta correto e o horario das duas contas esta em UTC. A mensagem nao chega ao consumidor. O que falta?",
+      "text": "Uma fila SQS na conta 777788889999 tem policy permitindo SQS:SendMessage para a role da conta 111122223333. A role existe, o ARN está correto e o horário das duas contas está em UTC. A mensagem não chega ao consumidor. O que falta?",
       "options": [
         {
           "key": "A",
-          "text": "Um segundo ARN na trust policy da role, com o nome da conta e o nome da regiao da fila"
+          "text": "Um segundo ARN na trust policy da role, com o nome da conta e o nome da região da fila"
         },
         {
           "key": "B",
@@ -466,57 +466,57 @@
         },
         {
           "key": "C",
-          "text": "Uma ACL na fila liberando a conta 111122223333, ja que a policy de recurso foi criada"
+          "text": "Uma ACL na fila liberando a conta 111122223333, já que a policy de recurso foi criada"
         },
         {
           "key": "D",
-          "text": "Um interface endpoint de SQS na VPC da conta que envia, para alcancar a fila pelo nome"
+          "text": "Um interface endpoint de SQS na VPC da conta que envia, para alcançar a fila pelo nome"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "A correta e (B). Entre contas, a policy de recurso da fila autoriza o lado do recurso e a policy de identidade autoriza o lado de quem chama; faltar uma das duas da AccessDenied mesmo com a outra perfeita. (C) ACL de SQS foi removido, o controle e a policy. (D) interface endpoint resolve rota, nao autorizacao. (A) trust policy vale para assumir role, nao para enviar mensagem a uma fila."
+      "explanation": "A alternativa correta é (B). Entre contas, a policy de recurso da fila autoriza o lado do recurso e a policy de identidade autoriza o lado de quem chama; faltar uma das duas da AccessDenied mesmo com a outra perfeita. (C) ACL de SQS foi removido, o controle é a política. (D) interface endpoint resolve rota, não autorização. (A) trust policy vale para assumir role, não para enviar mensagem a uma fila."
     },
     {
       "id": 19,
       "domain": "Design Secure Architectures",
-      "text": "A area de dados precisa de s3:GetObject, s3:PutObject e s3:ListBucket no prefixo arn:aws:s3:::dados-brutos/ingestao/, e a policy criada concede s3:* nesse mesmo prefixo. Qual e a leitura correta sobre esse escopo?",
+      "text": "A área de dados precisa de s3:GetObject, s3:PutObject e s3:ListBucket no prefixo arn:aws:s3:::dados-brutos/ingestao/, e a policy criada concede s3:* nesse mesmo prefixo. Qual é a leitura correta sobre esse escopo?",
       "options": [
         {
           "key": "A",
-          "text": "O wildcard de acao so e aceito quando o recurso e o ARN do bucket, e nao funciona com prefixo de objeto"
+          "text": "O wildcard de ação só é aceito quando o recurso é o ARN do bucket, e não funciona com prefixo de objeto"
         },
         {
           "key": "B",
-          "text": "O wildcard de acao e seguro no escopo, porque o prefixo ja restringe o conjunto de objetos alcancados"
+          "text": "O wildcard de ação é seguro no escopo, porque o prefixo já restringe o conjunto de objetos alcançados"
         },
         {
           "key": "C",
-          "text": "O wildcard de acao tambem concede s3:DeleteObject e s3:PutObjectAcl, que o requisito nao pede"
+          "text": "O wildcard de ação também concede s3:DeleteObject e s3:PutObjectAcl, que o requisito não pede"
         },
         {
           "key": "D",
-          "text": "O prefixo nao restringe nada sem um condition, entao a policy da acesso a todos os buckets da conta"
+          "text": "O prefixo não restringe nada sem um condition, então a policy dá acesso a todos os buckets da conta"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "A correta e (C). s3:* vale para todas as acoes do servico no recurso, e como o prefixo de objeto cobre tudo dentro dele, apagar objeto e mexer em ACL entram no escopo sem necessidade. (B) o prefixo limita o objeto, nao a acao. (D) sem condition o ARN do recurso ja e o limite, e nao a conta inteira. (A) o wildcard vale com ARN de bucket ou de objeto, so muda o alcance."
+      "explanation": "A alternativa correta é (C). s3:* vale para todas as ações do serviço no recurso, e como o prefixo de objeto cobre tudo dentro dele, apagar objeto e mexer em ACL entram no escopo sem necessidade. (B) O prefixo limita o objeto, não a ação. (D) sem condition o ARN do recurso já é o limite, e não a conta inteira. (A) O wildcard vale com ARN de bucket ou de objeto, só muda o alcance."
     },
     {
       "id": 20,
       "domain": "Design Resilient Architectures",
-      "text": "A API de precos tem 240.000 leituras por minuto e 6.000 escritas por minuto em um catalogo de 900.000 SKUs, e nenhuma instancia de leitura pode servir preco antigo depois do commit da escrita. Qual padrao de cache atende?",
+      "text": "A API de preços tem 240.000 leituras por minuto e 6.000 escritas por minuto em um catálogo de 900.000 SKUs, e nenhuma instância de leitura pode servir preço antigo depois do commit da escrita. Qual padrão de cache atende?",
       "options": [
         {
           "key": "A",
-          "text": "Write-back, em que a escrita so chega ao cache e o banco e atualizado em lote"
+          "text": "Write-back, em que a escrita só chega ao cache e o banco é atualizado em lote"
         },
         {
           "key": "B",
-          "text": "Cache-aside, em que a aplicacao le do cache e carrega do banco quando a chave nao existe"
+          "text": "Cache-aside, em que a aplicação lê do cache e carrega do banco quando a chave não existe"
         },
         {
           "key": "C",
-          "text": "Read-through, em que o proprio cache busca no banco quando a chave nao existe"
+          "text": "Read-through, em que o próprio cache busca no banco quando a chave não existe"
         },
         {
           "key": "D",
@@ -524,49 +524,49 @@
         }
       ],
       "correctAnswer": "D",
-      "explanation": "A correta e (D). No write-through a escrita alcanca cache e banco antes da resposta, entao nenhuma leitura posterior encontra o valor anterior, que e o requisito do cenario. (B) no cache-aside existe janela entre o commit e a proxima invalidacao em que o dado velho e servido. (C) read-through so padroniza a leitura, e nao controla a escrita. (A) write-back consolida a gravacao e aumenta a janela de inconsistencia."
+      "explanation": "A alternativa correta é (D). No write-through a escrita alcança cache e banco antes da resposta, então nenhuma leitura posterior encontra o valor anterior, que é o requisito do cenário. (B) no cache-aside existe janela entre o commit e a próxima invalidação em que o dado velho é servido. (C) read-through só padroniza a leitura, e não controla a escrita. (A) write-back consolida a gravação e aumenta a janela de inconsistência."
     },
     {
       "id": 21,
       "domain": "Design Resilient Architectures",
-      "text": "A plataforma de sessao guarda 45 GB em cache, precisa de cifragem em transit, de replicacao com failover em menos de 30 segundos e de memoria maxima de 512 MB por item. Qual motor atende os tres requisitos?",
+      "text": "A plataforma de sessão guarda 45 GB em cache, precisa de cifragem em transit, de replicação com failover em menos de 30 segundos e de memória máxima de 512 MB por item. Qual motor atende os três requisitos?",
       "options": [
         {
           "key": "A",
-          "text": "ElastiCache para Redis, com replicacao automatica, TLS, estruturas de dados e limite de 512 MB por item"
+          "text": "ElastiCache para Redis, com replicação automática, TLS, estruturas de dados e limite de 512 MB por item"
         },
         {
           "key": "B",
-          "text": "ElastiCache para Memcached, com 6 nos de 8 GB e um health check de 15 segundos no ALB"
+          "text": "ElastiCache para Memcached, com 6 nós de 8 GB e um health check de 15 segundos no ALB"
         },
         {
           "key": "C",
-          "text": "DAX sobre DynamoDB, com TTL de 1 hora e uma tabela de sessao com a mesma chave de particao"
+          "text": "DAX sobre DynamoDB, com TTL de 1 hora e uma tabela de sessão com a mesma chave de partição"
         },
         {
           "key": "D",
-          "text": "ElastiCache para Redis, em cluster mode desabilitado e um no de 64 GB, sem replicacao configurada"
+          "text": "ElastiCache para Redis, em cluster mode desabilitado e um nó de 64 GB, sem replicação configurada"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "A correta e (A). O Redis entrega replicacao com promocao automatica, TLS e valores de 512 MB, capacidades que o Memcached nao tem. (B) o Memcached entrega varios nos, mas a tolerancia a falha vem do ALB e item grande nao cabe. (D) um no de 64 GB perde a folga sobre os 45 GB e sem replicacao nao ha failover. (C) o DAX resolve leitura repetida, nao sessao de 45 GB com failover."
+      "explanation": "A alternativa correta é (A). O Redis entrega replicação com promoção automática, TLS e valores de 512 MB, capacidades que o Memcached não tem. (B) O Memcached entrega vários nos, mas a tolerância a falha vem do ALB e item grande não cabe. (D) Um nó de 64 GB perde a folga sobre os 45 GB e sem replicação não há failover. (C) O DAX resolve leitura repetida, não sessão de 45 GB com failover."
     },
     {
       "id": 22,
       "domain": "Design Resilient Architectures",
-      "text": "O cache de leitura de um portal de noticias guarda 32 GB, o limite por no Memcached e de 100 GB, e 96% das requisicoes sao de leitura. O time quer disponibilidade sem mexer no codigo, que usa apenas GET e SET. Qual configuracao atende?",
+      "text": "O cache de leitura de um portal de notícias guarda 32 GB, o limite por no Memcached é de 100 GB, e 96% das requisições são de leitura. O time quer disponibilidade sem mexer no código, que usa apenas GET e SET. Qual configuração atende?",
       "options": [
         {
           "key": "A",
-          "text": "Cluster mode desabilitado, 3 nos de 32 GB com hash consistente feito pelo proprio cliente"
+          "text": "Cluster mode desabilitado, 3 nós de 32 GB com hash consistente feito pelo próprio cliente"
         },
         {
           "key": "B",
-          "text": "Cluster mode desabilitado, um no de 64 GB com failover automatico e snapshots diarios"
+          "text": "Cluster mode desabilitado, um nó de 64 GB com failover automático e snapshots diários"
         },
         {
           "key": "C",
-          "text": "Cluster mode habilitado com 3 shards e 1 replica por shard, para reduzir o custo de memoria"
+          "text": "Cluster mode habilitado com 3 shards e 1 réplica por shard, para reduzir o custo de memória"
         },
         {
           "key": "D",
@@ -574,20 +574,20 @@
         }
       ],
       "correctAnswer": "B",
-      "explanation": "A correta e (B). Com 32 GB dentro do limite de 100 GB, o particionamento e desnecessario: um no maior, com replicacao e failover automatico, entrega disponibilidade e nao exige mudanca no cliente. (D) o cluster mode so se paga quando a memoria de um no nao alcanca o conjunto, e traz redirecionamento para o codigo. (C) 3 shards para 32 GB e custo sem ganho. (A) tres nos sem particionamento nao escalam memoria nem dao failover."
+      "explanation": "A alternativa correta é (B). Com 32 GB dentro do limite de 100 GB, o particionamento é desnecessário: um nó maior, com replicação e failover automático, entrega disponibilidade e não exige mudança no cliente. (D) O cluster mode só se paga quando a memória de um nó não alcança o conjunto, e traz redirecionamento para o código. (C) 3 shards para 32 GB e custo sem ganho. (A) três nos sem particionamento não escalam memória nem dão failover."
     },
     {
       "id": 23,
       "domain": "Design Resilient Architectures",
-      "text": "O cluster Redis fica indisponivel por 4 minutos durante um patch de seguranca, e a API hoje devolve erro 500 quando o cache falha. O requisito e continuar no servico com 60 requisicoes por segundo vindas do banco. Qual desenho atende?",
+      "text": "O cluster Redis fica indisponível por 4 minutos durante um patch de segurança, e a API hoje devolve erro 500 quando o cache falha. O requisito é continuar no serviço com 60 requisições por segundo vindas do banco. Qual arquitetura atende?",
       "options": [
         {
           "key": "A",
-          "text": "Reduzir o TTL de 6 horas para 2 minutos, para que a proxima leitura ja nasca no cluster novo"
+          "text": "Reduzir o TTL de 6 horas para 2 minutos, para que a próxima leitura já nasça no cluster novo"
         },
         {
           "key": "B",
-          "text": "Espelhar o cache em uma segunda regiao e repetir a leitura no recurso remoto quando o cluster local falhar"
+          "text": "Espelhar o cache em uma segunda região e repetir a leitura no recurso remoto quando o cluster local falhar"
         },
         {
           "key": "C",
@@ -599,37 +599,37 @@
         }
       ],
       "correctAnswer": "C",
-      "explanation": "A correta e (C). O cache e aceleracao e nao fonte de verdade: se o cliente trata erro de cache como miss, com timeout curto, a leitura vai ao banco e a API continua servindo. (B) cache replicado entre regioes custa caro e ainda depende do cluster local estar sadio. (A) TTL curto nao recupera um cluster fora do ar. (D) o ALB nao decide falha de pool no cache, e a leitura direta pode estourar o banco."
+      "explanation": "A alternativa correta é (C). O cache e aceleração e não fonte de verdade: se o cliente trata erro de cache como miss, com timeout curto, a leitura vai ao banco e a API continua servindo. (B) cache replicado entre regiões custa caro e ainda depende do cluster local estar sadio. (A) TTL curto não recupera um cluster fora do ar. (D) O ALB não decide falha de pool no cache, e a leitura direta pode estourar o banco."
     },
     {
       "id": 24,
       "domain": "Design Resilient Architectures",
-      "text": "Um catalogo de 2 milhoes de itens tem 3% de alteracao por hora. O negocio aceita que o usuario veja a versao anterior do produto por 20 segundos e nao aceita 5 minutos de defasagem. Qual configuracao entrega o requisito?",
+      "text": "Um catálogo de 2 milhões de itens tem 3% de alteração por hora. O negócio aceita que o usuário veja a versão anterior do produto por 20 segundos e não aceita 5 minutos de defasagem. Qual configuração entrega o requisito?",
       "options": [
         {
           "key": "A",
-          "text": "TTL de 5 minutos e nenhuma invalidacao, porque 5 minutos e o piso aceitavel do negocio"
+          "text": "TTL de 5 minutos e nenhuma invalidação, porque 5 minutos são o mínimo aceitável do negócio"
         },
         {
           "key": "B",
-          "text": "Sem TTL, deixando a chave expirar por politica de memoria do cache quando houver pressao"
+          "text": "Sem TTL, deixando a chave expirar por política de memória do cache quando houver pressão"
         },
         {
           "key": "C",
-          "text": "TTL de 6 horas com invalidacao por job noturno, para evitar o pico de consultas no horario comercial"
+          "text": "TTL de 6 horas com invalidação por job noturno, para evitar o pico de consultas no horário comercial"
         },
         {
           "key": "D",
-          "text": "TTL de 15 a 20 segundos, com a escrita da aplicacao invalidando a chave do item alterado"
+          "text": "TTL de 15 a 20 segundos, com a escrita da aplicação invalidando a chave do item alterado"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "A correta e (D). Com 20 segundos de tolerancia, um TTL nessa faixa e a saida: o pior caso de dado velho fica dentro da janela, e a invalidacao na escrita reduz a janela a quase zero. (C) 6 horas estoura o limite de 20 segundos. (A) 5 minutos e 15 vezes a tolerancia combinada. (B) sem TTL o dado antigo so sai por pressao de memoria, quando nao ha garantia de prazo."
+      "explanation": "A alternativa correta é (D). Com 20 segundos de tolerância, um TTL nessa faixa é a saída: o pior caso de dado velho fica dentro da janela, e a invalidação na escrita reduz a janela a quase zero. (C) 6 horas estoura o limite de 20 segundos. (A) 5 minutos e 15 vezes a tolerância combinada. (B) sem TTL o dado antigo só sai por pressão de memória, quando não há garantia de prazo."
     },
     {
       "id": 25,
       "domain": "Design Resilient Architectures",
-      "text": "A API de cobranca recebe 1.200 POST por segundo e o cliente reenvia a mesma requisicao quando o timeout de 8 segundos vence, o que gerou 340 cobrancas duplicadas no mes. Qual desenho elimina a duplicidade?",
+      "text": "A API de cobrança recebe 1.200 POST por segundo e o cliente reenvia a mesma requisição quando o timeout de 8 segundos vence, o que gerou 340 cobranças duplicadas no mês. Qual arquitetura elimina a duplicidade?",
       "options": [
         {
           "key": "A",
@@ -641,7 +641,7 @@
         },
         {
           "key": "C",
-          "text": "Validar o cartao a cada reenvio e recusar a requisicao que chegar dentro da janela de 8 segundos"
+          "text": "Validar o cartão a cada reenvio e recusar a requisição que chegar dentro da janela de 8 segundos"
         },
         {
           "key": "D",
@@ -649,37 +649,37 @@
         }
       ],
       "correctAnswer": "A",
-      "explanation": "A correta e (A). A chave de idempotencia torna o reenvio reconhecivel: a escrita condicional falha no segundo registro e a API devolve o resultado ja gravado em vez de cobrar de novo. (C) recusar o reenvio faz o cliente perder a confirmacao do primeiro processamento. (B) encurtar o timeout multiplica os reenvios, que e a causa do problema. (D) chave so no cache perde a garantia quando a entrada expira ou o cache reinicia."
+      "explanation": "A alternativa correta é (A). A chave de idempotência torna o reenvio reconhecível: a escrita condicional falha no segundo registro e a API devolve o resultado já gravado em vez de cobrar de novo. (C) recusar o reenvio faz o cliente perder a confirmação do primeiro processamento. (B) encurtar o timeout multiplica os reenvios, que é a causa do problema. (D) chave só no cache perde a garantia quando a entrada expira ou o cache reinicia."
     },
     {
       "id": 26,
       "domain": "Design Resilient Architectures",
-      "text": "Uma fila de telemetria tem 400 consumidores ECS que chamam uma API de terceiro com limite de 60 requisicoes por segundo. Quando a API responde 503, os 400 tentam de novo em 1 segundo, no mesmo segundo, sem parar. Qual ajuste resolve?",
+      "text": "Uma fila de telemetria tem 400 consumidores ECS que chamam uma API de terceiro com limite de 60 requisições por segundo. Quando a API responde 503, os 400 tentam de novo em 1 segundo, no mesmo segundo, sem parar. Qual ajuste resolve?",
       "options": [
         {
           "key": "A",
-          "text": "Fixar o intervalo de 1 segundo entre tentativas, reduzindo o numero de retries para 3 por consumidor"
+          "text": "Fixar o intervalo de 1 segundo entre tentativas, reduzindo o número de retries para 3 por consumidor"
         },
         {
           "key": "B",
-          "text": "Calcular a espera a partir de um expoente com teto de 900 segundos, somando um valor aleatorio a cada rodada"
+          "text": "Calcular a espera a partir de um expoente com teto de 900 segundos, somando um valor aleatório a cada rodada"
         },
         {
           "key": "C",
-          "text": "Mover a chamada para uma Lambda com concorrencia reservada de 50, mantendo a espera fixa no consumidor"
+          "text": "Mover a chamada para uma Lambda com concorrência reservada de 50, mantendo a espera fixa no consumidor"
         },
         {
           "key": "D",
-          "text": "Reduzir o numero de consumidores de 400 para 60, para que o total fique igual ao limite da API"
+          "text": "Reduzir o número de consumidores de 400 para 60, para que o total fique igual ao limite da API"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "A correta e (B). O backoff exponencial com jitter espalha as 400 reacoes, que sem o componente aleatorio voltariam a colidir no mesmo segundo; o teto de 900 segundos limita a espera. (A) o intervalo fixo mantem o sincronismo dos 400 clientes. (C) a concorrencia reservada recusa excedente sem corrigir o desenho do retry. (D) cortar consumidores para 60 atrasa todo o processamento em quase 7 vezes."
+      "explanation": "A alternativa correta é (B). O backoff exponencial com jitter espalha as 400 reações, que sem o componente aleatório voltariam a colidir no mesmo segundo; o teto de 900 segundos limita a espera. (A) O intervalo fixo mantém o sincronismo dos 400 clientes. (C) A concorrência reservada recusa excedente sem corrigir o desenho do retry. (D) cortar consumidores para 60 atrasa todo o processamento em quase 7 vezes."
     },
     {
       "id": 27,
       "domain": "Design Resilient Architectures",
-      "text": "A API de cotacao do parceiro interno responde 503 ha 9 minutos e cada chamada da loja demora 30 segundos para falhar. As 60 instancias de frontend seguram conexao e thread esperando, e o endpoint deixou de atender. Qual desenho recupera o servico?",
+      "text": "A API de cotação do parceiro interno responde 503 há 9 minutos e cada chamada da loja demora 30 segundos para falhar. As 60 instâncias de frontend seguram conexão e thread esperando, e o endpoint deixou de atender. Qual arquitetura recupera o serviço?",
       "options": [
         {
           "key": "A",
@@ -687,32 +687,32 @@
         },
         {
           "key": "B",
-          "text": "Reproduzir a chamada em uma segunda regiao, mantendo o cliente esperando a resposta do parceiro original"
+          "text": "Reproduzir a chamada em uma segunda região, mantendo o cliente esperando a resposta do parceiro original"
         },
         {
           "key": "C",
-          "text": "Adicionar um circuit breaker que abre apos falhas seguidas, falhando rapido e liberando as 60 instancias"
+          "text": "Adicionar um circuit breaker que abre após falhas seguidas, falhando rápido e liberando as 60 instâncias"
         },
         {
           "key": "D",
-          "text": "Trocar a chamada sincrona por um EventBridge com fila SQS, empurrando o resultado para a API quando chegar"
+          "text": "Trocar a chamada síncrona por um EventBridge com fila SQS, empurrando o resultado para a API quando chegar"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "A correta e (C). O circuit breaker abre apos um numero de falhas, faz a chamada falhar em milissegundos e devolve capacidade as instancias, em vez de mantel-las presas no timeout de 30 segundos. (A) 60 segundos piora o acumulo. (B) a regiao secundaria depende do mesmo parceiro. (D) assincrono muda o contrato da API e nao libera o que ja esta travado."
+      "explanation": "A alternativa correta é (C). O circuit breaker abre após um número de falhas, faz a chamada falhar em milissegundos e devolve capacidade as instâncias, em vez de mantê-las presas no timeout de 30 segundos. (A) 60 segundos piora o acúmulo. (B) A região secundária depende do mesmo parceiro. (D) assíncrono muda o contrato da API e não libera o que já está travado."
     },
     {
       "id": 28,
       "domain": "Design Resilient Architectures",
-      "text": "Um worker processa lotes de 500 arquivos e grava o status do lote em uma tabela. Ele falha depois de gravar 380 status, reinicia e reler o lote inteiro, e o time viu 120 arquivos reprocessados sem necessidade. Qual desenho torna o reprocessamento inofensivo?",
+      "text": "Um worker processa lotes de 500 arquivos e grava o status do lote em uma tabela. Ele falha depois de gravar 380 status, reinicia e reler o lote inteiro, e o time viu 120 arquivos reprocessados sem necessidade. Qual arquitetura torna o reprocessamento inofensivo?",
       "options": [
         {
           "key": "A",
-          "text": "Guardar o lote em uma fila FIFO, para que o reinicio do worker reprocesse na mesma ordem"
+          "text": "Guardar o lote em uma fila FIFO, para que o reinício do worker reprocesse na mesma ordem"
         },
         {
           "key": "B",
-          "text": "Ler os 500 arquivos em paralelo com 500 threads, reduzindo a janela entre a falha e o reinicio"
+          "text": "Ler os 500 arquivos em paralelo com 500 threads, reduzindo a janela entre a falha e o reinício"
         },
         {
           "key": "C",
@@ -720,28 +720,28 @@
         },
         {
           "key": "D",
-          "text": "Gravar o status de cada arquivo com escrita condicional, tratando arquivo ja concluido como sucesso"
+          "text": "Gravar o status de cada arquivo com escrita condicional, tratando arquivo já concluído como sucesso"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "A correta e (D). A escrita condicional por arquivo torna o estado observavel: o que ja consta como concluido e aceito como sucesso no reenvio, e o worker para nos 120 restantes. (B) mais paralelismo aumenta a janela de trabalho perdido. (C) lote menor nao elimina a reentrega, so muda o tamanho dela. (A) FIFO garante ordem, e nao impede o efeito duplicado."
+      "explanation": "A alternativa correta é (D). A escrita condicional por arquivo torna o estado observável: o que já consta como concluído é aceito como sucesso no reenvio, e o worker para nos 120 restantes. (B) mais paralelismo aumenta a janela de trabalho perdido. (C) lote menor não elimina a reentrega, só muda o tamanho dela. (A) FIFO garante ordem, e não impede o efeito duplicado."
     },
     {
       "id": 29,
       "domain": "Design Resilient Architectures",
-      "text": "Uma fila FIFO processa 180 mensagens por segundo de um marketplace. Duas integracoes enviam o mesmo pedido dentro de 3 minutos, uma com o campo de observacao preenchido e outra sem, e o cliente foi cobrado duas vezes. Qual ajuste resolve?",
+      "text": "Uma fila FIFO processa 180 mensagens por segundo de um marketplace. Duas integrações enviam o mesmo pedido dentro de 3 minutos, uma com o campo de observação preenchido e outra sem, e o cliente foi cobrado duas vezes. Qual ajuste resolve?",
       "options": [
         {
           "key": "A",
-          "text": "Usar MessageDeduplicationId com o identificador do pedido nas duas integracoes e uma DLQ com redrive"
+          "text": "Usar MessageDeduplicationId com o identificador do pedido nas duas integrações e uma DLQ com redrive"
         },
         {
           "key": "B",
-          "text": "Consumir a fila com ReceiveRequestWaitTimeSeconds no maximo e um unico consumidor, na ordem da fila"
+          "text": "Consumir a fila com ReceiveRequestWaitTimeSeconds no máximo e um único consumidor, na ordem da fila"
         },
         {
           "key": "C",
-          "text": "Aumentar a janela de deduplicacao de 5 para 15 minutos, sem mexer no conteudo enviado pelas integracoes"
+          "text": "Aumentar a janela de deduplicação de 5 para 15 minutos, sem mexer no conteúdo enviado pelas integrações"
         },
         {
           "key": "D",
@@ -749,45 +749,45 @@
         }
       ],
       "correctAnswer": "A",
-      "explanation": "A correta e (A). Com MessageDeduplicationId, as duas integracoes enviam o identificador do pedido e a segunda e deduplicada na janela de 5 minutos, com a DLQ retendo o que falhar. (D) ContentBasedDeduplication compara o corpo, e os corpos sao diferentes por causa do campo de observacao. (C) 5 minutos e o limite do servico, e o problema esta no identificador enviado. (B) espera longa e consumidor unico reduzem a taxa, sem impedir a duplicidade."
+      "explanation": "A alternativa correta é (A). Com MessageDeduplicationId, as duas integrações enviam o identificador do pedido e a segunda é deduplicada na janela de 5 minutos, com a DLQ retendo o que falhar. (D) ContentBasedDeduplication compara o corpo, e os corpos são diferentes por causa do campo de observação. (C) 5 minutos é o limite do serviço, e o problema está no identificador enviado. (B) espera longa e consumidor único reduzem a taxa, sem impedir a duplicidade."
     },
     {
       "id": 30,
       "domain": "Design Resilient Architectures",
-      "text": "Uma fila SQS standard recebe 12.000 mensagens por minuto e cada mensagem leva 4 minutos para ser processada. O consumidor usa o valor padrao de 30 segundos e o time observa 8% das mensagens sendo processadas duas vezes. Qual e a causa e a correcao?",
+      "text": "Uma fila SQS standard recebe 12.000 mensagens por minuto e cada mensagem leva 4 minutos para ser processada. O consumidor usa o valor padrão de 30 segundos e o time observa 8% das mensagens sendo processadas duas vezes. Qual é a causa é a correção?",
       "options": [
         {
           "key": "A",
-          "text": "A fila repete entrega por natureza, e a correcao e migrar o produtor para a variacao FIFO da fila"
+          "text": "A fila repete entrega por natureza, e a correção é migrar o produtor para a variação FIFO da fila"
         },
         {
           "key": "B",
-          "text": "O timeout de visibilidade padrao expira antes do processamento terminar, e a correcao e estende-lo com ChangeMessageVisibility"
+          "text": "O timeout de visibilidade padrão expira antes do processamento terminar, e a correção é estendê-lo com ChangeMessageVisibility"
         },
         {
           "key": "C",
-          "text": "O DLQ da fila esta com maxReceiveCount igual a 1, e a correcao e elevar esse valor para 20"
+          "text": "O DLQ da fila está com maxReceiveCount igual a 1, e a correção é elevar esse valor para 20"
         },
         {
           "key": "D",
-          "text": "O consumidor confirma a mensagem antes de gravar o resultado, e a correcao e confirmar so depois de gravar"
+          "text": "O consumidor confirma a mensagem antes de gravar o resultado, e a correção é confirmar só depois de gravar"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "A correta e (B). Com 4 minutos de processamento e 30 segundos de visibilidade, a mensagem volta a aparecer enquanto ainda esta sendo tratada, e estender a visibilidade cobre o caso. (A) a standard pode repetir entrega, mas a causa aqui e o relogio curto. (D) confirmar cedo piora o problema, e a falha descrita e de tempo, nao de ordem. (C) maxReceiveCount alto segura a mensagem, nao evita a reentrega antes do fim."
+      "explanation": "A alternativa correta é (B). Com 4 minutos de processamento e 30 segundos de visibilidade, a mensagem volta a aparecer enquanto ainda está sendo tratada, e estender a visibilidade cobre o caso. (A) A standard pode repetir entrega, mas a causa aqui é o relógio curto. (D) confirmar cedo piora o problema, e a falha descrita é de tempo, não de ordem. (C) maxReceiveCount alto segura a mensagem, não evita a reentrega antes do fim."
     },
     {
       "id": 31,
       "domain": "Design Resilient Architectures",
-      "text": "A fila recebe 260.000 mensagens por hora no fechamento da folha e o consumidor processa 5.000 por hora, com 30 microservicos identicos. Nao ha orcamento para mais consumidor e nenhuma mensagem pode ser perdida. Qual desenho sustenta o atraso acumulado?",
+      "text": "A fila recebe 260.000 mensagens por hora no fechamento da folha e o consumidor processa 5.000 por hora, com 30 microsserviços idênticos. não há orçamento para mais consumidor e nenhuma mensagem pode ser perdida. Qual arquitetura sustenta o atraso acumulado?",
       "options": [
         {
           "key": "A",
-          "text": "Reduzir o processamento para 1.000 mensagens por hora, para que a fila nao acumule e o consumo acompanhe a entrada"
+          "text": "Reduzir o processamento para 1.000 mensagens por hora, para que a fila não acumule e o consumo acompanhe a entrada"
         },
         {
           "key": "B",
-          "text": "Elevar o desired count do servico ECS de 30 para 260, um consumidor por mensagem, zerando a fila em 1 hora"
+          "text": "Elevar o desired count do serviço ECS de 30 para 260, um consumidor por mensagem, zerando a fila em 1 hora"
         },
         {
           "key": "C",
@@ -795,20 +795,20 @@
         },
         {
           "key": "D",
-          "text": "Trocar a fila por uma topic SNS, para que os 30 microservicos recebam copia e o atraso caia pelo paralelismo"
+          "text": "Trocar a fila por uma topic SNS, para que os 30 microsserviços recebam cópia e o atraso caia pelo paralelismo"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "A correta e (C). A fila e o amortecedor: com 260 mil de entrada e 5 mil de consumo, a folga de 255 mil por hora e o que impede a perda, e a visibilidade de 12 horas cobre o processamento longo. (D) SNS multiplica entregas e nao aumenta a capacidade de consumo. (A) reduzir o consumo agrava o backlog. (B) 260 tarefas para 5 mil por hora muda conta e arquitetura, e nao cabe no orcamento dado."
+      "explanation": "A alternativa correta é (C). A fila é o amortecedor: com 260 mil de entrada e 5 mil de consumo, a folga de 255 mil por hora é o que impede a perda, e a visibilidade de 12 horas cobre o processamento longo. (D) SNS multiplica entregas e não aumenta a capacidade de consumo. (A) reduzir o consumo agrava o backlog. (B) 260 tarefas para 5 mil por hora muda conta e arquitetura, e não cabe no orçamento dado."
     },
     {
       "id": 32,
       "domain": "Design Resilient Architectures",
-      "text": "Um servico ECS Fargate tem desired count 6 em 3 subnets privadas de 3 AZs, atras de um ALB. Uma AZ inteira perde conectividade com o ALB por 14 minutos. O que o servico faz e o que muda para o resto do desenho?",
+      "text": "Um serviço ECS Fargate tem desired count 6 em 3 subnets privadas de 3 AZs, atrás de um ALB. Uma AZ inteira perde conectividade com o ALB por 14 minutos. O que o serviço faz e o que muda para o resto do desenho?",
       "options": [
         {
           "key": "A",
-          "text": "O ALB para de enviar trafego para a AZ afetada e o ECS mantem as 6 tarefas agendadas, sem realocar"
+          "text": "O ALB para de enviar tráfego para a AZ afetada e o ECS mantém as 6 tarefas agendadas, sem realocar"
         },
         {
           "key": "B",
@@ -816,20 +816,20 @@
         },
         {
           "key": "C",
-          "text": "O ECS derruba o desired count de 6 para 4 e mantem as 4 tarefas Distributed nas 2 AZs que restam"
+          "text": "O ECS derruba o desired count de 6 para 4 e mantém as 4 tarefas Distributed nas 2 AZs que restam"
         },
         {
           "key": "D",
-          "text": "O ECS realoca as 6 tarefas nas 2 AZs restantes, e o servico continua inteiro, sem a redundancia da 3 zona"
+          "text": "O ECS realoca as 6 tarefas nas 2 AZs restantes, e o serviço continua inteiro, sem a redundância da 3 zona"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "A correta e (D). O ALB marca os alvos da AZ sem conectividade como unhealthy e o service scheduler repoe tarefas ate o desired count, o que concentra as 6 nas 2 AZs restantes: o servico continua de pe e perde a diversidade de zona. (A) manter tarefas sem rota deixaria parte do servico inutil. (B) o ALB nao move tarefas e o desired count nao sobe sozinho. (C) o servico nao reduz o desired count, e autoscaling so reage a metricas como CPU."
+      "explanation": "A alternativa correta é (D). O ALB marca os alvos da AZ sem conectividade como unhealthy e o service scheduler repõe tarefas até o desired count, o que concentra as 6 nas 2 AZs restantes: o serviço continua de pe e perde a diversidade de zona. (A) manter tarefas sem rota deixaria parte do serviço inútil. (B) O ALB não move tarefas e o desired count não sobe sozinho. (C) O serviço não reduz o desired count, e autoscaling só reage a métricas como CPU."
     },
     {
       "id": 33,
       "domain": "Design Resilient Architectures",
-      "text": "Um node group gerenciado do EKS tem subnets em 3 AZs, e 31 dos 60 nos acabaram em uma unica AZ porque o agendador preencheu a primeira. As 900 replicas de um servico seguem essa distribuicao. Qual ajuste corrige o problema?",
+      "text": "Um node group gerenciado do EKS tem subnets em 3 AZs, e 31 dos 60 nós acabaram em uma única AZ porque o agendador preencheu a primeira. As 900 réplicas de um serviço seguem essa distribuição. Qual ajuste corrige o problema?",
       "options": [
         {
           "key": "A",
@@ -837,124 +837,124 @@
         },
         {
           "key": "B",
-          "text": "Reduzir o maxPods por no de 110 para 30, empurrando pods para os nos que estao nas outras AZs"
+          "text": "Reduzir o maxPods por nó de 110 para 30, empurrando pods para os nós que estão nas outras AZs"
         },
         {
           "key": "C",
-          "text": "Habilitar a distribuicao automatica de nos, que o EKS faz quando o node group tem subnets em 3 AZs"
+          "text": "Habilitar a distribuição automática de nos, que o EKS faz quando o node group tem subnets em 3 AZs"
         },
         {
           "key": "D",
-          "text": "Marcar os nos com a taint da AZ, para que o pod seja agendado em qualquer uma das 3 zonas"
+          "text": "Marcar os nós com a taint da AZ, para que o pod seja agendado em qualquer uma das 3 zonas"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "A correta e (A). A topologySpreadConstraint com maxSkew 1 e minDomains 3 mantem a diferenca de no maximo 1 entre as 3 zonas, e o whenUnsatisfiable DoNotSchedule impede que o agendador preencha a primeira. (D) taint funciona, mas o efeito e o de NoSchedule, sem contar a distribuicao. (C) subnets do node group nao definem distribuicao, o EKS so preenche a capacidade pedida. (B) maxPods limita densidade, nao distribuicao entre zonas."
+      "explanation": "A alternativa correta é (A). A topologySpreadConstraint com maxSkew 1 e minDomains 3 mantém a diferença de no máximo 1 entre as 3 zonas, e o whenUnsatisfiable DoNotSchedule impede que o agendador preencha a primeira. (D) taint funciona, mas o efeito é o de NoSchedule, sem contar a distribuição. (C) subnets do node group não definem distribuição, o EKS só preenche a capacidade pedida. (B) maxPods limita densidade, não distribuição entre zonas."
     },
     {
       "id": 34,
       "domain": "Design Resilient Architectures",
-      "text": "O ensaio de resiliencia roda de uma conta de caos nao-produtiva, mas precisa atingir 3 clusters EKS e 2 filas SQS na conta de producao, e o comite de risco exige o registro do resultado. Qual configuracao do AWS Fault Injection Service atende?",
+      "text": "O ensaio de resiliência roda de uma conta de caos não produtiva, mas precisa atingir 3 clusters EKS e 2 filas SQS na conta de produção, e o comitê de risco exige o registro do resultado. Qual configuração do AWS Fault Injection Service atende?",
       "options": [
         {
           "key": "A",
-          "text": "Criar um experimento em cada conta, com um template por conta, e consolidar os relatorios em um painel"
+          "text": "Criar um experimento em cada conta, com um template por conta, e consolidar os relatórios em um painel"
         },
         {
           "key": "B",
-          "text": "Criar o experimento na conta de caos com escopo nos ARNs de producao e assumir uma role da conta alvo"
+          "text": "Criar o experimento na conta de caos com escopo nos ARNs de produção e assumir uma role da conta alvo"
         },
         {
           "key": "C",
-          "text": "Executar o experimento na conta de producao com escopo restrito aos 3 clusters, sem dar acesso a conta de caos"
+          "text": "Executar o experimento na conta de produção com escopo restrito aos 3 clusters, sem dar acesso à conta de caos"
         },
         {
           "key": "D",
-          "text": "Executar o experimento pela CLI do FIS com uma flag de role, apontando para producao sem role criada"
+          "text": "Executar o experimento pela CLI do FIS com uma flag de role, apontando para produção sem role criada"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "A correta e (B). Um experimento com alvo em outra conta exige que a conta de caos assuma uma role com permissao de alvo na conta de producao, o que separa os dois lados e mantem o registro do ensaio. (C) rodar direto na producao tira o isolamento de credencial e o controle de quem dispara. (A) um experimento por conta funciona, mas nao e o alvo unico que o cenario pede. (D) a CLI usa o mesmo modelo de role, sem flag que dispense o trust."
+      "explanation": "A alternativa correta é (B). Um experimento com alvo em outra conta exige que a conta de caos assuma uma role com permissão de alvo na conta de produção, o que separa os dois lados e mantém o registro do ensaio. (C) rodar direto na produção tira o isolamento de credencial e o controle de quem dispara. (A) Um experimento por conta funciona, mas não é o alvo único que o cenário exige. (D) A CLI usa o mesmo modelo de role, sem flag que dispense o trust."
     },
     {
       "id": 35,
       "domain": "Design Resilient Architectures",
-      "text": "O RDS PostgreSQL db.r6g.xlarge suporta 2.000 conexoes, e a API sobe para 900 instancias que abrem 100 conexoes cada, chegando a 90.000 conexoes no pico de 5 minutos. Qual desenho absorve o pico?",
+      "text": "O RDS PostgreSQL db.r6g.xlarge suporta 2.000 conexões, e a API sobe para 900 instâncias que abrem 100 conexões cada, chegando a 90.000 conexões no pico de 5 minutos. Qual arquitetura absorve o pico?",
       "options": [
         {
           "key": "A",
-          "text": "Trocar o driver para o modo de pool local, obrigando cada instancia a manter 100 conexoes ociosas"
+          "text": "Trocar o driver para o modo de pool local, obrigando cada instância a manter 100 conexões ociosas"
         },
         {
           "key": "B",
-          "text": "Adicionar um balanceador de camada 7 entre a API e o banco, para limitar o numero de sockets abertos"
+          "text": "Adicionar um balanceador de camada 7 entre a API e o banco, para limitar o número de sockets abertos"
         },
         {
           "key": "C",
-          "text": "Colocar um RDS Proxy na frente do banco, com pool e multiplexacao, e folga para as conexoes do proxy"
+          "text": "Colocar um RDS Proxy na frente do banco, com pool e multiplexação, e folga para as conexões do proxy"
         },
         {
           "key": "D",
-          "text": "Elevar a instancia para db.r6g.4xlarge, que aumenta o max_connections para 8.000 conexoes"
+          "text": "Elevar a instância para db.r6g.4xlarge, que aumenta o max_connections para 8.000 conexões"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "A correta e (C). O RDS Proxy multiplexa 90.000 sockets de aplicacao em um conjunto pequeno de conexoes fisicas, com folga reservada para o proprio proxy e para operacoes de manutencao. (D) subir de classe resolve 8.000 conexoes e nao 90.000. (B) balanceador nao administra o estado das conexoes do banco. (A) pool local deixaria o banco com 90 mil conexoes ociosas, pior que antes."
+      "explanation": "A alternativa correta é (C). O RDS Proxy multiplexa 90.000 sockets de aplicação em um conjunto pequeno de conexões físicas, com folga reservada para o próprio proxy e para operações de manutenção. (D) subir de classe resolve 8.000 conexões e não 90.000. (B) balanceador não administra o estado das conexões do banco. (A) pool local deixaria o banco com 90 mil conexões ociosas, pior que antes."
     },
     {
       "id": 36,
       "domain": "Design Resilient Architectures",
-      "text": "O sistema de petitions usa um broker Amazon MQ ActiveMQ de uma instancia em uma unica AZ, com a base de dados em outra regiao. A AZ foi desativada para manutencao programada e 1.200 mensagens em transito foram perdidas. Qual desenho evita a proxima perda?",
+      "text": "O sistema de solicitações usa um broker Amazon MQ ActiveMQ de uma instância em uma única AZ, com a base de dados em outra região. A AZ foi desativada para manutenção programada e 1.200 mensagens em trânsito foram perdidas. Qual arquitetura evita a próxima perda?",
       "options": [
         {
           "key": "A",
-          "text": "Substituir o ActiveMQ por um broker de codigo aberto com replicacao assincrona entre as duas AZs"
+          "text": "Substituir o ActiveMQ por um broker de código aberto com replicação assíncrona entre as duas AZs"
         },
         {
           "key": "B",
-          "text": "Migrar as mensagens para o SQS na regiao secundaria e configurar o produtor para escrever nas duas"
+          "text": "Migrar as mensagens para o SQS na região secundária e configurar o produtor para escrever nas duas"
         },
         {
           "key": "C",
-          "text": "Aumentar a instancia do broker e configurar 12 horas de timeout de retencao de mensagem dentro dele"
+          "text": "Aumentar a instância do broker e configurar 12 horas de timeout de retenção de mensagem dentro dele"
         },
         {
           "key": "D",
-          "text": "Implantar o broker em active-standby entre duas AZs, com fila morta e reconexao do cliente"
+          "text": "Implantar o broker em active-standby entre duas AZs, com fila morta e reconexão do cliente"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "A correta e (D). O active-standby entre 2 AZs promove a instancia em espera quando a ativa sai, e a fila morta retem o que falhou em vez de descartar. (C) o timeout de retencao fala quando a mensagem expira, nao se ela sobrevive a perda da instancia. (B) o produtor nao escreve em duas filas sem duplicar o consumo, e a migracao nao e nativa. (A) broker gerenciado e o que a AWS oferece; sair dele traz operacao de volta."
+      "explanation": "A alternativa correta é (D). O active-standby entre 2 AZs promove a instância em espera quando a ativa sai, e a fila morta retém o que falhou em vez de descartar. (C) O timeout de retenção fala quando a mensagem expira, não se ela sobrevive a perda da instância. (B) O produtor não escreve em duas filas sem duplicar o consumo, e a migração não é nativa. (A) broker gerenciado é o que a AWS oferece; sair dele traz operação de volta."
     },
     {
       "id": 37,
       "domain": "Design High-Performing Architectures",
-      "text": "Um time de plataforma roda 40 servicos em ECS e hoje todos usam Fargate. Um deles grava 900 GB de video por dia, precisa de tuning de kernel (net.core.somaxconn e ulimit de file descriptors) e monta um volume persistente. Qual launch type atende esse servico e o que muda no dimensionamento?",
+      "text": "Um time de plataforma roda 40 serviços em ECS e hoje todos usam Fargate. Um deles grava 900 GB de vídeo por dia, precisa de tuning de kernel (net.core.somaxconn e ulimit de file descriptors) e monta um volume persistente. Qual launch type atende esse serviço e o que muda no dimensionamento?",
       "options": [
         {
           "key": "A",
-          "text": "Rodar esse servico em EC2 com EBS, mantendo o ECS e escalando o node group por tarefa"
+          "text": "Rodar esse serviço em EC2 com EBS, mantendo o ECS e escalando o node group por tarefa"
         },
         {
           "key": "B",
-          "text": "Migrar o servico para Lambda com imagem de container e deixar os outros 40 servicos no ECS"
+          "text": "Migrar o serviço para Lambda com imagem de contêiner e deixar os outros 40 serviços no ECS"
         },
         {
           "key": "C",
-          "text": "Migrar para Fargate usando modo privilegiado e 200 GB de armazenamento efemero na task"
+          "text": "Migrar para Fargate usando modo privilegiado e 200 GB de armazenamento efêmero na task"
         },
         {
           "key": "D",
-          "text": "Manter Fargate e elevar a memoria da task de 4 GB para 16 GB para acomodar o volume de video"
+          "text": "Manter Fargate e elevar a memória da task de 4 GB para 16 GB para acomodar o volume de vídeo"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "(A) acerta: modo privilegiado, ajuste de sysctl e volume persistente nao existem no Fargate, entao o servico precisa de uma instancia EC2 gerenciada pelo ECS e o dimensionamento passa a ser do node group e do disco anexado. (D) memoria nao cria disco nem libera sysctl. (C) modo privilegiado e armazenamento efemero nao sao suportados no Fargate. (B) Lambda nao oferece volume persistente nem tuning de kernel."
+      "explanation": "(A) acerta: modo privilegiado, ajuste de sysctl e volume persistente não existem no Fargate, então o serviço precisa de uma instância EC2 gerenciada pelo ECS e o dimensionamento passa a ser do node group e do disco anexado. (D) memória não cria disco nem libera sysctl. (C) modo privilegiado e armazenamento efêmero não são suportados no Fargate. (B) Lambda não oferece volume persistente nem tuning de kernel."
     },
     {
       "id": 38,
       "domain": "Design High-Performing Architectures",
-      "text": "Um service ECS tem desired count 4, distribui as 4 tasks em 3 AZs por placement spread e o target group do ALB tem 60 s de deregistration delay. As 3h da manha uma task foi encerrada a forca por OOM kill. O que o service faz e o que o cliente observa durante o drain?",
+      "text": "Um service ECS tem desired count 4, distribui as 4 tasks em 3 AZs por placement spread e o target group do ALB tem 60 s de deregistration delay. As 3h da manhã uma task foi encerrada à força por OOM kill. O que o service faz e o que o cliente observa durante o drain?",
       "options": [
         {
           "key": "A",
@@ -962,32 +962,32 @@
         },
         {
           "key": "B",
-          "text": "Agenda uma task de substituicao para voltar ao desired count e mantem a task morta no target group durante o drain"
+          "text": "Agenda uma task de substituição para voltar ao desired count e mantém a task morta no target group durante o drain"
         },
         {
           "key": "C",
-          "text": "Mantem as 3 tasks restantes e marca a AZ da task perdida como degradada ate o proximo deploy"
+          "text": "Mantém as 3 tasks restantes e marca a AZ da task perdida como degradada até o próximo deploy"
         },
         {
           "key": "D",
-          "text": "Trata a perda como deploy invalido e reverte todo o service para a task definition da versao 2.4"
+          "text": "Trata a perda como deploy inválido e reverte todo o service para a task definition da versão 2.4"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "(B) acerta: o scheduler do ECS trata o desired count como alvo e agenda a substituicao, e a task morta so sai do balanceamento quando o drain de 60 s termina, entao nao ha 502 se a requisicao durar menos que isso. (C) o padrao do service e recompor o desired count, nao operar com 3. (A) ECS cria uma task nova, nao reinicia a antiga no lugar. (D) so ha rollback quando o deploy falha no health check."
+      "explanation": "(B) acerta: o scheduler do ECS trata o desired count como alvo e agenda a substituição, e a task morta só sai do balanceamento quando o drain de 60 s termina, então não há 502 se a requisição durar menos que isso. (C) O padrão do service e recompor o desired count, não operar com 3. (A) ECS cria uma task nova, não reinicia a antiga no lugar. (D) só há rollback quando o deploy falha no health check."
     },
     {
       "id": 39,
       "domain": "Design High-Performing Architectures",
-      "text": "Dois services ECS comecam a se consumir por service discovery do Cloud Map: o produtor http, com 12 tasks em 3 AZs, e o consumidor api, com 6 tasks. Em todo deploy o consumidor toma 502 por 40 s, porque a resolucao do nome continua devolvendo o IP de tasks que o produtor ja drenava. Qual ajuste corrige?",
+      "text": "Dois services ECS começam a se consumir por service discovery do Cloud Map: o produtor http, com 12 tasks em 3 AZs, e o consumidor api, com 6 tasks. Em todo deploy o consumidor toma 502 por 40 s, porque a resolução do nome continua devolvendo o IP de tasks que o produtor já drenava. Qual ajuste corrige?",
       "options": [
         {
           "key": "A",
-          "text": "Trocar a service discovery por registros A estaticos de cada task, atualizados no fim de cada deploy"
+          "text": "Trocar a service discovery por registros A estáticos de cada task, atualizados no fim de cada deploy"
         },
         {
           "key": "B",
-          "text": "Migrar o produtor para o launch type Fargate e manter a TTL padrao de 60 s na resolucao do nome"
+          "text": "Migrar o produtor para o launch type Fargate e manter a TTL padrão de 60 s na resolução do nome"
         },
         {
           "key": "C",
@@ -995,24 +995,24 @@
         },
         {
           "key": "D",
-          "text": "Elevar o TTL do registro para 300 s para que os clientes resolvam uma unica vez por periodo longo"
+          "text": "Elevar o TTL do registro para 300 s para que os clientes resolvam uma única vez por período longo"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "(C) acerta: a janela de 502 vem de dois tempos somados, o cache DNS do consumidor e o drain da task que sai. TTL curto faz a resolucao convergir em segundos e o delay maior deixa a requisicao em voo terminar antes do fechamento. (A) registro estatico volta a exigir manutencao manual. (D) TTL alto amplia a janela, e o oposto do desejado. (B) Fargate muda a forma de alocar a task, nao a convergencia do DNS."
+      "explanation": "(C) acerta: a janela de 502 vem de dois tempos somados, o cache DNS do consumidor e o drain da task que sai. TTL curto faz a resolução convergir em segundos e o delay maior deixa a requisição em voo terminar antes do fechamento. (A) registro estático volta a exigir manutenção manual. (D) TTL alto amplia a janela, e o oposto do desejado. (B) Fargate muda a forma de alocar a task, não a convergência do DNS."
     },
     {
       "id": 40,
       "domain": "Design High-Performing Architectures",
-      "text": "Um service ECS roda com network mode awsvpc, uma task por instancia EC2, em subnet /26 de cada AZ. Ao cadastrar o ALB, o console recusa o target type instance, e o time cogita voltar a network mode bridge. Qual combinacao resolve e o que a alternativa traria?",
+      "text": "Um service ECS roda com network mode awsvpc, uma task por instância EC2, em subnet /26 de cada AZ. Ao cadastrar o ALB, o console recusa o target type instance, e o time cogita voltar a network mode bridge. Qual combinação resolve e o que a alternativa traria?",
       "options": [
         {
           "key": "A",
-          "text": "target type ip, com todos os IPs em um unico grupo de destino e o health check apontado para a porta 8080"
+          "text": "target type ip, com todos os IPs em um único grupo de destino e o health check apontado para a porta 8080"
         },
         {
           "key": "B",
-          "text": "target type instance, com as tasks em subnets /16 e um unico security group compartilhado com o balanceador"
+          "text": "target type instance, com as tasks em subnets /16 e um único security group compartilhado com o balanceador"
         },
         {
           "key": "C",
@@ -1020,116 +1020,116 @@
         },
         {
           "key": "D",
-          "text": "target type ip, com o grupo de destino cadastrado pelo IP privado de cada task e o SG da propria task"
+          "text": "target type ip, com o grupo de destino cadastrado pelo IP privado de cada task é o SG da própria task"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "(D) acerta: no modo awsvpc cada task recebe uma ENI propria, com IP privado e security group proprios, e o ALB registra alvo por endereco; o target type instance depende do instance ID, que uma task em container nao expoe. (B) bridge permitiria instance, mas viola a uma task por host. (A) um so grupo de destino com a porta errada quebra o roteamento. (C) o balanceador nao descobre alvos por nome, so por IP."
+      "explanation": "(D) acerta: no modo awsvpc cada task recebe uma ENI própria, com IP privado e security group próprios, e o ALB registra alvo por endereço; o target type instance depende do instance ID, que uma task em contêiner não expõe. (B) bridge permitiria instance, mas viola a uma task por host. (A) Um só grupo de destino com a porta errada quebra o roteamento. (C) O balanceador não descobre alvos por nome, só por IP."
     },
     {
       "id": 41,
       "domain": "Design High-Performing Architectures",
-      "text": "Um service ECS responde a 900 requisicoes por segundo com p99 de 240 ms, e a CPU dos containers se mantem em 22% mesmo no pico. O time configurou target tracking em 50% de CPU e o servico continua com latencia alta e 502 em horario de fila. Qual policy resolve esse gargalo?",
+      "text": "Um service ECS responde a 900 requisições por segundo com p99 de 240 ms, e a CPU dos contêineres se mantém em 22% mesmo no pico. O time configurou target tracking em 50% de CPU e o serviço continua com latência alta e 502 em horário de fila. Qual policy resolve esse gargalo?",
       "options": [
         {
           "key": "A",
-          "text": "Target tracking de ALBRequestCount por target em 900 requisicoes, com minimo 6 e maximo 60 tasks"
+          "text": "Target tracking de ALBRequestCount por target em 900 requisições, com mínimo 6 e máximo 60 tasks"
         },
         {
           "key": "B",
-          "text": "Step scaling sobre o numero de requisicoes do ALB, adicionando 10 tasks por alerta que for resolvido"
+          "text": "Step scaling sobre o número de requisições do ALB, adicionando 10 tasks por alerta que for resolvido"
         },
         {
           "key": "C",
-          "text": "Target tracking de NetworkIn Bytes por target em 50%, com a mesma faixa de minimo e maximo do service"
+          "text": "Target tracking de NetworkIn Bytes por target em 50%, com a mesma faixa de mínimo e máximo do service"
         },
         {
           "key": "D",
-          "text": "Target tracking de CPU em 50%, reduzindo o minimo para 2 e o maximo para 24 tasks no service"
+          "text": "Target tracking de CPU em 50%, reduzindo o mínimo para 2 e o máximo para 24 tasks no service"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "(A) acerta: com CPU em 22% o gargalo nao e computacao, e concorrencia de requisicoes por container; o request count por target mede a unidade que o balanceador entrega, e 900 por task segura o p99 dentro da meta. (B) step scaling sobe em degraus por alerta, deixando buracos entre 900 e 1.800 requisicoes. (D) a CPU nunca chega ao alvo e a policy nao escala. (C) bytes de rede medem volume, nao requisicoes."
+      "explanation": "(A) acerta: com CPU em 22% o gargalo não é computação, e concorrência de requisições por contêiner; o request count por target mede a unidade que o balanceador entrega, e 900 por task segura o p99 dentro da meta. (B) step scaling sobe em degraus por alerta, deixando buracos entre 900 e 1.800 requisições. (D) A CPU nunca chega ao alvo e a policy não escala. (C) bytes de rede medem volume, não requisições."
     },
     {
       "id": 42,
       "domain": "Design High-Performing Architectures",
-      "text": "Um cluster EKS roda 3 node groups gerenciados, todos em instancias aceleradas de GPU para inferencia. Um modelo proprietario em C++ so tem binario para a versao de kernel do node gerenciado, e a equipe quer definir sysctls e rodar um DaemonSet privileged de coleta. Qual opcao atende e qual e o custo que nao muda?",
+      "text": "Um cluster EKS roda 3 node groups gerenciados, todos em instâncias aceleradas de GPU para inferência. Um modelo proprietário em C++ só tem binário para a versão de kernel do node gerenciado, e a equipe quer definir sysctls e rodar um DaemonSet privileged de coleta. Qual opção atende e qual é o custo que não muda?",
       "options": [
         {
           "key": "A",
-          "text": "Habilitar o auto scaling do node group e deixar a AWS escolher a AMI com o binario correto"
+          "text": "Habilitar o auto scaling do node group e deixar a AWS escolher a AMI com o binário correto"
         },
         {
           "key": "B",
-          "text": "Criar um node group nao gerenciado com AMI propria e launch template, contando os USD 0,10 por hora do control plane"
+          "text": "Criar um node group não gerenciado com AMI própria e launch template, contando os USD 0,10 por hora do control plane"
         },
         {
           "key": "C",
-          "text": "Trocar o cluster por ECS com Fargate e Windows containers para rodar o binario nativo do host"
+          "text": "Trocar o cluster por ECS com Fargate e Windows contêineres para rodar o binário nativo do host"
         },
         {
           "key": "D",
-          "text": "Manter os node groups gerenciados e instalar o modelo em um container com imagem compilada para o cluster"
+          "text": "Manter os node groups gerenciados e instalar o modelo em um contêiner com imagem compilada para o cluster"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "(B) acerta: AMI propria, sysctl e DaemonSet privileged so existem em node group nao gerenciado, e o control plane do EKS continua cobrado a USD 0,10 por hora por cluster, independente da quantidade de node groups. (D) a AMI gerenciada fixa o kernel e recusa sysctl customizado. (C) ECS nao resolve binario atrelado a kernel de node. (A) o auto scaling gerenciado nao troca a AMI do grupo."
+      "explanation": "(B) acerta: AMI própria, sysctl e DaemonSet privileged só existem em node group não gerenciado, e o control plane do EKS continua cobrado a USD 0,10 por hora por cluster, independente da quantidade de node groups. (D) A AMI gerenciada fixa o kernel e recusa sysctl customizado. (C) ECS não resolve binário atrelado a kernel de node. (A) O auto scaling gerenciado não troca a AMI do grupo."
     },
     {
       "id": 43,
       "domain": "Design High-Performing Architectures",
-      "text": "Um cluster EKS processa eventos em fila: entre 22h e 6h nao chega evento e as 40 pods ficam ociosas pagando capacidade cheia. De manha o time precisa chegar a 300 pods em menos de 4 minutos. O desenho com Fargate profiles resolve o custo e o pico, mas o agente de metricas roda como DaemonSet e falha no primeiro deploy. Qual e a leitura correta?",
+      "text": "Um cluster EKS processa eventos em fila: entre 22h e 6h não chega evento e as 40 pods ficam ociosas pagando capacidade cheia. De manhã o time precisa chegar a 300 pods em menos de 4 minutos. O desenho com Fargate profiles resolve o custo e o pico, mas o agente de métricas roda como DaemonSet e falha no primeiro deploy. Qual é a leitura correta?",
       "options": [
         {
           "key": "A",
-          "text": "Fargate nao agenda pods com hostPort, e por isso o agente de metricas precisa de um service do tipo LoadBalancer"
+          "text": "Fargate não agenda pods com hostPort, e por isso o agente de métricas precisa de um service do tipo LoadBalancer"
         },
         {
           "key": "B",
-          "text": "O perfil Fargate e criado por namespace e o cluster precisa de um pool de nodes dedicado ao plano de controle"
+          "text": "O perfil Fargate é criado por namespace e o cluster precisa de um pool de nodes dedicado ao plano de controle"
         },
         {
           "key": "C",
-          "text": "DaemonSet nao e agendado em Fargate, e a saida e manter um node group minimo de 3 instancias so para os agents"
+          "text": "DaemonSet não é agendado em Fargate, e a saída é manter um node group mínimo de 3 instâncias só para os agents"
         },
         {
           "key": "D",
-          "text": "DaemonSet e suportado em Fargate, e o problema esta na memoria insuficiente do perfil definido no cluster"
+          "text": "DaemonSet é suportado em Fargate, e o problema está na memória insuficiente do perfil definido no cluster"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "(C) acerta: Fargate agenda apenas pods compativeis com o perfil, e DaemonSet depende do node, portanto nao e agendado; a saida usual e um node group pequeno e constante so para os agents que rodam por node. (D) e falso: a memoria do perfil nao habilita DaemonSet. (A) hostPort bloqueia o agendamento, mas aqui o problema e o tipo de workload. (B) perfil e por conta e faixa, nao por namespace."
+      "explanation": "(C) acerta: Fargate agenda apenas pods compatíveis com o perfil, e DaemonSet depende do node, portanto não é agendado; a saída usual é um node group pequeno e constante só para os agents que rodam por node. (D) é falso: a memória do perfil não habilita DaemonSet. (A) hostPort bloqueia o agendamento, mas aqui o problema é o tipo de workload. (B) perfil é por conta e faixa, não por namespace."
     },
     {
       "id": 44,
       "domain": "Design High-Performing Architectures",
-      "text": "Uma subnet /24 de cada AZ tem 251 enderecos utilizaveis, e o cluster EKS tem 8 nodes que hoje hospedam 24 pods cada, consumindo 25 enderecos por node. O time quer chegar a 40 pods por node com o VPC CNI sem prefix delegation. Quantos enderecos sobram e o que resolve?",
+      "text": "Uma subnet /24 de cada AZ tem 251 endereços utilizáveis, e o cluster EKS tem 8 nodes que hoje hospedam 24 pods cada, consumindo 25 endereços por node. O time quer chegar a 40 pods por node com o VPC CNI sem prefix delegation. Quantos endereços sobram e o que resolve?",
       "options": [
         {
           "key": "A",
-          "text": "Sobram 51 enderecos por subnet, e a solucao e manter 24 pods por node, ja que 40 estoura a faixa em qualquer desenho"
+          "text": "Sobram 51 endereços por subnet, e a solução é manter 24 pods por node, já que 40 estoura a faixa em qualquer desenho"
         },
         {
           "key": "B",
-          "text": "Sobram 51 enderecos por subnet, e a solucao e desativar o warm IP level para o CNI parar de reservar"
+          "text": "Sobram 51 endereços por subnet, e a solução é desativar o warm IP level para o CNI parar de reservar"
         },
         {
           "key": "C",
-          "text": "Sobram 251 enderecos por subnet, porque o CNI reserva um endereco por node e recicla o do pod encerrado"
+          "text": "Sobram 251 endereços por subnet, porque o CNI reserva um endereço por node e recicla o do pod encerrado"
         },
         {
           "key": "D",
-          "text": "Sobram 51 enderecos por subnet, e a solucao e associar a VPC uma faixa CIDR secundaria /16 e criar subnets maiores"
+          "text": "Sobram 51 endereços por subnet, e a solução é associar à VPC uma faixa CIDR secundária /16 e criar subnets maiores"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "(D) acerta: cada node consome 1 endereco primario da ENI, 1 do warm pool e 24 dos pods, ou seja 25, e 8 nodes somam 200 dos 251; sobram 51, e 40 pods por node pediria 8 x 41 = 328, entao o caminho e ampliar a VPC. (B) desligar o warm pool economiza 1 por node e nao cria endereco. (C) o IP dura enquanto o pod vive. (A) 24 e o limite do desenho atual, nao uma saida para crescer."
+      "explanation": "(D) acerta: cada node consome 1 endereço primário da ENI, 1 do warm pool e 24 dos pods, ou seja 25, e 8 nodes somam 200 dos 251; sobram 51, e 40 pods por node pediria 8 x 41 = 328, então o caminho é ampliar a VPC. (B) desligar o warm pool economiza 1 por node e não cria endereço. (C) O IP dura enquanto o pod vive. (A) 24 é o limite do desenho atual, não uma saída para crescer."
     },
     {
       "id": 45,
       "domain": "Design High-Performing Architectures",
-      "text": "Um pod do EKS precisa listar buckets e baixar 3 objetos do S3. A equipe criou um usuario IAM com access key de longa duracao e gravou as chaves em um Kubernetes secret montado como variavel de ambiente nos containers. Qual desenho remove a chave do cluster sem perder a permissao?",
+      "text": "Um pod do EKS precisa listar buckets e baixar 3 objetos do S3. A equipe criou um usuário IAM com access key de longa duração e gravou as chaves em um Kubernetes secret montado como variável de ambiente nos contêineres. Qual arquitetura remove a chave do cluster sem perder a permissão?",
       "options": [
         {
           "key": "A",
@@ -1141,24 +1141,24 @@
         },
         {
           "key": "C",
-          "text": "Manter o segredo, mas trocar a access key a cada 90 dias com uma policy de rotacao configurada no IAM"
+          "text": "Manter o segredo, mas trocar a access key a cada 90 dias com uma policy de rotação configurada no IAM"
         },
         {
           "key": "D",
-          "text": "Trocar o segredo por variaveis de ambiente vindas de um ConfigMap do cluster, com a chave publica da conta"
+          "text": "Trocar o segredo por variáveis de ambiente vindas de um ConfigMap do cluster, com a chave pública da conta"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "(A) acerta: o provider OIDC do cluster ja existe e a trust policy amarra a role ao identificador do cluster e da conta; com IRSA o SDK troca o token do service account por credenciais temporarias, e a chave nunca existe no cluster. (D) ConfigMap nao e segredo e leva a chave ao mesmo lugar. (B) a chave volta para dentro do cluster, so criptografada. (C) rotacionar reduz a janela de exposicao, mas a chave continua no pod."
+      "explanation": "(A) acerta: o provider OIDC do cluster já existe e a trust policy amarra a role ao identificador do cluster e da conta; com IRSA o SDK troca o token do service account por credenciais temporárias, e a chave nunca existe no cluster. (D) ConfigMap não é segredo e leva a chave ao mesmo lugar. (B) A chave volta para dentro do cluster, só criptografada. (C) rotacionar reduz a janela de exposição, mas a chave continua no pod."
     },
     {
       "id": 46,
       "domain": "Design High-Performing Architectures",
-      "text": "O servico de pedidos grava 1.200 pedidos por minuto e hoje chama o servico de estoque de forma sincronica por HTTP. O deploy do estoque demora 45 minutos, o p99 do endpoint subiu para 3,2 s e 4% do checkout da timeout. A loja nao pode perder pedido. Qual desenho resolve?",
+      "text": "O serviço de pedidos grava 1.200 pedidos por minuto e hoje chama o serviço de estoque de forma síncrona por HTTP. O deploy do estoque demora 45 minutos, o p99 do endpoint subiu para 3,2 s e 4% do checkout da timeout. A loja não pode perder pedido. Qual arquitetura resolve?",
       "options": [
         {
           "key": "A",
-          "text": "Replicar o servico de estoque em outra conta da AWS e manter a chamada sincronica entre as contas"
+          "text": "Replicar o serviço de estoque em outra conta da AWS e manter a chamada síncrona entre as contas"
         },
         {
           "key": "B",
@@ -1166,82 +1166,82 @@
         },
         {
           "key": "C",
-          "text": "Trocar HTTP por gRPC com TLS mutuo entre os dois servicos e elevar o timeout do cliente para 8 s"
+          "text": "Trocar HTTP por gRPC com TLS mútuo entre os dois serviços e elevar o timeout do cliente para 8 s"
         },
         {
           "key": "D",
-          "text": "Colocar um API Gateway com cache de 60 s na frente do endpoint de estoque e manter a chamada sincronica"
+          "text": "Colocar um API Gateway com cache de 60 s na frente do endpoint de estoque e manter a chamada síncrona"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "(B) acerta: a fila desacopla o ritmo, absorve o pico de 1.200 por minuto e isola o downtime do estoque; o idempotency token evita pedido duplicado na reprocessacao e a DLQ retem o que falhou alem de N tentativas em vez de perder. (D) cache de 60 s em dado de estoque muda a resposta e nao remove a dependencia. (C) gRPC e TLS cortam latencia, nao o efeito de um deploy de 45 minutos. (A) trocar de conta nao muda a dependencia."
+      "explanation": "(B) acerta: a fila desacopla o ritmo, absorve o pico de 1.200 por minuto e isola o downtime do estoque; o idempotency token evita pedido duplicado na reprocessamento e a DLQ retém o que falhou além de N tentativas em vez de perder. (D) cache de 60 s em dado de estoque muda a resposta e não remove a dependência. (C) gRPC e TLS cortam latência, não o efeito de um deploy de 45 minutos. (A) trocar de conta não muda a dependência."
     },
     {
       "id": 47,
       "domain": "Design High-Performing Architectures",
-      "text": "Uma API de partner tem 3 estagios, producao, homologacao e integracao. O cliente de integracao dispara 4.000 requisicoes por segundo em rajada e derruba o rate das outras duas APIs da conta, cujo limite e de 5.000 por segundo. Qual controle isola o cliente sem afetar producao?",
+      "text": "Uma API de partner tem 3 estágios, produção, homologação e integração. O cliente de integração dispara 4.000 requisições por segundo em rajada e derruba o rate das outras duas APIs da conta, cujo limite é de 5.000 por segundo. Qual controle isola o cliente sem afetar produção?",
       "options": [
         {
           "key": "A",
-          "text": "Associar uma WAF no estagio integracao para bloquear o IP do partner quando a taxa passar de 250"
+          "text": "Associar uma WAF no estágio integração para bloquear o IP do partner quando a taxa passar de 250"
         },
         {
           "key": "B",
-          "text": "Colocar o estagio integracao em uma conta separada, com as mesmas configuracoes de throttling de hoje"
+          "text": "Colocar o estágio integração em uma conta separada, com as mesmas configurações de throttling de hoje"
         },
         {
           "key": "C",
-          "text": "Baixar o throttle de estagio do estagio integracao para 250 requisicoes por segundo, com burst de 100"
+          "text": "Baixar o throttle de estágio do estágio integração para 250 requisições por segundo, com burst de 100"
         },
         {
           "key": "D",
-          "text": "Migrar a API de partner para Lambda Function URL e passar a controlar o volume por concurrencia"
+          "text": "Migrar a API de partner para Lambda Function URL e passar a controlar o volume por concorrência"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "(C) acerta: o limite de taxa do API Gateway e configurado por estagio, entao reduzir integracao para 250 por segundo com burst de 100 impede a rajada de consumir o limite da conta e devolve 429 apenas para o partner. (A) WAF filtra por IP ou por regra, nao por taxa. (B) conta separada isola, mas o cliente precisa de credenciais novas e o estagio segue sem limite. (D) Function URL nao tem throttle proprio por requisicao."
+      "explanation": "(C) acerta: o limite de taxa do API Gateway é configurado por estágio, então reduzir integração para 250 por segundo com burst de 100 impede a rajada de consumir o limite da conta e devolve 429 apenas para o partner. (A) WAF filtra por IP ou por regra, não por taxa. (B) conta separada isola, mas o cliente precisa de credenciais novas e o estágio segue sem limite. (D) Function URL não tem throttle próprio por requisição."
     },
     {
       "id": 48,
       "domain": "Design High-Performing Architectures",
-      "text": "Um endpoint de checkout em Lambda responde em 40 ms com a funcao aquecida, mas o p99 chega a 1,8 s e o suporte recebe timeout de 3 s. O tracado mostra que 1 em cada 40 invocacoes e uma inicializacao a frio, e o contrato exige p99 abaixo de 250 ms com 3.000 requisicoes por segundo. Qual acao fecha essa cauda?",
+      "text": "Um endpoint de checkout em Lambda responde em 40 ms com a função aquecida, mas o p99 chega a 1,8 s e o suporte recebe timeout de 3 s. O traçado mostra que 1 em cada 40 invocações e uma inicialização a frio, e o contrato exige p99 abaixo de 250 ms com 3.000 requisições por segundo. Qual ação fecha essa cauda?",
       "options": [
         {
           "key": "A",
-          "text": "Mover a versao para Lambda@Edge e aceitar que a copia em cache siga sendo feita na regiao de origem"
+          "text": "Mover a versão para Lambda@Edge e aceitar que a cópia em cache siga sendo feita na região de origem"
         },
         {
           "key": "B",
-          "text": "Subir o timeout da funcao para 30 s para que a inicializacao a frio termine antes do corte de 3 segundos"
+          "text": "Subir o timeout da função para 30 s para que a inicialização a frio termine antes do corte de 3 segundos"
         },
         {
           "key": "C",
-          "text": "Aumentar a memoria da funcao de 512 MB para 3.072 MB, o que derruba o tempo de inicializacao em cerca de 30%"
+          "text": "Aumentar a memória da função de 512 MB para 3.072 MB, o que derruba o tempo de inicialização em cerca de 30%"
         },
         {
           "key": "D",
-          "text": "Habilitar provisioned concurrency de 200 execucoes na versao publicada da funcao"
+          "text": "Habilitar provisioned concurrency de 200 execuções na versão publicada da função"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "(D) acerta: provisioned concurrency mantem um conjunto de ambientes prontos e elimina a inicializacao a frio, que e exatamente a cauda do p99; 200 execucoes reservadas cobrem a rajada de 3.000 requisicoes por segundo. (C) mais memoria encurta a inicializacao, mas nao a elimina, e o custo por GB-s sobe. (A) Lambda@Edge roda copia em cache nos pontos de presenca, nao a versao completa na origem. (B) timeout maior nao melhora latencia percebida."
+      "explanation": "(D) acerta: provisioned concurrency mantém um conjunto de ambientes prontos e elimina a inicialização a frio, que é exatamente a cauda do p99; 200 execuções reservadas cobrem a rajada de 3.000 requisições por segundo. (C) mais memória encurta a inicialização, mas não a elimina, e o custo por GB-s sobe. (A) Lambda@Edge roda cópia em cache nos pontos de presença, não a versão completa na origem. (B) timeout maior não melhora latência percebida."
     },
     {
       "id": 49,
       "domain": "Design High-Performing Architectures",
-      "text": "Um endpoint GET /catalogo devolve um JSON de 380 KB identico para todos os clientes durante 10 minutos, e o backend em ECS responde 2.400 requisicoes por segundo com 95 ms. A meta e p99 abaixo de 80 ms e reduzir a carga no backend. Qual mudanca entrega os dois ao mesmo tempo?",
+      "text": "Um endpoint GET /catalogo devolve um JSON de 380 KB idêntico para todos os clientes durante 10 minutos, e o backend em ECS responde 2.400 requisições por segundo com 95 ms. A meta e p99 abaixo de 80 ms e reduzir a carga no backend. Qual mudança entrega os dois ao mesmo tempo?",
       "options": [
         {
           "key": "A",
-          "text": "Habilitar o cache de resposta do estagio com TTL de 600 s e usar o parametro de invalidacao por chave"
+          "text": "Habilitar o cache de resposta do estágio com TTL de 600 s e usar o parâmetro de invalidação por chave"
         },
         {
           "key": "B",
-          "text": "Habilitar cache de integracao no estagio, que faz o API Gateway guardar o corpo devolvido pelo backend"
+          "text": "Habilitar cache de integração no estágio, que faz o API Gateway guardar o corpo devolvido pelo backend"
         },
         {
           "key": "C",
-          "text": "Habilitar o cache de estagio no API Gateway com TTL de 600 s e chave por parametro de consulta"
+          "text": "Habilitar o cache de estágio no API Gateway com TTL de 600 s e chave por parâmetro de consulta"
         },
         {
           "key": "D",
@@ -1249,16 +1249,16 @@
         }
       ],
       "correctAnswer": "A",
-      "explanation": "(A) acerta: o cache do estagio do API Gateway guarda resposta por chave e TTL no proprio servico, o que derruba o p99 para o tempo de borda e evita as 2.400 requisicoes por segundo que chegam ao ECS. (C) chave por parametro de consulta sem parametro definido vira uma entrada so e nao permite invalidar. (D) sticky session nao evita a chamada ao backend. (B) cache de integracao nao existe: o cache responde antes do backend."
+      "explanation": "(A) acerta: o cache do estágio do API Gateway guarda resposta por chave e TTL no próprio serviço, o que derruba o p99 para o tempo de borda e evita as 2.400 requisições por segundo que chegam ao ECS. (C) chave por parâmetro de consulta sem parâmetro definido vira uma entrada só e não permite invalidar. (D) sticky session não evita a chamada ao backend. (B) cache de integração não existe: o cache responde antes do backend."
     },
     {
       "id": 50,
       "domain": "Design High-Performing Architectures",
-      "text": "O time quer liberar a versao 3.2 do checkout para 5% do trafego e reverter em menos de 60 s se o p99 passar de 600 ms. O ALB ja tem dois target groups apontando para services ECS distintos. Qual combinacao mantem a 3.1 no ar durante a leitura da 3.2?",
+      "text": "O time quer liberar a versão 3.2 do checkout para 5% do tráfego e reverter em menos de 60 s se o p99 passar de 600 ms. O ALB já tem dois target groups apontando para services ECS distintos. Qual combinação mantém a 3.1 no ar durante a leitura da 3.2?",
       "options": [
         {
           "key": "A",
-          "text": "Um unico service ECS com desired count 20 e 1 task da versao 3.2, mantendo as outras 19 na 3.1"
+          "text": "Um único service ECS com desired count 20 e 1 task da versão 3.2, mantendo as outras 19 na 3.1"
         },
         {
           "key": "B",
@@ -1266,24 +1266,24 @@
         },
         {
           "key": "C",
-          "text": "Um unico service ECS com duas task definitions e rolling update em 1 batch de 1 tarefa por vez"
+          "text": "Um único service ECS com duas task definitions e rolling update em 1 batch de 1 tarefa por vez"
         },
         {
           "key": "D",
-          "text": "Dois services ECS, com o da versao 3.1 em desired count 0 durante a leitura e reposicionado depois"
+          "text": "Dois services ECS, com o da versão 3.1 em desired count 0 durante a leitura é reposicionado depois"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "(B) acerta: servicos diferentes sao tarefas diferentes e coexistem, e a regra ponderada do listener manda 5% para a 3.2 sem tirar a 3.1 do balanceador; voltar o peso da 3.2 para 0 restaura a versao antiga dentro dos 60 s. (A) a proporcao sai do acaso do balanceamento e nao ha como reverter sem mexer na task definition. (D) desired count 0 retira a 3.1 do ar. (C) rolling update nao da percentual controlado."
+      "explanation": "(B) acerta: serviços diferentes são tarefas diferentes e coexistem, e a regra ponderada do listener manda 5% para a 3.2 sem tirar a 3.1 do balanceador; voltar o peso da 3.2 para 0 restaura a versão antiga dentro dos 60 s. (A) A proporção sai do acaso do balanceamento e não há como reverter sem mexer na task definition. (D) desired count 0 retira a 3.1 do ar. (C) rolling update não dá percentual controlado."
     },
     {
       "id": 51,
       "domain": "Design High-Performing Architectures",
-      "text": "O pipeline sobe um service ECS com nova versao de migration de banco. A 2.5 task falha no health check, o service fica com 1 task de cada versao e 40 minutos depois o time descobre que a migration rodou duas vezes e duplicou 18 mil linhas. Qual recurso do ECS teria impedido esse estado?",
+      "text": "O pipeline sobe um service ECS com nova versão de migration de banco. A 2.5 task falha no health check, o service fica com 1 task de cada versão e 40 minutos depois o time descobre que a migration rodou duas vezes e duplicou 18 mil linhas. Qual recurso do ECS teria impedido esse estado?",
       "options": [
         {
           "key": "A",
-          "text": "Rolling update em 200% do desired count, o que acelera a promocao da nova versao dentro do cluster"
+          "text": "Rolling update em 200% do desired count, o que acelera a promoção da nova versão dentro do cluster"
         },
         {
           "key": "B",
@@ -1295,70 +1295,70 @@
         },
         {
           "key": "D",
-          "text": "Startup probe no container, que postpone o health check ate o processo responder na porta do servico"
+          "text": "Startup probe no contêiner, que adia o health check até o processo responder na porta do serviço"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "(C) acerta: o circuit breaker acompanha o resultado do health check durante o deploy e, ao falhar, devolve o service a task definition anterior e interrompe a promocao, evitando deixar versao quebrada convivendo com a antiga. (B) grace period so adia a janela de falha. (A) 200% acelera a troca e aumenta o numero de tarefas novas no ar, o oposto do desejado. (D) startup probe muda a deteccao de prontidao, mas nao desfaz a promocao parcial."
+      "explanation": "(C) acerta: o circuit breaker acompanha o resultado do health check durante o deploy e, ao falhar, devolve o service a task definition anterior e interrompe a promoção, evitando deixar versão quebrada convivendo com a antiga. (B) grace period só adia a janela de falha. (A) 200% acelera a troca e aumenta o número de tarefas novas no ar, o oposto do desejado. (D) startup probe muda a detecção de prontidão, mas não desfaz a promoção parcial."
     },
     {
       "id": 52,
       "domain": "Design High-Performing Architectures",
-      "text": "No EKS, 24 pods consomem uma fila SQS que chega a 90.000 mensagens visiveis durante a janela de fechamento diario, e a CPU media dos pods fica em 46% nos dois lados do evento. O time quer que o HPA reaja ao acumulo. Qual implementacao o HPA aceita?",
+      "text": "No EKS, 24 pods consomem uma fila SQS que chega a 90.000 mensagens visíveis durante a janela de fechamento diário, e a CPU média dos pods fica em 46% nos dois lados do evento. O time quer que o HPA reaja ao acúmulo. Qual implementação o HPA aceita?",
       "options": [
         {
           "key": "A",
-          "text": "Escalar o cluster autoscaler por requisicao de CPU do node e deixar o HPA com as 24 replicas fixas"
+          "text": "Escalar o cluster autoscaler por requisição de CPU do node e deixar o HPA com as 24 réplicas fixas"
         },
         {
           "key": "B",
-          "text": "Configurar maxSurge com 12 no deployment e deixar o HPA usar o limite de 300 replicas como teto"
+          "text": "Configurar maxSurge com 12 no deployment e deixar o HPA usar o limite de 300 réplicas como teto"
         },
         {
           "key": "C",
-          "text": "Media custom de 46% de CPU dos pods, com minimo de 24 e maximo de 300 replicas no deployment"
+          "text": "Média custom de 46% de CPU dos pods, com mínimo de 24 e máximo de 300 réplicas no deployment"
         },
         {
           "key": "D",
-          "text": "Metrica custom do CloudWatch com a contagem de mensagens visiveis da fila, via adaptador de metricas"
+          "text": "Métrica custom do CloudWatch com a contagem de mensagens visíveis da fila, via adaptador de métricas"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "(D) acerta: alem de CPU e memoria, o HPA aceita metricas custom e externas, entao a fila pode virar a unidade de decisao; ao passar de 20.000 mensagens o numero de pods cresce e o backlog cai antes do fechamento. (C) 46% fica abaixo de qualquer alvo tipico de 70% e o HPA nao escala. (A) o cluster autoscaler adiciona node vazio, sem saber quantos pods sao necessarios. (B) maxSurge define como o deploy substitui pods, nao o criterio de escala."
+      "explanation": "(D) acerta: além de CPU e memória, o HPA aceita métricas custom e externas, então a fila pode virar a unidade de decisão; ao passar de 20.000 mensagens o número de pods cresce e o backlog cai antes do fechamento. (C) 46% fica abaixo de qualquer alvo típico de 70% e o HPA não escala. (A) O cluster autoscaler adiciona node vazio, sem saber quantos pods são necessários. (B) maxSurge define como o deploy substitui pods, não o critério de escala."
     },
     {
       "id": 53,
       "domain": "Design Cost-Optimized Architectures",
-      "text": "Um Spot Fleet de 120 unidades mantem 120 instancias m5.xlarge em uma unica subnet na AZ us-east-1a. A manha passada a AWS reclaimou 47 unidades de uma vez e o pipeline parou por 6 minutos. Com a mesma familia e a mesma AZ, o que explica o colapso e o que resolve sem mexer no orcamento?",
+      "text": "Um Spot Fleet de 120 unidades mantém 120 instâncias m5.xlarge em uma única subnet na AZ us-east-1a. A manhã passada a AWS reclamou 47 unidades de uma vez e o pipeline parou por 6 minutos. Com a mesma família e a mesma AZ, o que explica o colapso e o que resolve sem mexer no orçamento?",
       "options": [
         {
           "key": "A",
-          "text": "A falta de diversidade; instancias identicas na mesma AZ caem em bloco e a pool precisa variar familia, tamanho e AZ"
+          "text": "A falta de diversidade; instâncias idênticas na mesma AZ caem em bloco e a pool precisa variar família, tamanho e AZ"
         },
         {
           "key": "B",
-          "text": "O uso de Spot sem checkpoint; Dedicated Hosts com Spot protege o workload contra qualquer interrupcao"
+          "text": "O uso de Spot sem checkpoint; Dedicated Hosts com Spot protege o workload contra qualquer interrupção"
         },
         {
           "key": "C",
-          "text": "O problema e o preco; trocar a strategy de lowest-price para lowest-price com mais opcoes de pool"
+          "text": "O problema é o preço; trocar a strategy de lowest-price para lowest-price com mais opções de pool"
         },
         {
           "key": "D",
-          "text": "O reclaim foi aleatorio; subir o fleet para 240 unidades da mesma familia evita estatisticamente novas interrupcoes"
+          "text": "O reclaim foi aleatório; subir o fleet para 240 unidades da mesma família evita estatisticamente novas interrupções"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "(A) acerta: a AWS pode interromper unidades de forma coordenada quando a capacidade da conta aperta, e instancias da mesma familia na mesma AZ compartilham esse risco, entao um evento leva o bloco inteiro. (D) mais unidades do mesmo perfil nao quebram a correlacao. (C) a strategy de preco define qual pool e escolhido, nao a concentracao de risco. (B) Dedicated Host e o preco mais alto e nao protege contra reclaim de Spot."
+      "explanation": "(A) acerta: a AWS pode interromper unidades de forma coordenada quando a capacidade da conta aperta, e instâncias da mesma família na mesma AZ compartilham esse risco, então um evento leva o bloco inteiro. (D) mais unidades do mesmo perfil não quebram a correlação. (C) A strategy de preço define qual pool é escolhido, não a concentração de risco. (B) Dedicated Host tem o preço mais alto e não protege contra reclaim de Spot."
     },
     {
       "id": 54,
       "domain": "Design Cost-Optimized Architectures",
-      "text": "Um job de compliance processa 4.800 documentos e cada etapa dura 6 minutos. Hoje o job roda em 6 tasks de 80 minutos em Spot e, na ultima semana, perdeu 9 horas acumuladas, sempre nos 30 minutos finais. Com a janela de aviso de 2 minutos mantida, o que reduz as 9 horas perdidas?",
+      "text": "Um job de compliance processa 4.800 documentos e cada etapa dura 6 minutos. Hoje o job roda em 6 tasks de 80 minutos em Spot e, na última semana, perdeu 9 horas acumuladas, sempre nos 30 minutos finais. Com a janela de aviso de 2 minutos mantida, o que reduz as 9 horas perdidas?",
       "options": [
         {
           "key": "A",
-          "text": "Subir o volume EBS de 500 GB para 2 TB para que o checkpoint caiba inteiro em memoria"
+          "text": "Subir o volume EBS de 500 GB para 2 TB para que o checkpoint caiba inteiro em memória"
         },
         {
           "key": "B",
@@ -1370,20 +1370,20 @@
         },
         {
           "key": "D",
-          "text": "Rodar o job so em horario comercial, quando a AWS anuncia menos interrupcoes de Spot"
+          "text": "Rodar o job só em horário comercial, quando a AWS anuncia menos interrupções de Spot"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "(B) acerta: com aviso de 2 minutos, nenhuma troca de hardware recupera o que nao foi gravado; o que recupera e deixar a unidade de trabalho tao pequena quanto o intervalo de checkpoint, e o id do step garante retomada sem refazer nem duplicar. (A) EBS nao e memoria e o volume nao cria ponto de recuperacao. (C) Capacidade Reservada e o preco mais alto da lista e nao reduz o tempo perdido. (D) nao ha garantia de que o horario reduza interrupcao."
+      "explanation": "(B) acerta: com aviso de 2 minutos, nenhuma troca de hardware recupera o que não foi gravado; o que recupera e deixar a unidade de trabalho tão pequena quanto o intervalo de checkpoint, e o id do step garante retomada sem refazer nem duplicar. (A) EBS não é memória e o volume não cria ponto de recuperação. (C) Capacidade Reservada tem o preço mais alto da lista e não reduz o tempo perdido. (D) não há garantia de que o horário reduza interrupção."
     },
     {
       "id": 55,
       "domain": "Design Cost-Optimized Architectures",
-      "text": "Uma area de testes cria fleets efemeras para rodar 2.000 jobs de 3 minutos por dia e precisa de 95% de disponibilidade. A fleet usa capacity-optimized e, mesmo assim, em 4 dos ultimos 10 dias faltou capacidade para fechar o target. Qual ajuste tem mais chance de atender o target?",
+      "text": "Uma área de testes cria fleets efêmeras para rodar 2.000 jobs de 3 minutos por dia e precisa de 95% de disponibilidade. A fleet usa capacity-optimized e, mesmo assim, em 4 dos últimos 10 dias faltou capacidade para fechar o target. Qual ajuste tem mais chance de atender o target?",
       "options": [
         {
           "key": "A",
-          "text": "Trocar para lowest-price com uma unica familia de instancia, reduzindo a lista de candidatos do fleet"
+          "text": "Trocar para lowest-price com uma única família de instância, reduzindo a lista de candidatos do fleet"
         },
         {
           "key": "B",
@@ -1395,91 +1395,91 @@
         },
         {
           "key": "D",
-          "text": "Trocar a strategy para lowest-price, que prefere o pool mais barato e aceita qualquer interrupcao"
+          "text": "Trocar a strategy para lowest-price, que prefere o pool mais barato e aceita qualquer interrupção"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "(C) acerta: capacity-optimized pondera o preco pela chance de alocacao, mas ainda e Spot e ainda pode faltar capacidade; completar o target com on-demand e o que garante o SLA de 95%, e o preco fica restrito ao excedente. (D) lowest-price escolhe pelo preco e aumenta a chance de ficar sem pool. (B) static cobra a capacidade o mes inteiro e nao acompanha a demanda. (A) restringir a uma familia reduz o leque de pools."
+      "explanation": "(C) acerta: capacity-optimized pondera o preço pela chance de alocação, mas ainda e Spot e ainda pode faltar capacidade; completar o target com on-demand é o que garante o SLA de 95%, e o preço fica restrito ao excedente. (D) lowest-price escolhe pelo preço e aumenta a chance de ficar sem pool. (B) static cobra a capacidade o mês inteiro e não acompanha a demanda. (A) restringir a uma família reduz o leque de pools."
     },
     {
       "id": 56,
       "domain": "Design Cost-Optimized Architectures",
-      "text": "Um time de fintech roda 40 microsservicos Java em c5.xlarge, com 62% de CPU media e autotuning de JVM, e gasta USD 11.400 por mes so com computacao. A avaliacao de migracao para Graviton2 promete ate 40% de preco por desempenho. Qual condicao decide a migracao?",
+      "text": "Um time de fintech roda 40 microsserviços Java em c5.xlarge, com 62% de CPU média e autotuning de JVM, e gasta USD 11.400 por mês só com computação. A avaliação de migração para Graviton2 promete até 40% de preço por desempenho. Qual condição decide a migração?",
       "options": [
         {
           "key": "A",
-          "text": "A migracao e valida sem mudanca de codigo desde que a familia escolhida continue sendo da serie x86_64"
+          "text": "A migração é válida sem mudança de código desde que a família escolhida continue sendo da série x86_64"
         },
         {
           "key": "B",
-          "text": "A regiao escolhida tem familia Graviton2, o que ja basta para migrar sem tocar na cadeia de build"
+          "text": "A região escolhida tem família Graviton2, o que já basta para migrar sem tocar na cadeia de build"
         },
         {
           "key": "C",
-          "text": "O desconto de 20% do Compute Savings Plan e o que torna a migracao para arm64 vantajosa"
+          "text": "O desconto de 20% do Compute Savings Plan é o que torna a migração para arm64 vantajosa"
         },
         {
           "key": "D",
-          "text": "A imagem dos containers precisa de build multi-arquitetura para arm64, com recompilacao das dependencias nativas"
+          "text": "A imagem dos contêineres precisa de build multi-arquitetura para arm64, com recompilação das dependências nativas"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "(D) acerta: Graviton e arm64, e imagem ou binario compilado so para x86_64 falha na execucao; o ganho de preco por workload so existe se o build produzir artefato arm64, o que costuma exigir recompilar bibliotecas nativas. (B) ter a familia na regiao e pre-requisito, nao condicao suficiente. (A) trocar de ISA nao e transparente para o codigo. (C) o plano cobre familia e regiao, mas nao compensa arquitetura incompativel."
+      "explanation": "(D) acerta: Graviton e arm64, e imagem ou binário compilado só para x86_64 falha na execução; o ganho de preço por workload só existe se o build produzir artefato arm64, o que costuma exigir recompilar bibliotecas nativas. (B) ter a família na região e pré-requisito, não condição suficiente. (A) trocar de ISA não é transparente para o código. (C) O plano cobre família e região, mas não compensa arquitetura incompatível."
     },
     {
       "id": 57,
       "domain": "Design Cost-Optimized Architectures",
-      "text": "O fechamento mensal roda das 2 h as 6 h e o Auto Scaling reativo comecou a subir a capacidade quando a CPU passou de 60%, o que leva 2 minutos por degrau. Na janela das 2 h as 2 h20 ficaram 1,2 milhao de documentos nao processados e o SLA foi estourado. Qual desenho corrige?",
+      "text": "O fechamento mensal roda das 2 h as 6 h e o Auto Scaling reativo começou a subir a capacidade quando a CPU passou de 60%, o que leva 2 minutos por degrau. Na janela das 2 h as 2 h20 ficaram 1,2 milhão de documentos não processados e o SLA foi estourado. Qual arquitetura corrige?",
       "options": [
         {
           "key": "A",
-          "text": "Usar scheduled scaling com a capacidade ja dimensionada para o fechamento e manter o reativo como seguranca"
+          "text": "Usar scheduled scaling com a capacidade já dimensionada para o fechamento e manter o reativo como segurança"
         },
         {
           "key": "B",
-          "text": "Migrar o fechamento para Spot Fleet e esperar a alocacao completar antes de disparar o pipeline"
+          "text": "Migrar o fechamento para Spot Fleet e esperar a alocação completar antes de disparar o pipeline"
         },
         {
           "key": "C",
-          "text": "Baixar o alvo para 25% de CPU para que o reativo dispare antes e o pipeline suba mais rapido"
+          "text": "Baixar o alvo para 25% de CPU para que o reativo dispare antes e o pipeline suba mais rápido"
         },
         {
           "key": "D",
-          "text": "Tornar a capacidade fixa em 900 instancias durante a janela e reduzir a fora dela por schedule"
+          "text": "Tornar a capacidade fixa em 900 instâncias durante a janela e reduzir a fora dela por schedule"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "(A) acerta: o volume e previsivel, entao a capacidade precisa existir antes da janela; scheduled scaling instancia o parque com antecedencia, e o target tracking continua reagindo a desvios, que e o uso correto dos dois juntos. (C) alvo mais baixo dispara antes, mas o tempo de escala continua em minutos e o volume e de horas. (D) capacidade fixa desperdica nas 22 h de fila vazia. (B) Spot Fleet tem o mesmo tempo de alocacao e ainda pode falhar."
+      "explanation": "(A) acerta: o volume é previsível, então a capacidade precisa existir antes da janela; scheduled scaling instância o parque com antecedência, e o target tracking continua reagindo a desvios, que é o uso correto dos dois juntos. (C) alvo mais baixo dispara antes, mas o tempo de escala continua em minutos e o volume é de horas. (D) capacidade fixa desperdiça nas 22 h de fila vazia. (B) Spot Fleet tem o mesmo tempo de alocação e ainda pode falhar."
     },
     {
       "id": 58,
       "domain": "Design Cost-Optimized Architectures",
-      "text": "O time recebeu um alerta de rightsizing: 180 instancias m5.2xlarge com 18% de CPU media. Elas rodam um worker que faz encoding em rajada de 40 segundos a cada 2 minutos, e o tempo de fila maximo ja chegou a 25 minutos. Qual leitura correta?",
+      "text": "O time recebeu um alerta de rightsizing: 180 instâncias m5.2xlarge com 18% de CPU média. Elas rodam um worker que faz encoding em rajada de 40 segundos a cada 2 minutos, e o tempo de fila máximo já chegou a 25 minutos. Qual leitura correta?",
       "options": [
         {
           "key": "A",
-          "text": "O desperdicio esta no preco e o passo e passar de On-Demand para Reserved Instance de 1 ano"
+          "text": "O desperdício está no preço e o passo é passar de On-Demand para Reserved Instance de 1 ano"
         },
         {
           "key": "B",
-          "text": "A media esconde a rajada; o sinal util e a fila e o tempo de processamento, e nao a CPU media"
+          "text": "A média esconde a rajada; o sinal útil e a fila e o tempo de processamento, e não a CPU média"
         },
         {
           "key": "C",
-          "text": "18% de media comprova superdimensionamento e o passo certo e reduzir todas as 180 para m5.large"
+          "text": "18% de média comprova superdimensionamento e o passo certo é reduzir todas as 180 para m5.large"
         },
         {
           "key": "D",
-          "text": "O custo esta no tamanho da instancia e o passo e trocar m5.2xlarge por c5.2xlarge na mesma regiao"
+          "text": "O custo está no tamanho da instância e o passo é trocar m5.2xlarge por c5.2xlarge na mesma região"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "(B) acerta: a media de CPU dilui a rajada de 40 segundos, entao 18% nao prova que a instancia esta ociosa o tempo todo; falta de capacidade aparece no tempo de fila, e reduzir o tamanho piora a fila de 25 minutos. (C) e a leitura ingenua que a media convida, e derruba o SLA. (D) trocar de familia mantem o tamanho e nao mexe na fila. (A) compromisso de 1 ano amplifica um erro de dimensionamento e nao corrige a capacidade."
+      "explanation": "(B) acerta: a média de CPU dilui a rajada de 40 segundos, então 18% não prova que a instância está ociosa o tempo todo; falta de capacidade aparece no tempo de fila, e reduzir o tamanho piora a fila de 25 minutos. (C) é a leitura ingênua que a média convida, e derruba o SLA. (D) trocar de família mantém o tamanho e não mexe na fila. (A) compromisso de 1 ano amplifica um erro de dimensionamento e não corrige a capacidade."
     },
     {
       "id": 59,
       "domain": "Design Cost-Optimized Architectures",
-      "text": "Um bucket de 4 PB recebe 2 TB por semana em objetos de 40 KB a 900 MB, e 70% deles nao sao lidos ha mais de 60 dias. A empresa nao consegue prever quais objetos ficaram frios nem manter regra de ciclo de vida por pasta. Qual opcao reduz o custo sem classificar objeto por objeto?",
+      "text": "Um bucket de 4 PB recebe 2 TB por semana em objetos de 40 KB a 900 MB, e 70% deles não são lidos há mais de 60 dias. A empresa não consegue prever quais objetos ficaram frios nem manter regra de ciclo de vida por pasta. Qual opção reduz o custo sem classificar objeto por objeto?",
       "options": [
         {
           "key": "A",
@@ -1487,7 +1487,7 @@
         },
         {
           "key": "B",
-          "text": "Habilitar compressao por objeto no upload e reduzir o numero de objetos guardados no bucket"
+          "text": "Habilitar compressão por objeto no upload e reduzir o número de objetos guardados no bucket"
         },
         {
           "key": "C",
@@ -1499,20 +1499,20 @@
         }
       ],
       "correctAnswer": "C",
-      "explanation": "(C) acerta: o Intelligent-Tiering classifica sozinho o padrao de acesso de cada objeto e o move para o tier de acesso raro sem trocar a classe do bucket, com fee de monitoramento por mil objetos; e a unica das quatro que dispensa decisao manual. (D) a separacao manual e o que o servico substitui, e a empresa nao consegue prever. (B) compressao ajuda no tamanho, nao na classe. (A) 30 dias mandaria para arquivo profundo ate objetos lidos todo dia."
+      "explanation": "(C) acerta: o Intelligent-Tiering classifica sozinho o padrão de acesso de cada objeto e o move para o tier de acesso raro sem trocar a classe do bucket, com fee de monitoramento por mil objetos; é a única das quatro que dispensa decisão manual. (D) A separação manual é o que o serviço substitui, e a empresa não consegue prever. (B) compressão ajuda no tamanho, não na classe. (A) 30 dias mandaria para arquivo profundo até objetos lidos todo dia."
     },
     {
       "id": 60,
       "domain": "Design Cost-Optimized Architectures",
-      "text": "Uma tabela de pedidos opera em on-demand e saltou para USD 4.900 no mes, com picos de 90.000 leituras por segundo por 4 minutos, duas vezes ao dia. O time quer conter o gasto sem perder disponibilidade. Qual configuracao entrega os dois?",
+      "text": "Uma tabela de pedidos opera em on-demand e saltou para USD 4.900 no mês, com picos de 90.000 leituras por segundo por 4 minutos, duas vezes ao dia. O time quer conter o gasto sem perder disponibilidade. Qual configuração entrega os dois?",
       "options": [
         {
           "key": "A",
-          "text": "Manter on-demand e agrupar as leituras em chamadas de ate 100 itens, reduzindo o numero de requisicoes"
+          "text": "Manter on-demand e agrupar as leituras em chamadas de até 100 itens, reduzindo o número de requisições"
         },
         {
           "key": "B",
-          "text": "Migrar para provisioned com 90.000 read units, pagando o maximo do dia durante todos os meses"
+          "text": "Migrar para provisioned com 90.000 read units, pagando o máximo do dia durante todos os meses"
         },
         {
           "key": "C",
@@ -1524,70 +1524,70 @@
         }
       ],
       "correctAnswer": "D",
-      "explanation": "(D) acerta: o auto scaling sobre provisioned com piso e teto mantem o gasto perto das 1.000 unidades nas 22 h de silencio e ainda deixa o servico atender os picos de 4 minutos sem throttling, que e o que faltava. (C) 1.000 unidades fixas estouram o limite de 90.000 por segundo. (B) 90.000 unidades o mes inteiro custam bem mais que a media que o time gasta. (A) agrupar leituras reduz o numero de chamadas, nao a unidade cobrada."
+      "explanation": "(D) acerta: o auto scaling sobre provisioned com piso e teto mantém o gasto perto das 1.000 unidades nas 22 h de silêncio e ainda deixa o serviço atender os picos de 4 minutos sem throttling, que é o que faltava. (C) 1.000 unidades fixas estouram o limite de 90.000 por segundo. (B) 90.000 unidades o mês inteiro custam bem mais que a média que o time gasta. (A) agrupar leituras reduz o número de chamadas, não a unidade cobrada."
     },
     {
       "id": 61,
       "domain": "Design Cost-Optimized Architectures",
-      "text": "Uma funcao de redimensionamento de imagem roda em 1.536 MB e processa 3.000 imagens por dia em 12 s cada. Ao dobrar a memoria para 3.072 MB o tempo caiu para 7 s, mas a conta de Lambda subiu 17%. Qual e a conta correta antes de decidir?",
+      "text": "Uma função de redimensionamento de imagem roda em 1.536 MB e processa 3.000 imagens por dia em 12 s cada. Ao dobrar a memória para 3.072 MB o tempo caiu para 7 s, mas a conta de Lambda subiu 17%. Qual é a conta correta antes de decidir?",
       "options": [
         {
           "key": "A",
-          "text": "O preco e GB-segundo, e 3.072 MB por 7 s da 21,5 GB-s contra 18,4 GB-s de 1.536 MB por 12 s"
+          "text": "O preço é calculado por GB-segundo, e 3.072 MB por 7 s da 21,5 GB-s contra 18,4 GB-s de 1.536 MB por 12 s"
         },
         {
           "key": "B",
-          "text": "O tempo de wall clock e o que e cobrado, entao 7 s por imagem tem de custar menos do que 12 s"
+          "text": "O tempo de wall clock é o que é cobrado, então 7 s por imagem tem de custar menos do que 12 s"
         },
         {
           "key": "C",
-          "text": "O aumento vem do numero de inicializacoes a frio, e o time deveria medir isso antes de mexer na memoria"
+          "text": "O aumento vem do número de inicializações a frio, e o time deveria medir isso antes de mexer na memória"
         },
         {
           "key": "D",
-          "text": "A memoria define a vCPU, entao subir para 3.072 MB dobra a vCPU e o custo por imagem cai pela metade"
+          "text": "A memória define a vCPU, então subir para 3.072 MB dobra a vCPU e o custo por imagem cai pela metade"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "(A) acerta: o Lambda cobra GB-segundo, e 1.536 MB por 12 s da 18,4 GB-s enquanto 3.072 MB por 7 s da 21,5 GB-s; ganhar velocidade assim custa mais, e a memoria otima de cada funcao vem de medir duration e custo por execucao antes de fixar. (D) a vCPU sobe, mas memoria por tempo e o fator de preco. (B) o tempo de wall clock e o tempo total, nao a unidade cobrada. (C) cold start e um item de latencia e nao explica o aumento de GB-s."
+      "explanation": "(A) acerta: o Lambda cobra GB-segundo, e 1.536 MB por 12 s da 18,4 GB-s enquanto 3.072 MB por 7 s da 21,5 GB-s; ganhar velocidade assim custa mais, e a memória ótima de cada função vem de medir duration e custo por execução antes de fixar. (D) A vCPU sobe, mas memória por tempo é o fator de preço. (B) O tempo de wall clock é o tempo total, não a unidade cobrada. (C) cold start é um item de latência e não explica o aumento de GB-s."
     },
     {
       "id": 62,
       "domain": "Design Cost-Optimized Architectures",
-      "text": "Uma empresa tem 18 Reserved Instances padrao de 1 ano em m6i.xlarge, todas em uma regiao, e 90% do gasto esta nessas Instances. O time Financeiro quer converter tudo para Savings Plan antes do proximo ciclo. Qual avaliacao e a correta?",
+      "text": "Uma empresa tem 18 Reserved Instances padrão de 1 ano em m6i.xlarge, todas em uma região, e 90% do gasto está nessas Instances. O time Financeiro quer converter tudo para Savings Plan antes do próximo ciclo. Qual avaliação é a correta?",
       "options": [
         {
           "key": "A",
-          "text": "A conversao e vantajosa, porque o Compute Savings Plan tem desconto maior que a Reserved Instance padrao"
+          "text": "A conversão é vantajosa, porque o Compute Savings Plan tem desconto maior que a Reserved Instance padrão"
         },
         {
           "key": "B",
-          "text": "A conversao depende da Instance Savings Plan, que e mais barata por unidade mas so cobre familia, tamanho e regiao"
+          "text": "A conversão depende da Instance Savings Plan, que é mais barato por unidade mas só cobre família, tamanho e região"
         },
         {
           "key": "C",
-          "text": "A conversao nao compensa, porque a Instance Savings Plan e mais barata e o Compute Savings Plan e o plano mais caro"
+          "text": "A conversão não compensa, porque o Instance Savings Plan é mais barato e o Compute Savings Plan é o plano mais caro"
         },
         {
           "key": "D",
-          "text": "A conversao so compensa se a empresa aceitar 3 anos de compromisso, porque o plano padrao tem 1 ano e o flexivel tem 3"
+          "text": "A conversão só compensa se a empresa aceitar 3 anos de compromisso, porque o plano padrão tem 1 ano e o flexível tem 3"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "(B) acerta: a Instance Savings Plan tem o maior desconto por unidade, porem so vale para a familia, o tamanho e a regiao fixados; com 90% do gasto em Instances, o desconto do plano flexivel nao vira economia real e a decisao depende dos 10% restantes. (A) o plano flexivel e mais caro por unidade, entao a frase esta invertida. (D) o Compute Savings Plan padrao tem 1 ano tambem. (C) e verdade, mas so vale se os 90% permanecerem em Instances."
+      "explanation": "(B) acerta: a Instance Savings Plan tem o maior desconto por unidade, porém só vale para a família, o tamanho e a região fixados; com 90% do gasto em Instances, o desconto do plano flexível não vira economia real e a decisão depende dos 10% restantes. (A) O plano flexível é mais caro por unidade, então a frase está invertida. (D) O Compute Savings Plan padrão tem 1 ano também. (C) é verdade, mas só vale se os 90% permanecerem em Instances."
     },
     {
       "id": 63,
       "domain": "Design Cost-Optimized Architectures",
-      "text": "O banco legado roda em 4 r6i.4xlarge, com 64 vCPU e 4 sockets, e a licenca Oracle, cobrada por socket e por nucleo, responde por 30% da fatura mensal. O DBA quer reduzir o custo total sem perder vCPU. Qual e a leitura correta?",
+      "text": "O banco legado roda em 4 r6i.4xlarge, com 64 vCPU e 4 sockets, e a licença Oracle, cobrada por socket e por núcleo, responde por 30% da fatura mensal. O DBA quer reduzir o custo total sem perder vCPU. Qual é a leitura correta?",
       "options": [
         {
           "key": "A",
-          "text": "O custo total nao muda, porque a licenca e um contrato externo e o provedor nao reflete o numero de sockets"
+          "text": "O custo total não muda, porque a licença é um contrato externo e o provedor não reflete o número de sockets"
         },
         {
           "key": "B",
-          "text": "O custo cai so na conta de instancia, porque a Oracle cobra a licenca por nucleo e ignora a distribuicao em sockets"
+          "text": "O custo cai só na conta de instância, porque a Oracle cobra a licença por núcleo e ignora a distribuição em sockets"
         },
         {
           "key": "C",
@@ -1595,16 +1595,16 @@
         },
         {
           "key": "D",
-          "text": "O custo da licenca dobra, porque a memoria por socket e o que define o preco e so um tipo de instancia usa socket unico"
+          "text": "O custo da licença dobra, porque a memória por socket é o que define o preço é só um tipo de instância usa socket único"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "(C) acerta: a Oracle mede a licenca por socket e por nucleo, entao passar de 4 sockets para 2 mantendo os mesmos 64 vCPU corta a parcela de licenca pela metade; o preco por vCPU e parecido entre r6i.4xlarge e r6i.8xlarge, entao a fatura total cai. (A) o contrato e externo, mas o desenho e interno e reduzir sockets vale. (D) memoria por socket nao define o preco da licenca. (B) socket e uma das unidades de medicao e nao pode ser ignorado."
+      "explanation": "(C) acerta: a Oracle mede a licença por socket e por núcleo, então passar de 4 sockets para 2 mantendo os mesmos 64 vCPU corta a parcela de licença pela metade; o preço por vCPU é parecido entre r6i.4xlarge e r6i.8xlarge, então a fatura total cai. (A) O contrato e externo, mas o desenho é interno e reduzir sockets vale. (D) memória por socket não define o preço da licença. (B) socket é uma das unidades de medição e não pode ser ignorado."
     },
     {
       "id": 64,
       "domain": "Design Cost-Optimized Architectures",
-      "text": "Um job noturno extrai 30 TB de um RDS Aurora em us-east-1 e grava o dump em um bucket S3 da mesma regiao, mas o job roda em um container ECS em subnet publica, sai pela internet e volta para o endpoint publico do S3. A transferencia soma USD 4.100 por mes e o dump diario e obrigatorio. Qual mudanca zera esse custo?",
+      "text": "Um job noturno extrai 30 TB de um RDS Aurora em us-east-1 e grava o dump em um bucket S3 da mesma região, mas o job roda em um contêiner ECS em subnet pública, sai pela internet e volta para o endpoint público do S3. A transferência soma USD 4.100 por mês e o dump diário é obrigatório. Qual mudança zera esse custo?",
       "options": [
         {
           "key": "A",
@@ -1612,7 +1612,7 @@
         },
         {
           "key": "B",
-          "text": "Trocar o S3 por um EFS montado na VPC, que nao cobra transferencia de saida para o cliente"
+          "text": "Trocar o S3 por um EFS montado na VPC, que não cobra transferência de saída para o cliente"
         },
         {
           "key": "C",
@@ -1624,32 +1624,32 @@
         }
       ],
       "correctAnswer": "D",
-      "explanation": "(D) acerta: trafego entre uma instancia dentro da VPC e o S3 na mesma regiao, pelo endpoint gateway, nao conta como transferencia de saida para a internet; sair da subnet publica e voltar pelo IP publico e o que gerava os USD 4.100. (C) compressao reduz bytes, nao a tarifa do caminho percorrido. (A) o endpoint regional e o mesmo servico e o multipart afeta performance, nao preco. (B) EFS cobra por dados gravados e por ponto de montagem."
+      "explanation": "(D) acerta: tráfego entre uma instância dentro da VPC e o S3 na mesma região, pelo endpoint gateway, não conta como transferência de saída para a internet; sair da subnet pública e voltar pelo IP público é o que gerava os USD 4.100. (C) compressão reduz bytes, não a tarifa do caminho percorrido. (A) O endpoint regional acessa o mesmo serviço e o envio em várias partes afeta o desempenho, não preço. (B) EFS cobra por dados gravados e por ponto de montagem."
     },
     {
       "id": 65,
       "domain": "Design Cost-Optimized Architectures",
-      "text": "A diretoria corta o orcamento de infraestrutura de USD 180.000 para USD 126.000 por mes e proibe qualquer aumento no prazo de entrega. Onde esta a reducao de 30% com menor risco para o negocio?",
+      "text": "A diretoria corta o orçamento de infraestrutura de USD 180.000 para USD 126.000 por mês e proíbe qualquer aumento no prazo de entrega. Onde está a redução de 30% com menor risco para o negócio?",
       "options": [
         {
           "key": "A",
-          "text": "Mover batch e workers tolerantes a interrupcao para Spot e fazer rightsizing do que roda as 24 horas por dia"
+          "text": "Mover batch e workers tolerantes a interrupção para Spot e fazer rightsizing do que roda as 24 horas por dia"
         },
         {
           "key": "B",
-          "text": "Reduzir de 3 para 2 AZs em todos os servicos com estado, cortando redundancia e transferencia entre AZs"
+          "text": "Reduzir de 3 para 2 AZs em todos os serviços com estado, cortando redundância e transferência entre AZs"
         },
         {
           "key": "C",
-          "text": "Cortar 30% das instancias On-Demand e manter as Reserved Instances, aceitando indisponibilidade nos horarios de pico"
+          "text": "Cortar 30% das instâncias On-Demand e manter as Reserved Instances, aceitando indisponibilidade nos horários de pico"
         },
         {
           "key": "D",
-          "text": "Renegociar Savings Plans de 3 anos com pagamento antecipado total, que reduz o preco unitario do compromisso"
+          "text": "Renegociar Savings Plans de 3 anos com pagamento antecipado total, que reduz o preço unitário do compromisso"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "(A) acerta: o corte precisa vir dos dois custos que dominam a fatura, preco de hora e desperdicio, e nao do desenho dos servicos com estado; Spot com unidade de trabalho pequena e checkpoint entrega a reducao sem mexer no prazo nem na disponibilidade. (C) cortar On-Demand derruba a capacidade onde o contrato e testado. (D) compromisso de 3 anos trava o orcamento e nao reduz o volume. (B) 2 AZs nao mexem no preco por hora."
+      "explanation": "(A) acerta: o corte precisa vir dos dois custos que dominam a fatura, preço de hora e desperdício, e não do desenho dos serviços com estado; Spot com unidade de trabalho pequena e checkpoint entrega a redução sem mexer no prazo nem na disponibilidade. (C) cortar On-Demand derruba a capacidade onde o contrato é testado. (D) compromisso de 3 anos trava o orçamento e não reduz o volume. (B) 2 AZs não mexem no preço por hora."
     }
   ]
 }

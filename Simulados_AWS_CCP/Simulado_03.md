@@ -1,183 +1,183 @@
 # AWS Certified Cloud Practitioner - Simulado 03 (CLF-C02)
-## Total: 65 Questoes | Tempo Recomendado: 90 minutos
+## Total: 65 Questões | Tempo Recomendado: 90 minutos
 
 ---
 
-## DOMINIO 1: Cloud Concepts (24%)
+## DOMÍNIO 1: Cloud Concepts (24%)
 
-### Questao 01
-Qual dos seguintes e um conceito fundamental da computacao em nuvem?
+### Questão 01
+Qual das alternativas apresenta um conceito fundamental da computação em nuvem?
 
 A) Propriedade exclusiva de hardware
 B) Acesso sob demanda via rede
-C) Processamento local obrigatorio
+C) Processamento local obrigatório
 D) Custos fixos mensais
 
 **Resposta: B**
-**Explicacao:** A nuvem permite acessar recursos de computacao sob demanda via rede, sem necessidade de possuir hardware proprio.
+**Explicação:** A nuvem permite acessar recursos de computação sob demanda via rede, sem precisar de hardware próprio.
 
 ---
 
-### Questao 02
-A "nuvem hibrida" combina:
+### Questão 02
+A "nuvem híbrida" combina:
 
-A) Apenas nuvem publica
-B) Nuvem publica e infraestrutura on-premises (ou privada)
+A) Apenas nuvem pública
+B) Nuvem pública e infraestrutura on-premises (ou privada)
 C) Apenas nuvem privada
 D) Apenas data centers locais
 
 **Resposta: B**
-**Explicacao:** A nuvem hibrida integra nuvens publicas com infraestrutura local ou privada, permitindo flexibilidade e otimizacao de workload.
+**Explicação:** A nuvem híbrida integra nuvens públicas com infraestrutura local ou privada, permitindo flexibilidade e otimização de workload.
 
 ---
 
-### Questao 03
-Qual e o principal motivo para empresas migrarem para a nuvem?
+### Questão 03
+Qual é o principal motivo para empresas migrarem para a nuvem?
 
-A) Eliminacao total de profissionais de TI
-B) Reducao de custos operacionais e maior agilidade
+A) Eliminação total de profissionais de TI
+B) Redução de custos operacionais e maior agilidade
 C) Necessidade de possuir data centers
-D) Garantia de que nunca havera interrupcoes
+D) Garantia de que nunca haverá interrupções
 
 **Resposta: B**
-**Explicacao:** A migracao para nuvem visa reduzir custos (CapEx para OpEx), ganhar agilidade, escalabilidade e focar em inovacao em vez de gerenciar infraestrutura.
+**Explicação:** A migração para nuvem visa reduzir custos (CapEx para OpEx), ganhar agilidade, escalabilidade e focar em inovação em vez de gerenciar infraestrutura.
 
 ---
 
-### Questao 04
+### Questão 04
 O conceito de "fault domain" na AWS se refere a:
 
-A) Um dominio de DNS
-B) Um grupo de infraestrutura fisica isolada dentro de uma zona de disponibilidade
-C) Uma regiao da AWS
-D) Uma conta de usuario
+A) Um domínio de DNS
+B) Um grupo de infraestrutura física isolada dentro de uma zona de disponibilidade
+C) Uma região da AWS
+D) Uma conta de usuário
 
 **Resposta: B**
-**Explicacao:** Fault domains sao unidades de falha isoladas dentro de uma AZ, garantindo que falhas de hardware nao afetem toda a zona.
+**Explicação:** Fault domains são unidades de falha isoladas dentro de uma AZ, garantindo que falhas de hardware não afetem toda a zona.
 
 ---
 
-### Questao 05
-Qual dos seguintes e um exemplo de "trabalho intermitente"?
+### Questão 05
+Qual das alternativas apresenta um exemplo de "trabalho intermitente"?
 
 A) Um servidor de e-mail 24/7
-B) Um cluster de analise de dados que roda uma vez por mes
-C) Um site de noticias com trafego constante
+B) Um cluster de análise de dados que roda uma vez por mês
+C) Um site de notícias com tráfego constante
 D) Um banco de dados com consultas frequentes
 
 **Resposta: B**
-**Explicacao:** Trabalhos intermitentes nao rodam continuamente. Para esses casos, instancias spot ou Lambda podem ser mais economicos.
+**Explicação:** Trabalhos intermitentes não rodam continuamente. Para esses casos, instâncias spot ou Lambda podem ser mais econômicos.
 
 ---
 
-### Questao 06
+### Questão 06
 O AWS Well-Architected Framework ajuda arquitetos a:
 
-A) Criar apenas servidores fisicos
-B) Projetar sistemas na nuvem seguindo melhores praticas
+A) Criar apenas servidores físicos
+B) Projetar sistemas na nuvem seguindo melhores práticas
 C) Eliminar todos os custos
-D) Evitar o uso de servicos gerenciados
+D) Evitar o uso de serviços gerenciados
 
 **Resposta: B**
-**Explicacao:** O Framework fornece um conjunto de principios e melhores praticas para projetar sistemas escalaveis, seguros e eficientes na AWS.
+**Explicação:** O Framework fornece um conjunto de princípios e melhores práticas para projetar sistemas escaláveis, seguros e eficientes na AWS.
 
 ---
 
-### Questao 07
-Qual pilar do Well-Architected Framework foca em "reduzir esforcos nao necessarios"?
+### Questão 07
+Qual pilar do Well-Architected Framework foca em "reduzir esforços não necessários"?
 
-A) Seguranca
-B) Eficiencia de Desempenho
-C) Excelencia Operacional
-D) Otimizacao de Custos
+A) Segurança
+B) Eficiência de Desempenho
+C) Excelência Operacional
+D) Otimização de Custos
 
 **Resposta: C**
-**Explicacao:** Excelencia Operacional foca em executar e monitorar sistemas para entregar valor e reduzir esforcos e recursos nao necessarios.
+**Explicação:** Excelência Operacional foca em executar e monitorar sistemas para entregar valor e reduzir esforços e recursos não necessários.
 
 ---
 
-### Questao 08
-Qual dos seguintes e um beneficio do "elastic scaling"?
+### Questão 08
+Qual das alternativas apresenta um benefício do "elastic scaling"?
 
 A) Capacidade fixa de recursos
-B) Ajuste automatico de recursos conforme a demanda
+B) Ajuste automático de recursos conforme a demanda
 C) Necessidade de intervention manual sempre
 D) Custo fixo mensal
 
 **Resposta: B**
-**Explicacao:** Elastic scaling ajusta automaticamente a capacidade de recursos para atender a demanda, otimizando custos e desempenho.
+**Explicação:** Elastic scaling ajusta automaticamente a capacidade de recursos para atender à demanda, otimizando custos e desempenho.
 
 ---
 
-### Questao 09
+### Questão 09
 O conceito de "global footprint" da AWS permite:
 
-A) Trabalhar apenas em um pais
-B) Implantar aplicacoes proximas a usuarios em todo o mundo
-C) Reduzir o numero de regioes
+A) Trabalhar apenas em um país
+B) Implantar aplicações próximas a usuários em todo o mundo
+C) Reduzir o número de regiões
 D) Aumentar custos
 
 **Resposta: B**
-**Explicacao:** Com multiplas regioes e edge locations, a AWS permite implantar aplicacoes geographicamente proximas aos usuarios, reduzindo latencia.
+**Explicação:** Com múltiplas regiões e edge locations, a AWS permite implantar aplicações geograficamente próximas aos usuários, reduzindo a latência.
 
 ---
 
-### Questao 10
-Qual dos seguintes e um "cloud design pattern"?
+### Questão 10
+Qual das alternativas apresenta um "cloud design pattern"?
 
 A) Single point of failure
-B) Redundancia e failover
-C) Monolito sem modularizacao
-D) Dependencia de unico servidor
+B) Redundância e failover
+C) Monólito sem modularização
+D) Dependência de único servidor
 
 **Resposta: B**
-**Explicacao:** Redundancia e failover sao padroes que aumentam disponibilidade e tolerancia a falhas, eliminando pontos unicos de falha.
+**Explicação:** Redundância e failover são padrões que aumentam disponibilidade e tolerância a falhas, eliminando pontos únicos de falha.
 
 ---
 
-### Questao 11
-A "computacao serverless" na AWS:
+### Questão 11
+A "computação serverless" na AWS:
 
 A) Ainda requer gerenciamento de servidores
 B) Elimina a necessidade de gerenciar infraestrutura de servidores
-C) E apenas para aplicacoes web
-D) Nao suporta escala
+C) É apenas para aplicações web
+D) Não suporta escala
 
 **Resposta: B**
-**Explicacao:** Serverless (como Lambda, Fargate) elimina a necessidade de gerenciar servidores, focando no codigo da aplicacao.
+**Explicação:** Serverless (como Lambda, Fargate) elimina a necessidade de gerenciar servidores, focando no código da aplicação.
 
 ---
 
-### Questao 12
-Qual dos seguintes e um beneficio da "elasticidade" em relacao a "escalabilidade"?
+### Questão 12
+Qual das alternativas apresenta um benefício da "elasticidade" em relação a "escalabilidade"?
 
-A) Elasticidade e mais lenta
-B) Elasticidade ajusta recursos automaticamente e rapidamente; escalabilidade e mais manual
-C) Nao existe diferenca
-D) Escalabilidade e sempre automatica
+A) Elasticidade é mais lenta
+B) Elasticidade ajusta recursos automaticamente e rapidamente; escalabilidade é mais manual
+C) Não existe diferença
+D) Escalabilidade é sempre automática
 
 **Resposta: B**
-**Explicacao:** Elasticidade ajusta recursos automaticamente em resposta a mudancas de demanda. Escalabilidade pode ser manual ou automatizada, geralmente mais planejada.
+**Explicação:** Elasticidade ajusta recursos automaticamente em resposta a mudanças de demanda. Escalabilidade pode ser manual ou automatizada, geralmente mais planejada.
 
 ---
 
-## DOMINIO 2: Security and Compliance (30%)
+## DOMÍNIO 2: Security and Compliance (30%)
 
-### Questao 13
+### Questão 13
 Na AWS, o conceito de "least privilege" significa:
 
-A) Conceder acesso total aos usuarios
-B) Conceder apenas as permissoes minimas necessarias para executar uma tarefa
-C) Desabilitar todas as permissoes
-D) Conceder permissoes apenas a administradores
+A) Conceder acesso total aos usuários
+B) Conceder apenas as permissões mínimas necessárias para executar uma tarefa
+C) Desabilitar todas as permissões
+D) Conceder permissões apenas a administradores
 
 **Resposta: B**
-**Explicacao:** O principio do menor privilegio minimiza riscos ao conceder apenas o acesso estritamente necessario para cada tarefa.
+**Explicação:** O princípio do menor privilégio minimiza riscos ao conceder apenas o acesso estritamente necessário para cada tarefa.
 
 ---
 
-### Questao 14
-O AWS IAM suporta qual tipo de autenticacao?
+### Questão 14
+O AWS IAM suporta qual tipo de autenticação?
 
 A) Apenas senha
 B) Senha e chaves de acesso (access keys)
@@ -185,12 +185,12 @@ C) Apenas certificados
 D) Apenas biometria
 
 **Resposta: B**
-**Explicacao:** O IAM suporta autenticacao via senha (console) e chaves de acesso (API/CLI), alem de federacao com identidade (SAML, OpenID).
+**Explicação:** O IAM suporta autenticação via senha (console) e chaves de acesso (API/CLI), além de federação com identidade (SAML, OpenID).
 
 ---
 
-### Questao 15
-Qual servico da AWS permite definir politicas de seguranca em nivel de conta?
+### Questão 15
+Qual serviço da AWS permite definir políticas de segurança em nível de conta?
 
 A) AWS IAM
 B) AWS Organizations (Service Control Policies)
@@ -198,51 +198,51 @@ C) Amazon S3
 D) Amazon EC2
 
 **Resposta: B**
-**Explicacao:** As SCPs (Service Control Policies) do Organizations permitem definir politicas de seguranca e acesso em nivel de organizacao, afetando todas as contas.
+**Explicação:** As SCPs (Service Control Policies) do Organizations permitem definir políticas de segurança e acesso em nível de organização, afetando todas as contas.
 
 ---
 
-### Questao 16
-O AWS Inspector e usado para:
+### Questão 16
+O AWS Inspector é usado para:
 
-A) Gerenciar usuarios
-B) Avaliar aplicacoes em busca de vulnerabilidades e desvios de melhores praticas
+A) Gerenciar usuários
+B) Avaliar aplicações em busca de vulnerabilidades e desvios de melhores práticas
 C) Monitorar custos
 D) Criar backups
 
 **Resposta: B**
-**Explicacao:** O Inspector analisa aplicacoes e infreestrutura em busca de vulnerabilidades, fornecendo recomendacoes de seguranca.
+**Explicação:** O Inspector analisa aplicações e infraestrutura em busca de vulnerabilidades, fornecendo recomendações de segurança.
 
 ---
 
-### Questao 17
-Qual e a funcao do AWS KMS?
+### Questão 17
+Qual é a função do AWS KMS?
 
-A) Gerenciar usuarios
+A) Gerenciar usuários
 B) Criar e gerenciar chaves de criptografia
 C) Monitorar custos
 D) Armazenar dados
 
 **Resposta: B**
-**Explicacao:** O KMS fornece chaves de criptografia gerenciadas para proteger dados em repouso e em transito, integrando-se com muitos servicos da AWS.
+**Explicação:** O KMS fornece chaves de criptografia gerenciadas para proteger dados em repouso e em trânsito, integrando-se com muitos serviços da AWS.
 
 ---
 
-### Questao 18
-Um "network ACL" na AWS e diferente de um "security group" porque:
+### Questão 18
+Um "network ACL" na AWS é diferente de um "security group" porque:
 
-A) E stateful; security group e stateless
-B) E stateless; security group e stateful
-C) Sao o mesmo conceito
-D) NACL e para EC2; security group e para S3
+A) É stateful; security group é stateless
+B) É stateless; security group é stateful
+C) São o mesmo conceito
+D) NACL é para EC2; security group é para S3
 
 **Resposta: B**
-**Explicacao:** NACLs sao stateless (devem regerar regras para trafego de retorno); security groups sao stateful (trafego de retorno e permitido automaticamente).
+**Explicação:** NACLs são stateless (devem regerar regras para tráfego de retorno); security groups são stateful (tráfego de retorno é permitido automaticamente).
 
 ---
 
-### Questao 19
-Qual dos seguintes e um "compliance framework" suportado pela AWS?
+### Questão 19
+Qual das alternativas apresenta um "compliance framework" suportado pela AWS?
 
 A) SOX (Sarbanes-Oxley)
 B) HIPAA
@@ -250,38 +250,38 @@ C) PCI DSS
 D) Todos acima
 
 **Resposta: D**
-**Explicacao:** A AWS atende e fornece suporte para multiplos frameworks de compliance, incluindo SOX, HIPAA, PCI DSS, GDPR, ISO 27001 e outros.
+**Explicação:** A AWS atende e fornece suporte para múltiplos frameworks de compliance, incluindo SOX, HIPAA, PCI DSS, GDPR, ISO 27001 e outros.
 
 ---
 
-### Questao 20
-O AWS Macie e usado para:
+### Questão 20
+O AWS Macie é usado para:
 
 A) Gerenciar filas de mensagens
-B) Detectar dados sensiveis armazenados no Amazon S3
+B) Detectar dados sensíveis armazenados no Amazon S3
 C) Monitorar custos
 D) Criar redes virtuais
 
 **Resposta: B**
-**Explicacao:** O Macie usa machine learning para detectar dados sensiveis (PII, dados financeiros) no S3, ajudando a proteger informacoes confidenciais.
+**Explicação:** O Macie usa machine learning para detectar dados sensíveis (PII, dados financeiros) no S3, ajudando a proteger informações confidenciais.
 
 ---
 
-### Questao 21
-Qual e o papel do "AWS Certificate Manager"?
+### Questão 21
+Qual é o papel do "AWS Certificate Manager"?
 
-A) Gerenciar certificados de usuario
+A) Gerenciar certificados de usuário
 B) Provisionar e gerenciar certificados SSL/TLS
-C) Criar certificados de dominio
+C) Criar certificados de domínio
 D) Gerenciar chaves de criptografia
 
 **Resposta: B**
-**Explicacao:** O ACM provisiona, gerencia e renova certificados SSL/TLS gratuitamente para uso com ELB, CloudFront e API Gateway.
+**Explicação:** O ACM provisiona, gerencia e renova certificados SSL/TLS gratuitamente para uso com ELB, CloudFront e API Gateway.
 
 ---
 
-### Questao 22
-Qual servico da AWS fornece "vulnerability management" para instancias EC2?
+### Questão 22
+Qual serviço da AWS fornece "vulnerability management" para instâncias EC2?
 
 A) AWS GuardDuty
 B) Amazon Inspector
@@ -289,79 +289,79 @@ C) AWS Config
 D) AWS WAF
 
 **Resposta: B**
-**Explicacao:** O Inspector foca em vulnerabilidades em instancias EC2 e aplicacoes containerizadas, analisando_SO, configuracoes e dependencias.
+**Explicação:** O Inspector foca em vulnerabilidades em instâncias EC2 e aplicações containerizadas, analisando_SO, configurações e dependências.
 
 ---
 
-### Questao 23
+### Questão 23
 O AWS RAM (Resource Access Manager) permite:
 
-A) Gerenciar memoria
-B) Compartilhar recursos da AWS entre contas da organizacao
+A) Gerenciar memória
+B) Compartilhar recursos da AWS entre contas da organização
 C) Criar backups
 D) Monitorar custos
 
 **Resposta: B**
-**Explicacao:** O RAM permite compartilhar recursos (subnets, security groups,-prefix lists) entre contas da mesma organizacao, evitando duplicacao.
+**Explicação:** O RAM permite compartilhar recursos (subnets, security groups,-prefix lists) entre contas da mesma organização, evitando duplicação.
 
 ---
 
-### Questao 24
-Qual dos seguintes e um risco de nao usar MFA?
+### Questão 24
+Qual das alternativas apresenta um risco de não usar MFA?
 
 A) Aumento de custos
 B) Maior vulnerabilidade a ataques de credenciais
-C) Reducao de desempenho
+C) Redução de desempenho
 D) Perda de dados
 
 **Resposta: B**
-**Explicacao:** Sem MFA, contas sao mais vulneraveis a ataques de forca bruta, phishing e vazamento de credenciais, pois dependem apenas de senha.
+**Explicação:** Sem MFA, contas são mais vulneráveis a ataques de força bruta, phishing e vazamento de credenciais, pois dependem apenas de senha.
 
 ---
 
-### Questao 25
+### Questão 25
 O AWS Shield Standard fornece:
 
-A) Protecao contra todas as ameacas de rede
-B) Protecao basica contra ataques DDoS mais comuns
-C) Protecao apenas para aplicacoes web
-D) Protecao contra malware
+A) Proteção contra todas as ameaças de rede
+B) Proteção básica contra ataques DDoS mais comuns
+C) Proteção apenas para aplicações web
+D) Proteção contra malware
 
 **Resposta: B**
-**Explicacao:** O Shield Standard e gratuito e fornece protecao basica contra ataques DDoS mais comuns nas camadas 3 e 4.
+**Explicação:** O Shield Standard é gratuito e fornece proteção básica contra ataques DDoS mais comuns nas camadas 3 e 4.
 
 ---
 
-### Questao 26
-Qual e a diferenca entre "encryption at rest" e "encryption in transit"?
+### Questão 26
+Qual é a diferença entre "encryption at rest" e "encryption in transit"?
 
-A) Sao a mesma coisa
+A) São a mesma coisa
 B) At rest protege dados armazenados; in transit protege dados em movimento
-C) At rest e para S3; in transit e para EC2
-D) At rest e gratuito; in transit e pago
+C) At rest é para S3; in transit é para EC2
+D) At rest é gratuito; in transit é pago
 
 **Resposta: B**
-**Explicacao:** Encryption at rest protege dados armazenados (disco, bucket). Encryption in transit protege dados trafegando pela rede (SSL/TLS).
+**Explicação:** Encryption at rest protege dados armazenados (disco, bucket). Encryption in transit protege dados trafegando pela rede (SSL/TLS).
 
 ---
 
-### Questao 27
+### Questão 27
 O AWS Config permite:
 
 A) Criptografar dados
-B) Avaliar conformidade das configuracoes de recursos com politicas
-C) Gerenciar usuarios
+B) Avaliar conformidade das configurações de recursos com políticas
+C) Gerenciar usuários
 D) Criar backups
 
 **Resposta: B**
-**Explicacao:** O Config registra e avalia configuracoes de recursos, verificando conformidade com politicas e regras definidas pelo administrador.
+**Explicação:** O Config registra e avalia configurações de recursos, verificando conformidade com políticas e regras definidas pelo administrador.
 
 ---
 
-## DOMINIO 3: Cloud Technology and Services (34%)
+## DOMÍNIO 3: Cloud Technology and Services (34%)
 
-### Questao 28
-Qual e o servico de armazenamento de bloco da AWS?
+### Questão 28
+Qual é o serviço de armazenamento de bloco da AWS?
 
 A) Amazon S3
 B) Amazon EBS
@@ -369,25 +369,25 @@ C) Amazon EFS
 D) Amazon Glacier
 
 **Resposta: B**
-**Explicacao:** O EBS (Elastic Block Store) fornece armazenamento de bloco persistente e de baixa latencia para instancias EC2.
+**Explicação:** O EBS (Elastic Block Store) fornece armazenamento de bloco persistente e de baixa latência para instâncias EC2.
 
 ---
 
-### Questao 29
+### Questão 29
 O Amazon EFS (Elastic File System) e:
 
 A) Armazenamento de blocos
 B) Sistema de arquivos compartilhado (NFS)
 C) Armazenamento de objetos
-D) Servico de backup
+D) Serviço de backup
 
 **Resposta: B**
-**Explicacao:** O EFS fornece um sistema de arquivos NFS compartilhado, permitindo que multiplas instancias EC2 acessem os mesmos dados simultaneamente.
+**Explicação:** O EFS fornece um sistema de arquivos NFS compartilhado, permitindo que múltiplas instâncias EC2 acessem os mesmos dados simultaneamente.
 
 ---
 
-### Questao 30
-Qual servico da AWS permite executar funcoes sem gerenciar servidores?
+### Questão 30
+Qual serviço da AWS permite executar funções sem gerenciar servidores?
 
 A) Amazon EC2
 B) AWS Lambda
@@ -395,11 +395,11 @@ C) Amazon ECS
 D) Amazon Lightsail
 
 **Resposta: B**
-**Explicacao:** O Lambda e o principal servico serverless da AWS, executando codigo em resposta a eventos sem necessidade de provisionar servidores.
+**Explicação:** O Lambda é o principal serviço serverless da AWS, executando código em resposta a eventos sem necessidade de provisionar servidores.
 
 ---
 
-### Questao 31
+### Questão 31
 O Amazon RDS suporta quais bancos de dados relacionais?
 
 A) Apenas MySQL
@@ -408,12 +408,12 @@ C) Apenas PostgreSQL
 D) Apenas Oracle
 
 **Resposta: B**
-**Explicacao:** O RDS suporta multiplos motores de banco de dados relacional, incluindo Aurora (criado pela AWS), MySQL, PostgreSQL, Oracle e SQL Server.
+**Explicação:** O RDS suporta múltiplos motores de banco de dados relacional, incluindo Aurora (criado pela AWS), MySQL, PostgreSQL, Oracle e SQL Server.
 
 ---
 
-### Questao 32
-Qual e o servico de DNS da AWS?
+### Questão 32
+Qual é o serviço de DNS da AWS?
 
 A) Amazon Route 53
 B) Amazon CloudFront
@@ -421,25 +421,25 @@ C) AWS Direct Connect
 D) Amazon VPC
 
 **Resposta: A**
-**Explicacao:** O Route 53 e um servico DNS que roteia usuarios para aplicacoes, traduzindo nomes de dominio em enderecos IP.
+**Explicação:** O Route 53 é um serviço DNS que roteia usuários para aplicações, traduzindo nomes de domínio em endereços IP.
 
 ---
 
-### Questao 33
-O Amazon CloudFront e frequentemente usado em conjunto com:
+### Questão 33
+O Amazon CloudFront é frequentemente usado em conjunto com:
 
-A) Amazon S3 (para conteudo estatico)
+A) Amazon S3 (para conteúdo estático)
 B) Amazon RDS
 C) AWS Lambda
 D) Amazon DynamoDB
 
 **Resposta: A**
-**Explicacao:** O CloudFront distribui conteudo do S3 (e outros origens) globalmente, acelerando a entrega para usuarios via edge locations.
+**Explicação:** O CloudFront distribui conteúdo do S3 (e outros origens) globalmente, acelerando a entrega para usuários via edge locations.
 
 ---
 
-### Questao 34
-Qual servico da AWS permite criar "streaming data" em tempo real?
+### Questão 34
+Qual serviço da AWS permite criar "streaming data" em tempo real?
 
 A) Amazon Kinesis
 B) Amazon S3
@@ -447,25 +447,25 @@ C) Amazon RDS
 D) Amazon EBS
 
 **Resposta: A**
-**Explicacao:** O Kinesis permite coletar, processar e analisar dados de streaming em tempo real, ideal para IoT, logs e metricas.
+**Explicação:** O Kinesis permite coletar, processar e analisar dados de streaming em tempo real, ideal para IoT, logs e métricas.
 
 ---
 
-### Questao 35
-O AWS Glue e um servico de:
+### Questão 35
+O AWS Glue é um serviço de:
 
-A) Computacao
+A) Computação
 B) ETL (Extract, Transform, Load) gerenciado
 C) Armazenamento
 D) Rede
 
 **Resposta: B**
-**Explicacao:** O Glue e um servico de ETL gerenciado que facilita a preparacao de dados para analise, integrando-se com S3, RDS e outros fontes de dados.
+**Explicação:** O Glue é um serviço de ETL gerenciado que facilita a preparação de dados para análise, integrando-se com S3, RDS e outros fontes de dados.
 
 ---
 
-### Questao 36
-Qual dos seguintes e um servico de "message queue" da AWS?
+### Questão 36
+Qual das alternativas apresenta um serviço de "message queue" da AWS?
 
 A) Amazon SNS
 B) Amazon SQS
@@ -473,25 +473,25 @@ C) Amazon S3
 D) Amazon EC2
 
 **Resposta: B**
-**Explicacao:** O SQS e um servico de fila de mensagens que permite desacoplar componentes de aplicacoes distribuidas de forma confiavel.
+**Explicação:** O SQS é um serviço de fila de mensagens que permite desacoplar componentes de aplicações distribuídas de forma confiável.
 
 ---
 
-### Questao 37
-O Amazon SNS e um servico de:
+### Questão 37
+O Amazon SNS é um serviço de:
 
 A) Fila de mensagens
-B) Notificacoes pub/sub
+B) Notificações pub/sub
 C) Armazenamento
 D) Banco de dados
 
 **Resposta: B**
-**Explicacao:** O SNS e um servico de notificacoes pub/sub que permite enviar mensagens para assinantes via push, SMS, e-mail ou Lambda.
+**Explicação:** O SNS é um serviço de notificações pub/sub que permite enviar mensagens para assinantes via push, SMS, e-mail ou Lambda.
 
 ---
 
-### Questao 38
-Qual servico da AWS permite executar containers sem gerenciar infraestrutura?
+### Questão 38
+Qual serviço da AWS permite executar contêineres sem gerenciar infraestrutura?
 
 A) Amazon EC2
 B) AWS Fargate
@@ -499,25 +499,25 @@ C) Amazon S3
 D) Amazon RDS
 
 **Resposta: B**
-**Explicacao:** O Fargate e um mecanismo de compute serverless para containers que elimina a necessidade de gerenciar instancias EC2 para rodar containers.
+**Explicação:** O Fargate é um mecanismo de compute serverless para contêineres que elimina a necessidade de gerenciar instâncias EC2 para rodar contêineres.
 
 ---
 
-### Questao 39
+### Questão 39
 O Amazon DynamoDB suporta:
 
 A) Apenas consultas SQL
 B) Chave-valor e documentos (JSON)
-C) Apenas dados binarios
+C) Apenas dados binários
 D) Apenas dados tabulares
 
 **Resposta: B**
-**Explicacao:** O DynamoDB suporta modelos de dados chave-valor e documento (JSON), oferecendo flexibilidade para diferentes tipos de aplicacoes.
+**Explicação:** O DynamoDB suporta modelos de dados chave-valor e documento (JSON), oferecendo flexibilidade para diferentes tipos de aplicações.
 
 ---
 
-### Questao 40
-Qual servico da AWS e usado para "data lake" na nuvem?
+### Questão 40
+Qual serviço da AWS é usado para "data lake" na nuvem?
 
 A) Amazon S3 + AWS Lake Formation
 B) Amazon RDS
@@ -525,25 +525,25 @@ C) Amazon EC2
 D) AWS Lambda
 
 **Resposta: A**
-**Explicacao:** O S3 fornece armazenamento escalavel para data lakes, enquanto o Lake Formation facilita a configuracao e gerenciamento de data lakes seguros.
+**Explicação:** O S3 fornece armazenamento escalável para data lakes, enquanto o Lake Formation facilita a configuração e gerenciamento de data lakes seguros.
 
 ---
 
-### Questao 41
-O Amazon ElastiCache e ideal para:
+### Questão 41
+O Amazon ElastiCache é ideal para:
 
 A) Armazenamento de longo prazo
-B) Cache de dados para reduzir latencia de consultas ao banco de dados
+B) Cache de dados para reduzir latência de consultas ao banco de dados
 C) Backup de dados
-D) Execucao de aplicacoes
+D) Execução de aplicações
 
 **Resposta: B**
-**Explicacao:** O ElastiCache armazena dados em memoria (Redis/Memcached), reduzindo a necessidade de acessar o banco de dados repetidamente.
+**Explicação:** O ElastiCache armazena dados em memória (Redis/Memcached), reduzindo a necessidade de acessar o banco de dados repetidamente.
 
 ---
 
-### Questao 42
-Qual servico da AWS permite criar "chatbots"?
+### Questão 42
+Qual serviço da AWS permite criar "chatbots"?
 
 A) Amazon Lex
 B) Amazon S3
@@ -551,25 +551,25 @@ C) Amazon RDS
 D) Amazon EC2
 
 **Resposta: A**
-**Explicacao:** O Amazon Lex permite criar chatbots usando processamento de linguagem natural, integrando-se com Lambda e outros servicos.
+**Explicação:** O Amazon Lex permite criar chatbots usando processamento de linguagem natural, integrando-se com Lambda e outros serviços.
 
 ---
 
-### Questao 43
-O AWS CodeDeploy e usado para:
+### Questão 43
+O AWS CodeDeploy é usado para:
 
-A) Armazenar codigo-fonte
-B) Automatizar implantacao de codigo em instancias e containers
+A) Armazenar código-fonte
+B) Automatizar implantação de código em instâncias e contêineres
 C) Monitorar custos
-D) Gerenciar usuarios
+D) Gerenciar usuários
 
 **Resposta: B**
-**Explicacao:** O CodeDeploy automatiza implantacoes de codigo, reduzindo o risco de erros manuais e permitendo implantacoes progressivas.
+**Explicação:** O CodeDeploy automatiza implantações de código, reduzindo o risco de erros manuais e permitindo implantações progressivas.
 
 ---
 
-### Questao 44
-Qual dos seguintes e um servico de "monitoramento de rede"?
+### Questão 44
+Qual das alternativas apresenta um serviço de "monitoramento de rede"?
 
 A) Amazon VPC Flow Logs
 B) AWS CloudTrail
@@ -577,11 +577,11 @@ C) Amazon S3
 D) AWS Lambda
 
 **Resposta: A**
-**Explicacao:** VPC Flow Logs capturam informacoes sobre trafego IP na VPC, ajudando a monitorear e depurar conectividade e seguranca de rede.
+**Explicação:** VPC Flow Logs capturam informações sobre tráfego IP na VPC, ajudando a monitorar e depurar conectividade e segurança de rede.
 
 ---
 
-### Questao 45
+### Questão 45
 O AWS CloudFormation suporta quais linguagens de template?
 
 A) Apenas JSON
@@ -590,12 +590,12 @@ C) Apenas XML
 D) Python
 
 **Resposta: B**
-**Explicacao:** O CloudFormation suporta templates em JSON e YAML, permitindo definir infraestrutura como codigo de forma declarativa.
+**Explicação:** O CloudFormation suporta templates em JSON e YAML, permitindo definir infraestrutura como código de forma declarativa.
 
 ---
 
-### Questao 46
-Qual servico da AWS permite criar "data warehouses" na nuvem?
+### Questão 46
+Qual serviço da AWS permite criar "data warehouses" na nuvem?
 
 A) Amazon Aurora
 B) Amazon Redshift
@@ -603,25 +603,25 @@ C) Amazon DynamoDB
 D) Amazon S3
 
 **Resposta: B**
-**Explicacao:** O Redshift e otimizado para analise de dados e consultas complexas em grandes volumes, funcionando como data warehouse na nuvem.
+**Explicação:** O Redshift é otimizado para análise de dados e consultas complexas em grandes volumes, funcionando como data warehouse na nuvem.
 
 ---
 
-### Questao 47
-O Amazon Athena e diferente do Redshift porque:
+### Questão 47
+O Amazon Athena é diferente do Redshift porque:
 
-A) Athena e para consultas ad-hoc; Redshift e para data warehouse
-B) Athena e mais caro
-C) Redshift e mais flexivel
-D) Nao existe diferenca
+A) Athena é para consultas ad-hoc; Redshift é para data warehouse
+B) Athena é mais caro
+C) Redshift é mais flexível
+D) Não existe diferença
 
 **Resposta: A**
-**Explicacao:** Athena permite consultas SQL interativas diretamente no S3 (ad-hoc), enquanto Redshift e um data warehouse para analises complexas e escalaveis.
+**Explicação:** Athena permite consultas SQL interativas diretamente no S3 (ad-hoc), enquanto Redshift é um data warehouse para análises complexas e escaláveis.
 
 ---
 
-### Questao 48
-Qual servico da AWS permite criar "migracao de banco de dados"?
+### Questão 48
+Qual serviço da AWS permite criar "migração de banco de dados"?
 
 A) AWS Database Migration Service (DMS)
 B) Amazon S3
@@ -629,25 +629,25 @@ C) AWS Lambda
 D) Amazon EC2
 
 **Resposta: A**
-**Explicacao:** O DMS facilita a migracao de bancos de dados para a AWS, suportando homologacao e replicacao continua durante o processo.
+**Explicação:** O DMS facilita a migração de bancos de dados para a AWS, suportando homologação e replicação contínua durante o processo.
 
 ---
 
-### Questao 49
-O AWS Secrets Manager e diferente do Parameter Store porque:
+### Questão 49
+O AWS Secrets Manager é diferente do Parameter Store porque:
 
-A) Sao o mesmo servico
-B) Secrets Manager rotaciona automaticamente segredos; Parameter Store armazena dados de configuracao
-C) Parameter Store e mais caro
-D) Secrets Manager e apenas para bancos de dados
+A) São o mesmo serviço
+B) Secrets Manager rotaciona automaticamente segredos; Parameter Store armazena dados de configuração
+C) Parameter Store é mais caro
+D) Secrets Manager é apenas para bancos de dados
 
 **Resposta: B**
-**Explicacao:** O Secrets Manager e focado em segredos com rotacao automatica, enquanto o Parameter Store (SSM) armazena configuracoes e parametros de forma mais simples.
+**Explicação:** O Secrets Manager é focado em segredos com rotação automática, enquanto o Parameter Store (SSM) armazena configurações e parâmetros de forma mais simples.
 
 ---
 
-### Questao 50
-Qual dos seguintes e um servico de "analytics" para dados de streaming?
+### Questão 50
+Qual das alternativas apresenta um serviço de "analytics" para dados de streaming?
 
 A) Amazon Kinesis Data Analytics
 B) Amazon S3
@@ -655,118 +655,118 @@ C) Amazon RDS
 D) AWS Lambda
 
 **Resposta: A**
-**Explicacao:** O Kinesis Data Analytics permite analisar dados de streaming em tempo real usando SQL ou Apache Flink.
+**Explicação:** O Kinesis Data Analytics permite analisar dados de streaming em tempo real usando SQL ou Apache Flink.
 
 ---
 
-## DOMINIO 4: Billing, Pricing, and Support (12%)
+## DOMÍNIO 4: Billing, Pricing, and Support (12%)
 
-### Questao 51
-Qual e o principal beneficio do "pay-as-you-go"?
+### Questão 51
+Qual é o principal benefício do "pay-as-you-go"?
 
 A) Custo fixo mensal
 B) Flexibilidade para escalar sem investimento antecipado
 C) Desconto garantido de 50%
-D) Todos os servicos sao gratuitos
+D) Todos os serviços são gratuitos
 
 **Resposta: B**
-**Explicacao:** O pay-as-you-go elimina investimento antecipado, permitindo escalar conforme necessidade e pagando apenas pelo que usa.
+**Explicação:** O pay-as-you-go elimina investimento antecipado, permitindo escalar conforme necessidade e pagando apenas pelo que usa.
 
 ---
 
-### Questao 52
-O AWS Budgets e diferente do Cost Explorer porque:
+### Questão 52
+O AWS Budgets é diferente do Cost Explorer porque:
 
-A) Budgets e para visualizar; Cost Explorer e para criar alertas
-B) Budgets cria alertas de custo; Cost Explorer visualiza padroes de custo
-C) Sao o mesmo servico
-D) Budgets e gratuito; Cost Explorer e pago
+A) Budgets é para visualizar; Cost Explorer é para criar alertas
+B) Budgets cria alertas de custo; Cost Explorer visualiza padrões de custo
+C) São o mesmo serviço
+D) Budgets é gratuito; Cost Explorer é pago
 
 **Resposta: B**
-**Explicacao:** Budgets permite definir orcamentos e alertas. Cost Explorer fornece graficos e analises detalhadas de padroes de custo e uso.
+**Explicação:** Budgets permite definir orçamentos e alertas. Cost Explorer fornece gráficos e análises detalhadas de padrões de custo e uso.
 
 ---
 
-### Questao 53
-Qual e o custo do AWS Developer Support?
+### Questão 53
+Qual é o custo do AWS Developer Support?
 
 A) Gratuito
-B) $29/mes (ou baseado em uso)
-C) $100/mes
-D) $500/mes
+B) $29/mês (ou baseado em uso)
+C) $100/mês
+D) $500/mês
 
 **Resposta: B**
-**Explicacao:** O Developer Support tem custo baseado em uso da conta, com suporte via e-mail durante horario comercial e tempo de resposta de 12-24 horas.
+**Explicação:** O Developer Support tem custo baseado em uso da conta, com suporte via e-mail durante horário comercial e tempo de resposta de 12-24 horas.
 
 ---
 
-### Questao 54
-O AWS Cost Anomaly Detection e usado para:
+### Questão 54
+O AWS Cost Anomaly Detection é usado para:
 
 A) Criar backups
-B) Detectar desvios incomuns nos padroes de custo
-C) Gerenciar usuarios
-D) Monitorar seguranca
+B) Detectar desvios incomuns nos padrões de custo
+C) Gerenciar usuários
+D) Monitorar segurança
 
 **Resposta: B**
-**Explicacao:** O Cost Anomaly Detection usa machine learning para identificar desvios nos padroes de custo, enviando alertas quando anomalias sao detectadas.
+**Explicação:** O Cost Anomaly Detection usa machine learning para identificar desvios nós padrões de custo, enviando alertas quando anomalias são detectadas.
 
 ---
 
-### Questao 55
-Qual dos seguintes e um fator de precificacao do Amazon S3?
+### Questão 55
+Qual das alternativas apresenta um fator de precificação do Amazon S3?
 
-A) Tipo de instancia
+A) Tipo de instância
 B) Quantidade de dados armazenados e transferidos
-C) Numero de usuarios
-D) Regiao do usuario
+C) Número de usuários
+D) Região do usuário
 
 **Resposta: B**
-**Explicacao:** O S3 cobra pelo armazenamento, transferencia de dados (egress), requisicoes e recursos adicionais como versionamento e lifecycle policies.
+**Explicação:** O S3 cobra pelo armazenamento, transferência de dados (egress), requisições e recursos adicionais como versionamento e lifecycle policies.
 
 ---
 
-### Questao 56
-O AWS Savings Plans sao mais flexiveis que Reserved Instances porque:
+### Questão 56
+O AWS Savings Plans são mais flexíveis que Reserved Instances porque:
 
-A) Savings Plans sao gratuitos
-B) Savings Plans permitem flexibilidade de instancia, regiao e OS dentro do compromisso
-C) Reserved Instances sao mais baratos
-D) Nao existe diferenca
+A) Savings Plans são gratuitos
+B) Savings Plans permitem flexibilidade de instância, região e OS dentro do compromisso
+C) Reserved Instances são mais baratos
+D) Não existe diferença
 
 **Resposta: B**
-**Explicacao:** Savings Plans oferecem mais flexibilidade que Reserved Instances, permitindo mudar tipo de instancia, regiao e OS enquanto mantem o compromisso de gastos.
+**Explicação:** Savings Plans oferecem mais flexibilidade que Reserved Instances, permitindo mudar tipo de instância, região e OS enquanto mantém o compromisso de gastos.
 
 ---
 
-### Questao 57
-Qual nivel de suporte da AWS fornece "24/7 phone, chat, and email support"?
+### Questão 57
+Qual nível de suporte da AWS fornece "24/7 phone, chat, and e-mail support"?
 
-A) Suporte Basico
+A) Suporte Básico
 B) Suporte Developer
 C) Suporte Business
 D) Suporte Enterprise
 
 **Resposta: C**
-**Explicacao:** O Business Support oferece suporte 24/7 via telefone, chat e e-mail, com tempo de resposta de ate 1 hora para problemas criticos.
+**Explicação:** O Business Support oferece suporte 24/7 via telefone, chat e e-mail, com tempo de resposta de até 1 hora para problemas críticos.
 
 ---
 
-### Questao 58
+### Questão 58
 O AWS Partner Network (APN) e:
 
 A) Uma rede de parceiros de hardware
-B) Um programa que conecta empresas a parceiros especializados em solucoes AWS
-C) Um servico de suporte
-D) Um servico de armazenamento
+B) Um programa que conecta empresas a parceiros especializados em soluções AWS
+C) Um serviço de suporte
+D) Um serviço de armazenamento
 
 **Resposta: B**
-**Explicacao:** O APN conecta empresas a parceiros especializados em consultoria, migracao e desenvolvimento de solucoes na AWS.
+**Explicação:** O APN conecta empresas a parceiros especializados em consultoria, migração e desenvolvimento de soluções na AWS.
 
 ---
 
-### Questao 59
-Qual dos seguintes e um tipo de "Reserved Instance"?
+### Questão 59
+Qual das alternativas apresenta um tipo de "Reserved Instance"?
 
 A) All Upfront
 B) Partial Upfront
@@ -774,51 +774,51 @@ C) No Upfront
 D) Todos acima
 
 **Resposta: D**
-**Explicacao:** As Reserved Instances oferecem tres opcoes de pagamento: All Upfront (maior desconto), Partial Upfront e No Upfront (menor desconto).
+**Explicação:** As Reserved Instances oferecem três opções de pagamento: All Upfront (maior desconto), Partial Upfront e No Upfront (menor desconto).
 
 ---
 
-### Questao 60
-O AWS Service Catalog e usado para:
+### Questão 60
+O AWS Service Catalog é usado para:
 
-A) Criar servicos
-B) Fornecer catalogo de solucoes aprovadas para usuarios da organizacao
+A) Criar serviços
+B) Fornecer catálogo de soluções aprovadas para usuários da organização
 C) Gerenciar custos
-D) Monitorar seguranca
+D) Monitorar segurança
 
 **Resposta: B**
-**Explicacao:** O Service Catalog permite criar e gerenciar catalogos de produtos aprovados, padronizando implantacoes e mantendo governanca.
+**Explicação:** O Service Catalog permite criar e gerenciar catálogos de produtos aprovados, padronizando implantações e mantendo governança.
 
 ---
 
-### Questao 61
-Qual e o principal beneficio do "consolidated billing"?
+### Questão 61
+Qual é o principal benefício do "consolidated billing"?
 
 A) Desconto por volume ao combinar uso entre contas
-B) Reducao de custos fixos
-C) Eliminacao de todos os custos
+B) Redução de custos fixos
+C) Eliminação de todos os custos
 D) Aumento de custos
 
 **Resposta: A**
-**Explicacao:** O consolidated billing combina uso entre contas, desbloqueando descontos por volume e simplificando o faturamento.
+**Explicação:** O consolidated billing combina uso entre contas, desbloqueando descontos por volume e simplificando o faturamento.
 
 ---
 
-### Questao 62
+### Questão 62
 O AWS TrustedAdvisor gratuito fornece:
 
-A) Todas as verificacoes de seguranca
-B) Verificacoes basicas de custo, desempenho e seguranca
-C) Apenas verificacoes de custo
-D) Nenhuma verificacao
+A) Todas as verificações de segurança
+B) Verificações básicas de custo, desempenho e segurança
+C) Apenas verificações de custo
+D) Nenhuma verificação
 
 **Resposta: B**
-**Explicacao:** O TrustedAdvisor basico (gratuito) fornece verificacoes limitadas em custo, desempenho, seguranca e limites de servico.
+**Explicação:** O TrustedAdvisor básico (gratuito) fornece verificações limitadas em custo, desempenho, segurança e limites de serviço.
 
 ---
 
-### Questao 63
-Qual servico da AWS permite criar "cost allocation tags"?
+### Questão 63
+Qual serviço da AWS permite criar "cost allocation tags"?
 
 A) AWS Cost Explorer
 B) AWS Billing
@@ -826,33 +826,33 @@ C) AWS IAM
 D) Amazon S3
 
 **Resposta: B**
-**Explicacao:** A AWS Billing permite ativar cost allocation tags, que categorizam recursos para rastrear custos por projeto, departamento ou ambiente.
+**Explicação:** A AWS Billing permite ativar cost allocation tags, que categorizam recursos para rastreiar custos por projeto, departamento ou ambiente.
 
 ---
 
-### Questao 64
+### Questão 64
 O "AWS Pricing API" permite:
 
-A) Criar servicos
-B) Consultar precos dos servicos da AWS programaticamente
-C) Gerenciar usuarios
-D) Monitorar seguranca
+A) Criar serviços
+B) Consultar preços dos serviços da AWS programaticamente
+C) Gerenciar usuários
+D) Monitorar segurança
 
 **Resposta: B**
-**Explicacao:** O Pricing API fornece acesso programatico a informacoes de preco da AWS, permitindo integrar calculos de custo em ferramentas proprias.
+**Explicação:** O Pricing API fornece acesso programático a informações de preço da AWS, permitindo integrar cálculos de custo em ferramentas próprias.
 
 ---
 
-### Questao 65
-Qual dos seguintes e um "tag" util para gerenciamento de custos?
+### Questão 65
+Qual das alternativas apresenta um "tag" útil para gerenciamento de custos?
 
-A) Ambiente: Producao
+A) Ambiente: produção
 B) Departamento: Marketing
-C) Projeto: Lancamento-2024
+C) Projeto: Lançamento-2024
 D) Todos acima
 
 **Resposta: D**
-**Explicacao:** Tags como Ambiente, Departamento e Projeto ajudam a categorizar e rastrear custos, facilitando a analise e otimizacao de gastos.
+**Explicação:** Tags como Ambiente, Departamento e Projeto ajudam a categorizar e rastreiar custos, facilitando a análise e otimização de gastos.
 
 ---
 
@@ -880,6 +880,6 @@ D) Todos acima
 
 ---
 
-**Pontuacao para aprovacao: 70% (46 acertos de 65 questoes)**
+**Pontuação para aprovação: 70% (46 acertos de 65 questões)**
 
 *Simulado gerado para fins de estudo - AWS Certified Cloud Practitioner (CLF-C02)*

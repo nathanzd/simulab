@@ -6,7 +6,7 @@
   "totalQuestions": 65,
   "recommendedMinutes": 90,
   "passThreshold": 70,
-  "passDescription": "70% (46 acertos de 65 questoes)",
+  "passDescription": "70% (46 acertos de 65 questões)",
   "domains": [
     {
       "name": "Cloud Concepts",
@@ -29,40 +29,40 @@
     {
       "id": 1,
       "domain": "Cloud Concepts",
-      "text": "Qual e a diferenca entre \"agilidade\" e \"elasticidade\" na nuvem?",
+      "text": "Qual é a diferença entre \"agilidade\" e \"elasticidade\" na nuvem?",
       "options": [
         {
           "key": "A",
-          "text": "Agilidade e velocidade para provisionar recursos; elasticidade e ajuste automatico de capacidade"
+          "text": "Agilidade é a velocidade para provisionar recursos; elasticidade e ajuste automático de capacidade"
         },
         {
           "key": "B",
-          "text": "Elasticidade e mais rapida que agilidade"
+          "text": "Elasticidade é mais rápida que agilidade"
         },
         {
           "key": "C",
-          "text": "Agilidade e para custos; elasticidade e para seguranca"
+          "text": "Agilidade é para custos; elasticidade é para segurança"
         },
         {
           "key": "D",
-          "text": "Sao a mesma coisa"
+          "text": "São a mesma coisa"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Agilidade refere-se a velocidade de provisionamento e lancamento de recursos. Elasticidade e a capacidade de ajustar automaticamente a capacidade conforme demanda."
+      "explanation": "Agilidade refere-se à velocidade de provisionamento e lançamento de recursos. Elasticidade é a capacidade de ajustar automaticamente a capacidade conforme demanda."
     },
     {
       "id": 2,
       "domain": "Cloud Concepts",
-      "text": "A \"nuvem privada\" e caracterizada por:",
+      "text": "A \"nuvem privada\" é caracterizada por:",
       "options": [
         {
           "key": "A",
-          "text": "Nao exigir manutencao"
+          "text": "Não exigir manutenção"
         },
         {
           "key": "B",
-          "text": "Ser operada para uso exclusivo de uma unica organizacao"
+          "text": "Ser operada para uso exclusivo de uma única organização"
         },
         {
           "key": "C",
@@ -74,16 +74,16 @@
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Na nuvem privada, a infraestrutura e dedicada a uma unica organizacao, podendo ser hospedada localmente ou por um provedor terceiro."
+      "explanation": "Na nuvem privada, a infraestrutura é dedicada a uma única organização, podendo ser hospedada localmente ou por um provedor terceiro."
     },
     {
       "id": 3,
       "domain": "Cloud Concepts",
-      "text": "Qual dos seguintes e um \"cloud computing deployment model\"?",
+      "text": "Qual das alternativas apresenta um \"cloud computing deployment model\"?",
       "options": [
         {
           "key": "A",
-          "text": "Nuvem hibrida"
+          "text": "Nuvem híbrida"
         },
         {
           "key": "B",
@@ -95,11 +95,11 @@
         },
         {
           "key": "D",
-          "text": "Nuvem publica"
+          "text": "Nuvem pública"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "A AWS reconhece tres modelos de deploy: publica (compartilhada), privada (dedicada) e hibrida (combinacao)."
+      "explanation": "A AWS reconhece três modelos de deploy: pública (compartilhada), privada (dedicada) e híbrida (combinação)."
     },
     {
       "id": 4,
@@ -108,7 +108,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Nao ter custos"
+          "text": "Não ter custos"
         },
         {
           "key": "B",
@@ -116,7 +116,7 @@
         },
         {
           "key": "C",
-          "text": "Pagar por recursos que nao sao utilizados"
+          "text": "Pagar por recursos que não são utilizados"
         },
         {
           "key": "D",
@@ -124,16 +124,16 @@
         }
       ],
       "correctAnswer": "D",
-      "explanation": "O modelo pay-per-use cobra apenas pelo que e efetivamente consumido, eliminando desperdicio e otimizando custos."
+      "explanation": "O modelo pay-per-use cobra apenas pelo que é efetivamente consumido, eliminando desperdício e otimizando custos."
     },
     {
       "id": 5,
       "domain": "Cloud Concepts",
-      "text": "Qual dos seguintes e um \"beneficio economico\" da nuvem?",
+      "text": "Qual das alternativas apresenta um \"benefício econômico\" da nuvem?",
       "options": [
         {
           "key": "A",
-          "text": "Ausencia de CapEx e foco em OpEx variavel"
+          "text": "Ausência de CapEx e foco em OpEx variável"
         },
         {
           "key": "B",
@@ -141,7 +141,7 @@
         },
         {
           "key": "C",
-          "text": "Todos os servicos sao baratos"
+          "text": "Todos os serviços são baratos"
         },
         {
           "key": "D",
@@ -149,7 +149,7 @@
         }
       ],
       "correctAnswer": "A",
-      "explanation": "A nuvem converte CapEx (investimento antecipado) em OpEx (gastos operacionais variaveis), liberando capital para inovacao."
+      "explanation": "A nuvem converte CapEx (investimento antecipado) em OpEx (gastos operacionais variáveis), liberando capital para inovação."
     },
     {
       "id": 6,
@@ -158,7 +158,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Eficiencia de Desempenho"
+          "text": "Eficiência de Desempenho"
         },
         {
           "key": "B",
@@ -166,20 +166,20 @@
         },
         {
           "key": "C",
-          "text": "Seguranca"
+          "text": "Segurança"
         },
         {
           "key": "D",
-          "text": "Otimizacao de Custos"
+          "text": "Otimização de Custos"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Sustentabilidade e o pilar mais recente, focado em minimizar o impacto ambiental dos workloads na nuvem."
+      "explanation": "Sustentabilidade é o pilar mais recente, focado em minimizar o impacto ambiental dos workloads na nuvem."
     },
     {
       "id": 7,
       "domain": "Cloud Concepts",
-      "text": "Qual dos seguintes e um \"design principle\" da AWS?",
+      "text": "Qual das alternativas apresenta um \"design principle\" da AWS?",
       "options": [
         {
           "key": "A",
@@ -187,7 +187,7 @@
         },
         {
           "key": "B",
-          "text": "Implementar automatizacao"
+          "text": "Implementar automatização"
         },
         {
           "key": "C",
@@ -199,7 +199,7 @@
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Os principios de design incluem projetar para falhas, automatizar tarefas e otimizar custos, entre outros."
+      "explanation": "Os princípios de design incluem projetar para falhas, automatizar tarefas e otimizar custos, entre outros."
     },
     {
       "id": 8,
@@ -208,28 +208,28 @@
       "options": [
         {
           "key": "A",
-          "text": "Apenas para aplicacoes web"
+          "text": "Apenas para aplicações web"
         },
         {
           "key": "B",
-          "text": "E necessario gerenciar servidores"
+          "text": "É necessário gerenciar servidores"
         },
         {
           "key": "C",
-          "text": "Nao existem servidores de forma alguma"
+          "text": "Não existem servidores de forma alguma"
         },
         {
           "key": "D",
-          "text": "Ainda existem servidores, mas sao gerenciados pela AWS"
+          "text": "Ainda existem servidores, mas são gerenciados pela AWS"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Serverless nao significa ausencia de servidores, mas sim que a AWS gerencia a infraestrutura, permitindo focar no codigo."
+      "explanation": "Serverless não significa ausência de servidores, mas sim que a AWS gerencia a infraestrutura, permitindo focar no código."
     },
     {
       "id": 9,
       "domain": "Cloud Concepts",
-      "text": "Qual dos seguintes e um \"cloud migration strategy\" do AWS?",
+      "text": "Qual das alternativas apresenta um \"cloud migration strategy\" do AWS?",
       "options": [
         {
           "key": "A",
@@ -249,12 +249,12 @@
         }
       ],
       "correctAnswer": "A",
-      "explanation": "A AWS define multiplas estrategias de migracao: re-hosting, re-platforming, re-architecting, repurchasing e retiring."
+      "explanation": "A AWS define múltiplas estratégias de migração: re-hosting, re-platforming, re-architecting, repurchasing e retiring."
     },
     {
       "id": 10,
       "domain": "Cloud Concepts",
-      "text": "Qual e o \"Global Infrastructure\" da AWS composto por?",
+      "text": "Qual é o \"Global Infrastructure\" da AWS composto por?",
       "options": [
         {
           "key": "A",
@@ -262,7 +262,7 @@
         },
         {
           "key": "B",
-          "text": "Multiplas Regioes e Zonas de Disponibilidade globalmente distribuidas"
+          "text": "Múltiplas regiões e Zonas de Disponibilidade globalmente distribuídas"
         },
         {
           "key": "C",
@@ -270,20 +270,20 @@
         },
         {
           "key": "D",
-          "text": "Apenas paises"
+          "text": "Apenas países"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "A infraestrutura global inclui multiplas regioes geograficas, cada uma com multiplas AZs isoladas, e edge locations para CDN."
+      "explanation": "A infraestrutura global inclui múltiplas regiões geográficas, cada uma com múltiplas AZs isoladas, e edge locations para CDN."
     },
     {
       "id": 11,
       "domain": "Cloud Concepts",
-      "text": "Qual dos seguintes e um \"beneficio\" da computacao em nuvem?",
+      "text": "Qual das alternativas apresenta um \"benefício\" da computação em nuvem?",
       "options": [
         {
           "key": "A",
-          "text": "Seguranca e compliance"
+          "text": "Segurança e compliance"
         },
         {
           "key": "B",
@@ -295,11 +295,11 @@
         },
         {
           "key": "D",
-          "text": "Maior velocidade de inovacao"
+          "text": "Maior velocidade de inovação"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "A nuvem oferece multiplos beneficios: velocidade, flexibilidade, seguranca, compliance, economia e alcance global."
+      "explanation": "A nuvem oferece múltiplos benefícios: velocidade, flexibilidade, segurança, compliance, economia e alcance global."
     },
     {
       "id": 12,
@@ -308,32 +308,32 @@
       "options": [
         {
           "key": "A",
-          "text": "Mover para outra regiao"
+          "text": "Mover para outra região"
         },
         {
           "key": "B",
-          "text": "Aumentar o tamanho de uma instancia"
+          "text": "Aumentar o tamanho de uma instância"
         },
         {
           "key": "C",
-          "text": "Diminuir instancias"
+          "text": "Diminuir instâncias"
         },
         {
           "key": "D",
-          "text": "Adicionar mais instancias para compartilhar carga"
+          "text": "Adicionar mais instâncias para compartilhar carga"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Scaling out adiciona mais instancias para distribuir a carga. Scaling up aumenta o tamanho de uma instancia existente."
+      "explanation": "Scaling out adiciona mais instâncias para distribuir a carga. Scaling up aumenta o tamanho de uma instância existente."
     },
     {
       "id": 13,
       "domain": "Security and Compliance",
-      "text": "Qual e a responsabilidade do CLIENTE no modelo de responsabilidade compartilhada?",
+      "text": "Qual é a responsabilidade do CLIENTE no modelo de responsabilidade compartilhada?",
       "options": [
         {
           "key": "A",
-          "text": "Gerenciar seguranca dos dados e configuracoes na nuvem"
+          "text": "Gerenciar segurança dos dados e configurações na nuvem"
         },
         {
           "key": "B",
@@ -341,7 +341,7 @@
         },
         {
           "key": "C",
-          "text": "Proteger infraestrutura fisica"
+          "text": "Proteger infraestrutura física"
         },
         {
           "key": "D",
@@ -349,12 +349,12 @@
         }
       ],
       "correctAnswer": "A",
-      "explanation": "O cliente e responsavel pela seguranca DOS seus dados, configuracoes de rede, sistema operacional e aplicacoes na nuvem."
+      "explanation": "O cliente é responsável pela segurança DOS seus dados, configurações de rede, sistema operacional e aplicações na nuvem."
     },
     {
       "id": 14,
       "domain": "Security and Compliance",
-      "text": "Qual dos seguintes e um \"IAM policy\" element?",
+      "text": "Qual das alternativas apresenta um \"IAM policy\" element?",
       "options": [
         {
           "key": "A",
@@ -374,12 +374,12 @@
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Uma policy IAM inclui Effect (permitir/negar), Action (acoes permitidas) e Resource (recursos afetados)."
+      "explanation": "Uma policy IAM inclui Effect (permitir/negar), Action (ações permitidas) e Resource (recursos afetados)."
     },
     {
       "id": 15,
       "domain": "Security and Compliance",
-      "text": "O AWS Secrets Manager e ideal para:",
+      "text": "O AWS Secrets Manager é ideal para:",
       "options": [
         {
           "key": "A",
@@ -395,7 +395,7 @@
         },
         {
           "key": "D",
-          "text": "Armazenar dados de usuario"
+          "text": "Armazenar dados de usuário"
         }
       ],
       "correctAnswer": "C",
@@ -404,7 +404,7 @@
     {
       "id": 16,
       "domain": "Security and Compliance",
-      "text": "Qual servico da AWS fornece \"insights\" sobre atividades de seguranca?",
+      "text": "Qual serviço da AWS fornece \"insights\" sobre atividades de segurança?",
       "options": [
         {
           "key": "A",
@@ -424,12 +424,12 @@
         }
       ],
       "correctAnswer": "D",
-      "explanation": "A AWS oferece ecossistema de seguranca: Security Hub (consolidacao), GuardDuty (deteccao) e Detective (investigacao)."
+      "explanation": "A AWS oferece ecossistema de segurança: Security Hub (consolidação), GuardDuty (detecção) e Detective (investigação)."
     },
     {
       "id": 17,
       "domain": "Security and Compliance",
-      "text": "O AWS Certificate Manager e gratuito porque:",
+      "text": "O AWS Certificate Manager é gratuito porque:",
       "options": [
         {
           "key": "A",
@@ -437,28 +437,28 @@
         },
         {
           "key": "B",
-          "text": "E um servico basico"
+          "text": "É um serviço básico"
         },
         {
           "key": "C",
-          "text": "Nao existe"
+          "text": "Não existe"
         },
         {
           "key": "D",
-          "text": "E pago por outros servicos"
+          "text": "É pago por outros serviços"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "O ACM fornece certificados SSL/TLS publicos gratuitamente, integrando-se com ELB, CloudFront e API Gateway."
+      "explanation": "O ACM fornece certificados SSL/TLS públicos gratuitamente, integrando-se com ELB, CloudFront e API Gateway."
     },
     {
       "id": 18,
       "domain": "Security and Compliance",
-      "text": "Qual dos seguintes e um \"compliance control\"?",
+      "text": "Qual das alternativas apresenta um \"compliance control\"?",
       "options": [
         {
           "key": "A",
-          "text": "Controle de acesso baseado em funcao"
+          "text": "Controle de acesso baseado em função"
         },
         {
           "key": "B",
@@ -474,7 +474,7 @@
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Controles de compliance incluem criptografia, controle de acesso, auditoria de logs e monitoramento continuo."
+      "explanation": "Controles de compliance incluem criptografia, controle de acesso, auditoria de logs e monitoramento contínuo."
     },
     {
       "id": 19,
@@ -483,7 +483,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Acesso a partir de enderecos IP maliciosos"
+          "text": "Acesso a partir de endereços IP maliciosos"
         },
         {
           "key": "B",
@@ -495,41 +495,41 @@
         },
         {
           "key": "D",
-          "text": "Movimentacao incomum de dados"
+          "text": "Movimentação incomum de dados"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "O GuardDuty detecta multiplos tipos de ameacas: contas comprometidas, movimentacao suspeita, IPs maliciosos e mais."
+      "explanation": "O GuardDuty detecta múltiplos tipos de ameaças: contas comprometidas, movimentação suspeita, IPs maliciosos e mais."
     },
     {
       "id": 20,
       "domain": "Security and Compliance",
-      "text": "Qual e a funcao do \"AWS Shield Standard\"?",
+      "text": "Qual é a função do \"AWS Shield Standard\"?",
       "options": [
         {
           "key": "A",
-          "text": "Protecao contra malware"
+          "text": "Proteção contra malware"
         },
         {
           "key": "B",
-          "text": "Protecao contra todas as ameacas"
+          "text": "Proteção contra todas as ameaças"
         },
         {
           "key": "C",
-          "text": "Protecao apenas para aplicacoes web"
+          "text": "Proteção apenas para aplicações web"
         },
         {
           "key": "D",
-          "text": "Protecao basica e automatica contra ataques DDoS mais comuns"
+          "text": "Proteção básica e automática contra ataques DDoS mais comuns"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "O Shield Standard e gratuito e fornece protecao automatica contra ataques DDoS nas camadas 3 e 4."
+      "explanation": "O Shield Standard é gratuito e fornece proteção automática contra ataques DDoS nas camadas 3 e 4."
     },
     {
       "id": 21,
       "domain": "Security and Compliance",
-      "text": "Qual dos seguintes e um \"security group rule\"?",
+      "text": "Qual das alternativas apresenta um \"security group rule\"?",
       "options": [
         {
           "key": "A",
@@ -537,7 +537,7 @@
         },
         {
           "key": "B",
-          "text": "Inbound rules (trafego de entrada)"
+          "text": "Inbound rules (tráfego de entrada)"
         },
         {
           "key": "C",
@@ -545,11 +545,11 @@
         },
         {
           "key": "D",
-          "text": "Outbound rules (trafego de saida)"
+          "text": "Outbound rules (tráfego de saída)"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Security groups definem regras para trafego de entrada (inbound) e saida (outbound), controlando o acesso a instancias EC2."
+      "explanation": "Security groups definem regras para tráfego de entrada (inbound) e saída (outbound), controlando o acesso à instâncias EC2."
     },
     {
       "id": 22,
@@ -574,12 +574,12 @@
         }
       ],
       "correctAnswer": "B",
-      "explanation": "O KMS permite criar chaves customer-managed e fornece AWS-managed keys, ambas integradas com servicos da AWS."
+      "explanation": "O KMS permite criar chaves customer-managed e fornece AWS-managed keys, ambas integradas com serviços da AWS."
     },
     {
       "id": 23,
       "domain": "Security and Compliance",
-      "text": "Qual dos seguintes e um \"network isolation\" feature?",
+      "text": "Qual das alternativas apresenta um \"network isolation\" feature?",
       "options": [
         {
           "key": "A",
@@ -599,7 +599,7 @@
         }
       ],
       "correctAnswer": "C",
-      "explanation": "A AWS oferece isolamento de rede em multiplos niveis: VPC (rede virtual), subnets (segmentacao) e security groups (controle de acesso)."
+      "explanation": "A AWS oferece isolamento de rede em múltiplos níveis: VPC (rede virtual), subnets (segmentação) e security groups (controle de acesso)."
     },
     {
       "id": 24,
@@ -608,15 +608,15 @@
       "options": [
         {
           "key": "A",
-          "text": "Dados de cartao de credito no S3"
+          "text": "Dados de cartão de crédito no S3"
         },
         {
           "key": "B",
-          "text": "Dados pessoais identificaveis (PII)"
+          "text": "Dados pessoais identificáveis (PII)"
         },
         {
           "key": "C",
-          "text": "Dados financeiros sensiveis"
+          "text": "Dados financeiros sensíveis"
         },
         {
           "key": "D",
@@ -624,37 +624,37 @@
         }
       ],
       "correctAnswer": "D",
-      "explanation": "O Macie usa machine learning para detectar dados sensiveis como PCI, PII e dados financeiros em buckets S3."
+      "explanation": "O Macie usa machine learning para detectar dados sensíveis como PCI, PII e dados financeiros em buckets S3."
     },
     {
       "id": 25,
       "domain": "Security and Compliance",
-      "text": "Qual e a diferenca entre \"authentication\" e \"authorization\"?",
+      "text": "Qual é a diferença entre \"authentication\" e \"authorization\"?",
       "options": [
         {
           "key": "A",
-          "text": "Authentication identifica quem voce e; authorization define o que voce pode fazer"
+          "text": "Authentication identifica quem você e; authorization define o que você pode fazer"
         },
         {
           "key": "B",
-          "text": "Authentication e para hardware; authorization e para software"
+          "text": "Authentication é para hardware; authorization é para software"
         },
         {
           "key": "C",
-          "text": "Sao a mesma coisa"
+          "text": "São a mesma coisa"
         },
         {
           "key": "D",
-          "text": "Nao existe diferenca"
+          "text": "Não existe diferença"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Authentication verifica identidade (quem voce e). Authorization determina permissoes (o que voce pode fazer)."
+      "explanation": "Authentication verifica identidade (quem você e). Authorization determina permissões (o que você pode fazer)."
     },
     {
       "id": 26,
       "domain": "Security and Compliance",
-      "text": "Qual dos seguintes e um \"IAM best practice\"?",
+      "text": "Qual das alternativas apresenta um \"IAM best practice\"?",
       "options": [
         {
           "key": "A",
@@ -670,41 +670,41 @@
         },
         {
           "key": "D",
-          "text": "Revisar permissoes regularmente"
+          "text": "Revisar permissões regularmente"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Best practices IAM incluem MFA, uso de roles e revisao regular de permissoes para manter seguranca."
+      "explanation": "Best practices IAM incluem MFA, uso de roles e revisão regular de permissões para manter segurança."
     },
     {
       "id": 27,
       "domain": "Security and Compliance",
-      "text": "O AWS Config e diferente do CloudTrail porque:",
+      "text": "O AWS Config é diferente do CloudTrail porque:",
       "options": [
         {
           "key": "A",
-          "text": "Sao o mesmo servico"
+          "text": "São o mesmo serviço"
         },
         {
           "key": "B",
-          "text": "Config e para seguranca; CloudTrail e para custos"
+          "text": "Config é para segurança; CloudTrail é para custos"
         },
         {
           "key": "C",
-          "text": "Config monitora configuracoes; CloudTrail monitora chamadas de API"
+          "text": "Config monitora configurações; CloudTrail monitora chamadas de API"
         },
         {
           "key": "D",
-          "text": "Config e gratuito; CloudTrail e pago"
+          "text": "Config é gratuito; CloudTrail é pago"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Config registra configuracoes de recursos e avaliacao de conformidade. CloudTrail registra chamadas de API para auditoria."
+      "explanation": "Config registra configurações de recursos e avaliação de conformidade. CloudTrail registra chamadas de API para auditoria."
     },
     {
       "id": 28,
       "domain": "Cloud Technology and Services",
-      "text": "Qual e o servico de \"streaming data\" da AWS?",
+      "text": "Qual é o serviço de \"streaming data\" da AWS?",
       "options": [
         {
           "key": "A",
@@ -724,7 +724,7 @@
         }
       ],
       "correctAnswer": "D",
-      "explanation": "O Kinesis permite coletar, processar e analisar dados de streaming em tempo real, como logs, eventos e metricas."
+      "explanation": "O Kinesis permite coletar, processar e analisar dados de streaming em tempo real, como logs, eventos e métricas."
     },
     {
       "id": 29,
@@ -745,7 +745,7 @@
         },
         {
           "key": "D",
-          "text": "Gerenciar usuarios"
+          "text": "Gerenciar usuários"
         }
       ],
       "correctAnswer": "A",
@@ -754,7 +754,7 @@
     {
       "id": 30,
       "domain": "Cloud Technology and Services",
-      "text": "Qual dos seguintes e um servico de \"database\" na AWS?",
+      "text": "Qual das alternativas apresenta um serviço de \"database\" na AWS?",
       "options": [
         {
           "key": "A",
@@ -774,37 +774,37 @@
         }
       ],
       "correctAnswer": "B",
-      "explanation": "A AWS oferece multiplos servicos de banco de dados: RDS (relacional), DynamoDB (NoSQL) e Aurora (relacional gerenciado)."
+      "explanation": "A AWS oferece múltiplos serviços de banco de dados: RDS (relacional), DynamoDB (NoSQL) e Aurora (relacional gerenciado)."
     },
     {
       "id": 31,
       "domain": "Cloud Technology and Services",
-      "text": "O AWS Fargate e diferenciado do ECS porque:",
+      "text": "O AWS Fargate é diferenciado do ECS porque:",
       "options": [
         {
           "key": "A",
-          "text": "ECS e para containers; Fargate e para VMs"
+          "text": "ECS é para contêineres; Fargate é para VMs"
         },
         {
           "key": "B",
-          "text": "Fargate e mais caro"
+          "text": "Fargate é mais caro"
         },
         {
           "key": "C",
-          "text": "Fargate gerencia infraestrutura de containers; ECS nao"
+          "text": "Fargate gerencia infraestrutura de contêineres; ECS não"
         },
         {
           "key": "D",
-          "text": "Sao a mesma coisa"
+          "text": "São a mesma coisa"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "O Fargate é um mecanismo de compute serverless para containers que elimina a necessidade de provisionar e gerenciar instancias EC2."
+      "explanation": "O Fargate é um mecanismo de compute serverless para contêineres que elimina a necessidade de provisionar e gerenciar instâncias EC2."
     },
     {
       "id": 32,
       "domain": "Cloud Technology and Services",
-      "text": "Qual servico da AWS permite criar \"data warehouse\" na nuvem?",
+      "text": "Qual serviço da AWS permite criar \"data warehouse\" na nuvem?",
       "options": [
         {
           "key": "A",
@@ -824,16 +824,16 @@
         }
       ],
       "correctAnswer": "D",
-      "explanation": "O Redshift e otimizado para analise de dados e consultas complexas em grandes volumes, sendo o data warehouse da AWS."
+      "explanation": "O Redshift é otimizado para análise de dados e consultas complexas em grandes volumes, sendo o data warehouse da AWS."
     },
     {
       "id": 33,
       "domain": "Cloud Technology and Services",
-      "text": "O Amazon ElastiCache e ideal para:",
+      "text": "O Amazon ElastiCache é ideal para:",
       "options": [
         {
           "key": "A",
-          "text": "Reducao de latencia via cache em memoria"
+          "text": "Redução de latência via cache em memória"
         },
         {
           "key": "B",
@@ -841,7 +841,7 @@
         },
         {
           "key": "C",
-          "text": "Execucao de aplicacoes"
+          "text": "Execução de aplicações"
         },
         {
           "key": "D",
@@ -849,12 +849,12 @@
         }
       ],
       "correctAnswer": "A",
-      "explanation": "O ElastiCache armazena dados em memoria (Redis/Memcached), reduzindo latencia ao evitar consultas repetidas ao banco de dados."
+      "explanation": "O ElastiCache armazena dados em memória (Redis/Memcached), reduzindo a latência ao evitar consultas repetidas ao banco de dados."
     },
     {
       "id": 34,
       "domain": "Cloud Technology and Services",
-      "text": "Qual dos seguintes e um servico de \"monitoramento\"?",
+      "text": "Qual das alternativas apresenta um serviço de \"monitoramento\"?",
       "options": [
         {
           "key": "A",
@@ -874,16 +874,16 @@
         }
       ],
       "correctAnswer": "B",
-      "explanation": "A AWS oferece ferramentas complementares de monitoramento: CloudWatch (metricas), X-Ray (tracing) e CloudTrail (auditoria)."
+      "explanation": "A AWS oferece ferramentas complementares de monitoramento: CloudWatch (métricas), X-Ray (tracing) e CloudTrail (auditoria)."
     },
     {
       "id": 35,
       "domain": "Cloud Technology and Services",
-      "text": "O AWS Glue e usado para:",
+      "text": "O AWS Glue é usado para:",
       "options": [
         {
           "key": "A",
-          "text": "Computacao"
+          "text": "Computação"
         },
         {
           "key": "B",
@@ -899,12 +899,12 @@
         }
       ],
       "correctAnswer": "C",
-      "explanation": "O Glue facilita preparacao de dados para analise, integrando-se com S3, RDS e outras fontes de dados."
+      "explanation": "O Glue facilita preparação de dados para análise, integrando-se com S3, RDS e outras fontes de dados."
     },
     {
       "id": 36,
       "domain": "Cloud Technology and Services",
-      "text": "Qual servico da AWS permite criar \"websockets\"?",
+      "text": "Qual serviço da AWS permite criar \"websockets\"?",
       "options": [
         {
           "key": "A",
@@ -924,7 +924,7 @@
         }
       ],
       "correctAnswer": "D",
-      "explanation": "O API Gateway suporta APIs WebSocket, permitindo comunicacao bidirecional em tempo real entre clientes e servidores."
+      "explanation": "O API Gateway suporta APIs WebSocket, permitindo comunicação bidirecional em tempo real entre clientes e servidores."
     },
     {
       "id": 37,
@@ -933,11 +933,11 @@
       "options": [
         {
           "key": "A",
-          "text": "Servicos da AWS e aplicacoes SaaS"
+          "text": "Serviços da AWS e aplicações SaaS"
         },
         {
           "key": "B",
-          "text": "Apenas servicos da AWS"
+          "text": "Apenas serviços da AWS"
         },
         {
           "key": "C",
@@ -949,12 +949,12 @@
         }
       ],
       "correctAnswer": "A",
-      "explanation": "O EventBridge integra com servicos da AWS e parceiros SaaS, permitindo automatizar fluxos de trabalho baseados em eventos."
+      "explanation": "O EventBridge integra com serviços da AWS e parceiros SaaS, permitindo automatizar fluxos de trabalho baseados em eventos."
     },
     {
       "id": 38,
       "domain": "Cloud Technology and Services",
-      "text": "Qual dos seguintes e um servico de \"security analytics\"?",
+      "text": "Qual das alternativas apresenta um serviço de \"security analytics\"?",
       "options": [
         {
           "key": "A",
@@ -974,7 +974,7 @@
         }
       ],
       "correctAnswer": "B",
-      "explanation": "A AWS oferece suite de seguranca: GuardDuty (deteccao), Security Hub (consolidacao) e Detective (investigacao)."
+      "explanation": "A AWS oferece suíte de segurança: GuardDuty (detecção), Security Hub (consolidação) e Detective (investigação)."
     },
     {
       "id": 39,
@@ -999,12 +999,12 @@
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Step Functions orquestra workflows complexos com logica condicional, paralelismo e tratamento de erros visualmente."
+      "explanation": "Step Functions orquestra workflows complexos com lógica condicional, paralelismo e tratamento de erros visualmente."
     },
     {
       "id": 40,
       "domain": "Cloud Technology and Services",
-      "text": "Qual servico da AWS e usado para \"data lake\" gerenciado?",
+      "text": "Qual serviço da AWS é usado para \"data lake\" gerenciado?",
       "options": [
         {
           "key": "A",
@@ -1024,7 +1024,7 @@
         }
       ],
       "correctAnswer": "D",
-      "explanation": "A AWS oferece solucao completa para data lakes: S3 (armazenamento), Lake Formation (configuracao), Athena (consultas)."
+      "explanation": "A AWS oferece solução completa para data lakes: S3 (armazenamento), Lake Formation (configuração), Athena (consultas)."
     },
     {
       "id": 41,
@@ -1049,12 +1049,12 @@
         }
       ],
       "correctAnswer": "A",
-      "explanation": "O SageMaker e uma plataforma completa para ML, incluindo ferramentas para construir, treinar, ajustar e implantar modelos."
+      "explanation": "O SageMaker é uma plataforma completa para ML, incluindo ferramentas para construir, treinar, ajustar e implantar modelos."
     },
     {
       "id": 42,
       "domain": "Cloud Technology and Services",
-      "text": "Qual dos seguintes e um servico de \"edge computing\"?",
+      "text": "Qual das alternativas apresenta um serviço de \"edge computing\"?",
       "options": [
         {
           "key": "A",
@@ -1074,16 +1074,16 @@
         }
       ],
       "correctAnswer": "B",
-      "explanation": "A AWS oferece opcoes de edge: Outposts (infraestrutura local), Wavelength (5G) e Snow (dispositivos fisicos)."
+      "explanation": "A AWS oferece opções de edge: Outposts (infraestrutura local), Wavelength (5G) e Snow (dispositivos físicos)."
     },
     {
       "id": 43,
       "domain": "Cloud Technology and Services",
-      "text": "O AWS CodePipeline e usado para:",
+      "text": "O AWS CodePipeline é usado para:",
       "options": [
         {
           "key": "A",
-          "text": "Gerenciar usuarios"
+          "text": "Gerenciar usuários"
         },
         {
           "key": "B",
@@ -1095,7 +1095,7 @@
         },
         {
           "key": "D",
-          "text": "Armazenar codigo-fonte"
+          "text": "Armazenar código-fonte"
         }
       ],
       "correctAnswer": "C",
@@ -1104,7 +1104,7 @@
     {
       "id": 44,
       "domain": "Cloud Technology and Services",
-      "text": "Qual servico da AWS permite criar \"chatbots\"?",
+      "text": "Qual serviço da AWS permite criar \"chatbots\"?",
       "options": [
         {
           "key": "A",
@@ -1124,12 +1124,12 @@
         }
       ],
       "correctAnswer": "D",
-      "explanation": "A AWS oferece Lex (NLU), Chatbot (integracao com Slack/Chime) e Connect (call center) para solucoes de conversa."
+      "explanation": "A AWS oferece Lex (NLU), Chatbot (integração com Slack/Chime) e Connect (call center) para soluções de conversa."
     },
     {
       "id": 45,
       "domain": "Cloud Technology and Services",
-      "text": "O Amazon Connect e um servico de:",
+      "text": "O Amazon Connect é um serviço de:",
       "options": [
         {
           "key": "A",
@@ -1149,12 +1149,12 @@
         }
       ],
       "correctAnswer": "A",
-      "explanation": "O Connect e um servico de call center na nuvem que permite criar experiencia de atendimento ao cliente personalizada."
+      "explanation": "O Connect é um serviço de call center na nuvem que permite criar experiência de atendimento ao cliente personalizada."
     },
     {
       "id": 46,
       "domain": "Cloud Technology and Services",
-      "text": "Qual dos seguintes e um servico de \"end user computing\"?",
+      "text": "Qual das alternativas apresenta um serviço de \"end user computing\"?",
       "options": [
         {
           "key": "A",
@@ -1174,7 +1174,7 @@
         }
       ],
       "correctAnswer": "B",
-      "explanation": "A AWS oferece solucoes de desktop virtual (WorkSpaces), streaming de aplicacoes (AppStream) e navegador gerenciado (WorkSpaces Web)."
+      "explanation": "A AWS oferece soluções de desktop virtual (WorkSpaces), streaming de aplicações (AppStream) e navegador gerenciado (WorkSpaces Web)."
     },
     {
       "id": 47,
@@ -1183,7 +1183,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Gerenciar usuarios"
+          "text": "Gerenciar usuários"
         },
         {
           "key": "B",
@@ -1191,7 +1191,7 @@
         },
         {
           "key": "C",
-          "text": "Gerenciar transferencias de arquivo via SFTP, FTP e FTPS"
+          "text": "Gerenciar transferências de arquivo via SFTP, FTP e FTPS"
         },
         {
           "key": "D",
@@ -1199,12 +1199,12 @@
         }
       ],
       "correctAnswer": "C",
-      "explanation": "O Transfer Family fornece transferencia de arquivo gerenciada via protocolos SFTP, FTP e FTPS diretamente para S3."
+      "explanation": "O Transfer Family fornece transferência de arquivo gerenciada via protocolos SFTP, FTP e FTPS diretamente para S3."
     },
     {
       "id": 48,
       "domain": "Cloud Technology and Services",
-      "text": "Qual servico da AWS e usado para \"IoT analytics\"?",
+      "text": "Qual serviço da AWS é usado para \"IoT analytics\"?",
       "options": [
         {
           "key": "A",
@@ -1224,20 +1224,20 @@
         }
       ],
       "correctAnswer": "D",
-      "explanation": "O IoT Analytics e um servico dedicado para analise de dados de dispositivos IoT, facilitando processamento e visualizacao."
+      "explanation": "O IoT Analytics é um serviço dedicado para análise de dados de dispositivos IoT, facilitando processamento e visualização."
     },
     {
       "id": 49,
       "domain": "Cloud Technology and Services",
-      "text": "O Amazon Lookout for Vision e um servico de:",
+      "text": "O Amazon Lookout for Vision é um serviço de:",
       "options": [
         {
           "key": "A",
-          "text": "Visao computacional para detectar anomalias em imagens"
+          "text": "Visão computacional para detectar anomalias em imagens"
         },
         {
           "key": "B",
-          "text": "Processamento de video"
+          "text": "Processamento de vídeo"
         },
         {
           "key": "C",
@@ -1249,12 +1249,12 @@
         }
       ],
       "correctAnswer": "A",
-      "explanation": "O Lookout for Vision usa machine learning para detectar anomalias e defeitos em imagens, util para controle de qualidade."
+      "explanation": "O Lookout for Vision usa machine learning para detectar anomalias e defeitos em imagens, útil para controle de qualidade."
     },
     {
       "id": 50,
       "domain": "Cloud Technology and Services",
-      "text": "Qual dos seguintes e um \"analytics service\" para dados nao estruturados?",
+      "text": "Qual das alternativas apresenta um \"analytics service\" para dados não estruturados?",
       "options": [
         {
           "key": "A",
@@ -1274,12 +1274,12 @@
         }
       ],
       "correctAnswer": "B",
-      "explanation": "A AWS oferece: Comprehend (NLP), Textract (extracao de texto de documentos) e Transcribe (conversao de audio em texto)."
+      "explanation": "A AWS oferece: Comprehend (NLP), Textract (extração de texto de documentos) e Transcribe (conversão de áudio em texto)."
     },
     {
       "id": 51,
       "domain": "Billing, Pricing, and Support",
-      "text": "Qual e o modelo de cobranca do Amazon S3?",
+      "text": "Qual é o modelo de cobrança do Amazon S3?",
       "options": [
         {
           "key": "A",
@@ -1291,15 +1291,15 @@
         },
         {
           "key": "C",
-          "text": "Pago por dados armazenados, transferidos e requisicoes"
+          "text": "Pago por dados armazenados, transferidos e requisições"
         },
         {
           "key": "D",
-          "text": "Pago por conexao"
+          "text": "Pago por conexão"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "O S3 cobra por armazenamento, transferencia de dados (egress), requisicoes (GET, PUT) e recursos adicionais como versionamento."
+      "explanation": "O S3 cobra por armazenamento, transferência de dados (egress), requisições (GET, PUT) e recursos adicionais como versionamento."
     },
     {
       "id": 52,
@@ -1312,24 +1312,24 @@
         },
         {
           "key": "B",
-          "text": "Configuracoes de rede"
+          "text": "Configurações de rede"
         },
         {
           "key": "C",
-          "text": "Usuarios IAM"
+          "text": "Usuários IAM"
         },
         {
           "key": "D",
-          "text": "Relatorios customizados com graficos e analises"
+          "text": "Relatórios customizados com gráficos e análises"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "O Cost Explorer permite criar relatorios customizados com graficos, filtros e analises detalhadas de custos e uso."
+      "explanation": "O Cost Explorer permite criar relatórios customizados com gráficos, filtros e análises detalhadas de custos e uso."
     },
     {
       "id": 53,
       "domain": "Billing, Pricing, and Support",
-      "text": "Qual nivel de suporte da AWS fornece \"24/7 access to Cloud Support Associates\"?",
+      "text": "Qual nível de suporte da AWS fornece \"24/7 access to Cloud Support Associates\"?",
       "options": [
         {
           "key": "A",
@@ -1341,7 +1341,7 @@
         },
         {
           "key": "C",
-          "text": "Suporte Basico"
+          "text": "Suporte Básico"
         },
         {
           "key": "D",
@@ -1349,7 +1349,7 @@
         }
       ],
       "correctAnswer": "A",
-      "explanation": "O Business Support oferece suporte 24/7 via telefone, chat e e-mail, com tempo de resposta de ate 1 hora para problemas criticos."
+      "explanation": "O Business Support oferece suporte 24/7 via telefone, chat e e-mail, com tempo de resposta de até 1 hora para problemas críticos."
     },
     {
       "id": 54,
@@ -1366,24 +1366,24 @@
         },
         {
           "key": "C",
-          "text": "Utilizacao de Savings Plans/Reserved Instances"
+          "text": "Utilização de Savings Plans/Reserved Instances"
         },
         {
           "key": "D",
-          "text": "Uso de servicos especificos"
+          "text": "Uso de serviços específicos"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Budgets permite criar alertas para custo, uso de servicos e utilizacao de instancias comprometidas (RI/Savings Plans)."
+      "explanation": "Budgets permite criar alertas para custo, uso de serviços e utilização de instâncias comprometidas (RI/Savings Plans)."
     },
     {
       "id": 55,
       "domain": "Billing, Pricing, and Support",
-      "text": "Qual dos seguintes e um \"beneficio do consolidated billing\"?",
+      "text": "Qual das alternativas apresenta um \"benefício do consolidated billing\"?",
       "options": [
         {
           "key": "A",
-          "text": "Compartilhamento de beneficios entre contas"
+          "text": "Compartilhamento de benefícios entre contas"
         },
         {
           "key": "B",
@@ -1404,27 +1404,27 @@
     {
       "id": 56,
       "domain": "Billing, Pricing, and Support",
-      "text": "O \"AWS Compute Optimizer\" e gratuito porque:",
+      "text": "O \"AWS Compute Optimizer\" é gratuito porque:",
       "options": [
         {
           "key": "A",
-          "text": "E pago por outros servicos"
+          "text": "É pago por outros serviços"
         },
         {
           "key": "B",
-          "text": "E um servico basico"
+          "text": "É um serviço básico"
         },
         {
           "key": "C",
-          "text": "Nao existe"
+          "text": "Não existe"
         },
         {
           "key": "D",
-          "text": "Fornece recomendacoes sem custo adicional"
+          "text": "Fornece recomendações sem custo adicional"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "O Compute Optimizer fornece recomendacoes de otimizacao gratuitamente, ajuda a reduzir custos identificando configuracoes ideais."
+      "explanation": "O Compute Optimizer fornece recomendações de otimização gratuitamente, ajuda a reduzir custos identificando configurações ideais."
     },
     {
       "id": 57,
@@ -1441,7 +1441,7 @@
         },
         {
           "key": "C",
-          "text": "Suporte Basico"
+          "text": "Suporte Básico"
         },
         {
           "key": "D",
@@ -1449,7 +1449,7 @@
         }
       ],
       "correctAnswer": "A",
-      "explanation": "O Enterprise Support inclui Infrastructure Event Management para suporte proativo em eventos de infraestrutura como migracoes."
+      "explanation": "O Enterprise Support inclui Infrastructure Event Management para suporte proativo em eventos de infraestrutura como migrações."
     },
     {
       "id": 58,
@@ -1466,20 +1466,20 @@
         },
         {
           "key": "C",
-          "text": "Comprar e implantar solucoes de terceiros"
+          "text": "Comprar e implantar soluções de terceiros"
         },
         {
           "key": "D",
-          "text": "Gerenciar licencas"
+          "text": "Gerenciar licenças"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "O Marketplace e um catalogo digital para comprar, vender e gerenciar software de terceiros na AWS."
+      "explanation": "O Marketplace é um catálogo digital para comprar, vender e gerenciar software de terceiros na AWS."
     },
     {
       "id": 59,
       "domain": "Billing, Pricing, and Support",
-      "text": "Qual dos seguintes e um \"pricing model\" da AWS?",
+      "text": "Qual das alternativas apresenta um \"pricing model\" da AWS?",
       "options": [
         {
           "key": "A",
@@ -1499,7 +1499,7 @@
         }
       ],
       "correctAnswer": "C",
-      "explanation": "A AWS oferece multiplos modelos de precificacao para diferentes necessidades e casos de uso."
+      "explanation": "A AWS oferece múltiplos modelos de precificação para diferentes necessidades e casos de uso."
     },
     {
       "id": 60,
@@ -1508,28 +1508,28 @@
       "options": [
         {
           "key": "A",
-          "text": "Um backup e concluido"
+          "text": "Um backup é concluído"
         },
         {
           "key": "B",
-          "text": "Um usuario e criado"
+          "text": "Um usuário é criado"
         },
         {
           "key": "C",
-          "text": "Um servico e criado"
+          "text": "Um serviço é criado"
         },
         {
           "key": "D",
-          "text": "Desvios significativos sao detectados nos padroes de custo"
+          "text": "Desvios significativos são detectados nós padrões de custo"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "O Cost Anomaly Detection usa machine learning para identificar desvios nos padroes de custo e enviar alertas automaticamente."
+      "explanation": "O Cost Anomaly Detection usa machine learning para identificar desvios nós padrões de custo e enviar alertas automaticamente."
     },
     {
       "id": 61,
       "domain": "Billing, Pricing, and Support",
-      "text": "Qual e o principal beneficio do \"AWS Organizations\"?",
+      "text": "Qual é o principal benefício do \"AWS Organizations\"?",
       "options": [
         {
           "key": "A",
@@ -1537,11 +1537,11 @@
         },
         {
           "key": "B",
-          "text": "Gerenciar multiplas contas de forma centralizada"
+          "text": "Gerenciar múltiplas contas de forma centralizada"
         },
         {
           "key": "C",
-          "text": "Aplicar politicas de seguranca e custo"
+          "text": "Aplicar políticas de segurança e custo"
         },
         {
           "key": "D",
@@ -1549,24 +1549,24 @@
         }
       ],
       "correctAnswer": "A",
-      "explanation": "O Organizations permite gerenciar multiplas contas, aplicar SCPs e consolidar faturamento de forma centralizada."
+      "explanation": "O Organizations permite gerenciar múltiplas contas, aplicar SCPs e consolidar faturamento de forma centralizada."
     },
     {
       "id": 62,
       "domain": "Billing, Pricing, and Support",
-      "text": "O \"AWS Service Catalog\" e usado para:",
+      "text": "O \"AWS Service Catalog\" é usado para:",
       "options": [
         {
           "key": "A",
-          "text": "Criar servicos"
+          "text": "Criar serviços"
         },
         {
           "key": "B",
-          "text": "Fornecer catalogo de solucoes aprovadas para usuarios"
+          "text": "Fornecer catálogo de soluções aprovadas para usuários"
         },
         {
           "key": "C",
-          "text": "Gerenciar usuarios"
+          "text": "Gerenciar usuários"
         },
         {
           "key": "D",
@@ -1574,20 +1574,20 @@
         }
       ],
       "correctAnswer": "B",
-      "explanation": "O Service Catalog permite criar catalogos de produtos aprovados, padronizando implantacoes e mantendo governanca."
+      "explanation": "O Service Catalog permite criar catálogos de produtos aprovados, padronizando implantações e mantendo governança."
     },
     {
       "id": 63,
       "domain": "Billing, Pricing, and Support",
-      "text": "Qual dos seguintes e um \"tag\" util para compliance?",
+      "text": "Qual das alternativas apresenta um \"tag\" útil para compliance?",
       "options": [
         {
           "key": "A",
-          "text": "Retencao: 7-anos"
+          "text": "Retenção: 7-anos"
         },
         {
           "key": "B",
-          "text": "Dados: sensiveis"
+          "text": "Dados: sensíveis"
         },
         {
           "key": "C",
@@ -1595,28 +1595,28 @@
         },
         {
           "key": "D",
-          "text": "Regulamentacao: GDPR"
+          "text": "Regulamentação: GDPR"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Tags como Regulamentacao, Dados e Retencao ajudam a identificar e gerenciar recursos para fins de compliance."
+      "explanation": "Tags como Regulamentação, Dados e Retenção ajudam a identificar e gerenciar recursos para fins de compliance."
     },
     {
       "id": 64,
       "domain": "Billing, Pricing, and Support",
-      "text": "O \"AWS Pricing API\" e util para:",
+      "text": "O \"AWS Pricing API\" é útil para:",
       "options": [
         {
           "key": "A",
-          "text": "Integrar calculos de custo em ferramentas proprias"
+          "text": "Integrar cálculos de custo em ferramentas próprias"
         },
         {
           "key": "B",
-          "text": "Automatizar decisoes de compra"
+          "text": "Automatizar decisões de compra"
         },
         {
           "key": "C",
-          "text": "Consultar precos programaticamente"
+          "text": "Consultar preços programaticamente"
         },
         {
           "key": "D",
@@ -1624,12 +1624,12 @@
         }
       ],
       "correctAnswer": "D",
-      "explanation": "O Pricing API fornece acesso programatico a precos, util para integrar em ferramentas de orcamento e decisoes de compra."
+      "explanation": "O Pricing API fornece acesso programático a preços, útil para integrar em ferramentas de orçamento e decisões de compra."
     },
     {
       "id": 65,
       "domain": "Billing, Pricing, and Support",
-      "text": "Qual dos seguintes e um \"best practice\" de gerenciamento de custos?",
+      "text": "Qual das alternativas apresenta um \"best practice\" de gerenciamento de custos?",
       "options": [
         {
           "key": "A",
@@ -1637,19 +1637,19 @@
         },
         {
           "key": "B",
-          "text": "Definir orcamentos e alertas"
+          "text": "Definir orçamentos e alertas"
         },
         {
           "key": "C",
-          "text": "Revisar regularmente uso e configuracoes"
+          "text": "Revisar regularmente uso e configurações"
         },
         {
           "key": "D",
-          "text": "Usar tags para alocacao de custos"
+          "text": "Usar tags para alocação de custos"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Best practices incluem usar tags, definir orcamentos, revisar uso regularmente e utilizar ferramentas de otimizacao da AWS."
+      "explanation": "Best practices incluem usar tags, definir orçamentos, revisar uso regularmente e utilizar ferramentas de otimização da AWS."
     }
   ]
 }

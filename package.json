@@ -3,11 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Simulab — simulados de certificacao (AWS, Microsoft, ITIL e mais) com timer, correcao, pontuacao e revisao.",
+  "description": "Simulab — simulados AWS com correção local.",
   "scripts": {
-    "start": "node server.js",
+    "start": "npm --prefix apps/app run web -- --localhost --port 8082",
+    "legacy": "node server.js",
     "convert": "node scripts/convert-md-to-json.js",
     "audit": "node scripts/audit-simulado.mjs",
-    "test": "node --test"
+    "test": "node --test test/*.test.mjs",
+    "build": "npm --prefix apps/app run export"
   }
 }

@@ -18,7 +18,7 @@ function readSim(rel) {
    gabarito, o que garante que o embaralhamento nao alterou o conteudo. */
 function gabaritoDoMarkdown(content) {
   const out = new Map();
-  const blocos = content.split(/^###\s+Questao\s+/m).slice(1);
+  const blocos = content.split(/^###\s+Quest[aã]o\s+/m).slice(1);
   for (const b of blocos) {
     const num = parseInt(/^(\d+)/.exec(b)[1], 10);
     const alternativas = [...b.matchAll(/^([A-D])\)\s*(.+)$/gm)].map((m) => [m[1], m[2].trim()]);
@@ -161,11 +161,11 @@ test('embaralhamento reetiqueta as letras citadas na explicacao', () => {
 
     // alternativa por letra e explicacao, tal como estao no .md do autor
     const original = new Map();
-    for (const b of md.split(/^###\s+Questao\s+/m).slice(1)) {
+    for (const b of md.split(/^###\s+Quest[aã]o\s+/m).slice(1)) {
       const num = parseInt(/^(\d+)/.exec(b)[1], 10);
       const alts = {};
       for (const m of b.matchAll(/^([A-D])\)\s*(.+)$/gm)) alts[m[1]] = m[2].trim();
-      const expl = /\*\*Explicacao:\**\s*(.+)$/im.exec(b);
+      const expl = /\*\*Explica[cç][aã]o:\**\s*(.+)$/im.exec(b);
       original.set(num, { alts, expl: expl ? expl[1].trim() : '' });
     }
 
@@ -237,5 +237,20 @@ test('todos os simulados convertem com total consistente e respostas completas',
       s.questions.every((q) => q.options.length >= 2),
       `${rel}: alternativas insuficientes`,
     );
+  }
+});
+test('conteúdo publicado preserva o texto, o gabarito e as referências da fonte revisada', () => {
+  for (const grupo of ['CCP', 'SAA']) {
+    const pasta = 'Simulados_AWS_' + grupo;
+    for (const nome of fs.readdirSync(path.join(ROOT, pasta)).filter(n => /^Simulado_\d+\.md$/.test(n))) {
+      const id = pasta + '/' + nome.slice(0, -3);
+      const fonte = parseMarkdown(readSim(id + '.md'), { id });
+      const publicado = JSON.parse(readSim('simulados/' + id + '.json'));
+      assert.deepEqual(fonte.warnings, [], id);
+      assert.deepEqual(publicado.questions, fonte.questions, id);
+      assert.deepEqual(publicado.domains, fonte.domains, id);
+      assert.equal(publicado.recommendedMinutes, fonte.recommendedMinutes, id);
+      assert.equal(publicado.passDescription, fonte.passDescription, id);
+    }
   }
 });

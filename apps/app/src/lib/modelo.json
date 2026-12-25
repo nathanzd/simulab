@@ -1,0 +1,20 @@
+{
+  "title": "Fundamentos de redes",
+  "examCode": "REDES-01",
+  "recommendedMinutes": 5,
+  "questions": [
+    {
+      "id": 1,
+      "domain": "Protocolos",
+      "text": "Qual protocolo permite consultar o endereço IP associado a um nome de domínio?",
+      "options": [
+        { "key": "A", "text": "HTTP" },
+        { "key": "B", "text": "DNS" },
+        { "key": "C", "text": "SMTP" },
+        { "key": "D", "text": "FTP" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "O DNS resolve nomes de domínio em endereços IP. O HTTP transfere recursos da Web, o SMTP envia mensagens de e-mail e o FTP transfere arquivos."
+    }
+  ]
+}

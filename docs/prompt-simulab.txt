@@ -1,0 +1,36 @@
+Crie um simulado original para o Simulab sobre [TEMA], com [QUANTIDADE] questões de nível [NÍVEL] e duração de [MINUTOS] minutos. Distribua as questões entre [DOMÍNIOS]. Se faltar algum desses dados, pergunte antes de gerar o arquivo.
+
+Use português do Brasil, com acentuação e concordância revisadas. Crie cenários variados e alternativas plausíveis, sem pistas de tamanho ou repetição. Cada questão deve ter uma única resposta correta. Confira os fatos e o gabarito, distribua as respostas entre as letras e explique por que a correta atende ao enunciado e por que cada distrator falha. Não copie questões de provas oficiais.
+
+Entregue somente um objeto JSON válido em UTF-8, de até 1 MB, pronto para salvar como simulado.json. Não inclua Markdown, comentários ou texto fora do JSON. Use aspas duplas e escape as aspas internas. Siga o modelo abaixo, substituindo o exemplo pelo conteúdo solicitado.
+
+- title é o título do simulado, com até 120 caracteres.
+- examCode identifica o tema ou exame, com até 32 caracteres.
+- recommendedMinutes é um inteiro entre 1 e 600.
+- questions é uma lista de 1 a 200 questões. Use id inteiro positivo e único, de preferência em sequência a partir de 1.
+- domain identifica o domínio da questão em até 100 caracteres. Use o mesmo nome para questões do mesmo domínio.
+- text contém o enunciado em até 5.000 caracteres.
+- options contém de 2 a 6 alternativas distintas. Use quatro por padrão. Cada key é uma letra maiúscula em ordem a partir de A, sem saltos. Cada text tem até 1.500 caracteres.
+- correctAnswer é uma única letra existente em options. explanation é a justificativa em até 6.000 caracteres.
+- Todos os campos do modelo são obrigatórios. Não deixe textos vazios. Valide o JSON e a quantidade de questões antes da entrega.
+
+{
+  "title": "Fundamentos de redes",
+  "examCode": "REDES-01",
+  "recommendedMinutes": 5,
+  "questions": [
+    {
+      "id": 1,
+      "domain": "Protocolos",
+      "text": "Qual protocolo permite consultar o endereço IP associado a um nome de domínio?",
+      "options": [
+        { "key": "A", "text": "HTTP" },
+        { "key": "B", "text": "DNS" },
+        { "key": "C", "text": "SMTP" },
+        { "key": "D", "text": "FTP" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "O DNS resolve nomes de domínio em endereços IP. O HTTP transfere recursos da Web, o SMTP envia mensagens de e-mail e o FTP transfere arquivos."
+    }
+  ]
+}

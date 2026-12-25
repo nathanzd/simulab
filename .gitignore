@@ -81,6 +81,7 @@ tmp/
 *.swp
 .DS_Store
 Thumbs.db
+apps/api/simulab_dev.db*
 desktop.ini
 
 # ---------------------------------------------------------------------------
@@ -109,3 +110,5 @@ coverage/
 #   docs/*.md                      -- plano e decisoes
 #   infra/                         -- docker-compose, Caddyfile, scripts
 # ===========================================================================
+
+/.simulab-anterior/

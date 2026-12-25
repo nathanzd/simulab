@@ -121,14 +121,14 @@ export function parseMarkdown(content, { id = '', sourceFile = '' } = {}) {
   if (codeMatch) res.examCode = codeMatch[1];
 
   const metaMatch = content.match(
-    /^##\s+Total:\s*(\d+)\s+Questoes\s*\|\s*Tempo Recomendado:\s*(\d+)\s*minutos/im,
+    /^##\s+Total:\s*(\d+)\s+Quest[oõ]es\s*\|\s*Tempo Recomendado:\s*(\d+)\s*minutos/im,
   );
   if (metaMatch) {
     res.totalDeclared = parseInt(metaMatch[1], 10);
     res.recommendedMinutes = parseInt(metaMatch[2], 10);
   }
 
-  const passMatch = content.match(/Pontuacao para aprovacao:\s*([^\n*]+)/i);
+  const passMatch = content.match(/Pontua[cç][aã]o para aprova[cç][aã]o:\s*([^\n*]+)/i);
   if (passMatch) {
     res.passDescription = passMatch[1].trim();
     const pct = res.passDescription.match(/(\d+(?:\.\d+)?)\s*%/);
@@ -187,9 +187,9 @@ export function parseMarkdown(content, { id = '', sourceFile = '' } = {}) {
     while (j < lines.length) {
       const l = lines[j].trim();
       const rm = l.match(/^\*\*Resposta:\s*([A-Da-d])/);
-      // o `\**` consome o fecha-negrito de "**Explicacao:**"; sem ele o
+      // o `\**` consome o fecha-negrito de "**Explica[cç][aã]o:**"; sem ele o
       // `(.*)` engolia os asteriscos e a explicacao saia com "** " na frente
-      const em = l.match(/^\*\*Explicacao:\s*\**\s*(.*)$/i);
+      const em = l.match(/^\*\*Explica[cç][aã]o:\s*\**\s*(.*)$/i);
       if (rm) inlineAnswer = rm[1].toUpperCase();
       if (em) inlineExpl = em[1].trim();
       if (rm || em) {
@@ -199,7 +199,7 @@ export function parseMarkdown(content, { id = '', sourceFile = '' } = {}) {
       if (l === '') {
         let k = j;
         while (k < lines.length && lines[k].trim() === '') k++;
-        if (k < lines.length && /^\*\*(Resposta|Explicacao):/i.test(lines[k].trim())) {
+        if (k < lines.length && /^\*\*(Resposta|Explica[cç][aã]o):/i.test(lines[k].trim())) {
           j = k;
           continue;
         }
@@ -214,7 +214,7 @@ export function parseMarkdown(content, { id = '', sourceFile = '' } = {}) {
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i].trim();
 
-    if (/^##\s+Explicacoes\b/i.test(l)) {
+    if (/^##\s+Explica[cç][oõ]es\b/i.test(l)) {
       inExplanations = true;
       continue;
     }
@@ -223,7 +223,7 @@ export function parseMarkdown(content, { id = '', sourceFile = '' } = {}) {
       continue;
     }
 
-    const dm = l.match(/^##\s+DOMINIO\s+\d+:\s*(.+)$/i);
+    const dm = l.match(/^##\s+DOM[IÍ]NIO\s+\d+:\s*(.+)$/i);
     if (dm && !inExplanations) {
       const nm = dm[1].match(/^(.+?)\s+\((\d+(?:\.\d+)?)%\)\s*$/);
       const name = nm ? nm[1].trim() : dm[1].trim();
