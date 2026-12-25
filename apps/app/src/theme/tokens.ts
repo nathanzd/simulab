@@ -75,17 +75,17 @@ export type Tema = {
 export const TEMA_CLARO: Tema = {
   nome: 'claro',
 
-  bg: '#f4f7fb',
+  bg: '#fafaf8',
   surface: '#ffffff',
   surfaceAlt: '#f8fafc',
   border: '#e6ecf3',
   borderForte: '#d3dce8',
-  text: '#1b2436',
+  text: '#17201d',
   textForte: '#111827',
   textMuted: '#667085',
   textFaint: '#94a3b8',
 
-  primary: '#059669',
+  primary: '#047857',
   primaryStrong: '#047857',
   onPrimary: '#ffffff',
   primarySuave: '#ecfdf5',
@@ -110,8 +110,8 @@ export const TEMA_CLARO: Tema = {
 export const TEMA_ESCURO: Tema = {
   nome: 'escuro',
 
-  bg: '#0b1120',
-  surface: '#0f172a',
+  bg: '#101412',
+  surface: '#181d1b',
   surfaceAlt: '#131e33',
   border: '#1e293b',
   borderForte: '#2b3a52',
@@ -179,9 +179,9 @@ export const space = {
  * 6px que eu tinha inventado.
  */
 export const radius = {
-  sm: 10,
-  md: 12,
-  lg: 14,
+  sm: 6,
+  md: 8,
+  lg: 10,
   pill: 999,
 } as const;
 

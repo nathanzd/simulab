@@ -5,26 +5,13 @@ import {
   ThemeProvider,
 } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useFonts } from 'expo-font';
 import { useMemo } from 'react';
 
 import { renderBarraSuperior, renderBarraLanding } from '@/components/BarraSuperior';
 
 import { TemaProvider, useCores } from '@/theme/tema';
 
-export const unstable_settings = {
-  initialRouteName: 'index',
-};
-
 export default function RootLayout() {
-  const [fontesCarregadas] = useFonts({
-    Ionicons: require('@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.ttf'),
-  });
-
-  if (!fontesCarregadas) {
-    return null;
-  }
-
   return (
     <TemaProvider>
 

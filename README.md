@@ -15,9 +15,9 @@ Abra [localhost:8082](http://localhost:8082). Para validar os tipos, execute `np
 
 ## Publicação
 
-O [Simulab no GitHub Pages](https://nathanzd.github.io/simulab/) é atualizado pelo workflow **Publicar Simulab** a cada envio para `main`. O workflow testa o conteúdo e a importação, verifica os tipos e publica apenas o diretório estático. O caminho do site vem da configuração do Pages.
+O [Simulab no GitHub Pages](https://simulab.nathanzd.com/) é atualizado pelo workflow **Publicar Simulab** a cada envio para `main`. O workflow testa o conteúdo e a importação, verifica os tipos e publica apenas o diretório estático. O site usa a raiz do domínio personalizado.
 
-Para reproduzir a exportação do GitHub Pages em PowerShell, execute `$env:SIMULAB_BASE_URL='/simulab'` antes de `npm run build`. Depois, use `Remove-Item Env:SIMULAB_BASE_URL` para voltar ao caminho padrão de desenvolvimento.
+Execute `npm run build` para gerar o site e os redirecionamentos de links antigos em `apps/app/dist`.
 
 Execute `npm run build` na raiz. Publique somente `apps/app/dist/` em uma hospedagem estática com URLs sem extensão, que sirva `/simulados.html` ao acessar `/simulados` e faça o mesmo para as rotas de prática. Os arquivos do backend anterior em `apps/api` não fazem parte da publicação.
 

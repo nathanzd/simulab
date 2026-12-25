@@ -10,6 +10,6 @@
     "convert": "node scripts/convert-md-to-json.js",
     "audit": "node scripts/audit-simulado.mjs",
     "test": "node --test test/*.test.mjs",
-    "build": "npm --prefix apps/app run export"
+    "build": "npm --prefix apps/app run export && node pages.mjs"
   }
 }

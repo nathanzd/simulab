@@ -2,13 +2,12 @@ import Head from 'expo-router/head';
 import { useRouter } from 'expo-router';
 
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { Icone } from '@/components/Icone';
 
 import { DemoProva } from '@/components/DemoProva';
 import { Body, Button, Screen } from '@/components/primitives';
 import { provas as itens } from '@/lib/catalogo';
 import { useCores } from '@/theme/tema';
-import { radius } from '@/theme/tokens';
 
 const exames = [
   ['CLF-C02', 'Cloud Practitioner'],
@@ -29,33 +28,29 @@ export default function Inicio() {
         <meta name="description" content="Pratique para AWS Cloud Practitioner e Solutions Architect – Associate com cronômetro e progresso salvo no dispositivo. Experimente três questões comentadas." />
       </Head>
       <Screen>
-        <LinearGradient colors={cores.gradTopo} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
-          style={[s.hero, compacto && { padding: 20 }]}>
-          <Text style={s.codigo}>CLF-C02   /   SAA-C03</Text>
-          <Text accessibilityRole="header" style={[s.head, compacto && { fontSize: 31, lineHeight: 35 }]}>
+        <View style={s.hero}>
+          <Text style={[s.codigo, { color: cores.textMuted }]}>{itens.length} SIMULADOS   /   {itens.reduce((n, p) => n + p.question_count, 0)} QUESTÕES</Text>
+          <Text accessibilityRole="header" style={[s.head, {color: cores.text}, compacto && { fontSize: 31, lineHeight: 35 }]}>
             Simulados para certificações AWS
           </Text>
-          <Text style={s.resumo}>
+          <Text style={[s.resumo, {color: cores.textMuted}]}>
             Treine com o cronômetro, marque questões para revisar e retome de onde parou neste dispositivo.
           </Text>
           <Pressable accessibilityRole="button" onPress={catalogo}
-            style={({ pressed }) => [s.acao, pressed && { opacity: 0.8 }]}>
-            <Text style={s.label}>Ver simulados →</Text>
+            style={({ pressed }) => [s.acao, {backgroundColor: cores.text}, pressed && { opacity: 0.8 }]}>
+            <Text style={[s.label, {color: cores.bg}]}>Ver simulados</Text>
+            <Icone nome="seta" cor={cores.bg} />
           </Pressable>
-        </LinearGradient>
+        </View>
 
         <Text accessibilityRole="header" style={titulo}>Escolha sua certificação</Text>
-        <Body>Ao finalizar, veja seu percentual de acertos, o desempenho por domínio e a explicação de cada resposta.</Body>
         <View>
             {exames.map(([codigo, nome]) => {
-              const provas = itens.filter(item => item.exam_code === codigo)
-                .sort((a, b) => a.slug.localeCompare(b.slug));
-              const primeira = provas[0];
-              if (!primeira) return null;
+              const provas = itens.filter(item => item.exam_code === codigo);
+              if (!provas.length) return null;
               return (
                 <Pressable key={codigo} accessibilityRole="button"
-                  accessibilityHint="Abre os detalhes do primeiro simulado desta certificação"
-                  onPress={() => router.push({ pathname: '/pratica/[slug]', params: { slug: primeira.slug } })}
+                  onPress={() => router.push({ pathname: '/simulados', params: { exame: codigo } })}
                   style={({ pressed }) => [s.linha, { borderColor: cores.border, opacity: pressed ? 0.7 : 1 }]}>
                   <View style={{ flex: 1, gap: 5 }}>
                     <Text style={[s.codigo, { color: cores.nome === 'claro' ? '#047857' : cores.primary }]}>{codigo}</Text>
@@ -64,7 +59,7 @@ export default function Inicio() {
                       {provas.length} {provas.length === 1 ? 'simulado' : 'simulados'} · {provas.reduce((soma, p) => soma + p.question_count, 0)} questões
                     </Text>
                   </View>
-                  <Text style={{ color: cores.text, fontSize: 24 }}>→</Text>
+                  <Icone nome="seta" cor={cores.text} tamanho={24} />
                 </Pressable>
               );
             })}
@@ -83,12 +78,12 @@ export default function Inicio() {
 }
 
 const s = StyleSheet.create({
-  hero: { padding: 36, borderRadius: radius.lg, gap: 18, alignItems: 'flex-start' },
-  codigo: { color: '#fff', fontSize: 13, fontWeight: '700', letterSpacing: 1.2 },
-  head: { color: '#fff', fontSize: 48, lineHeight: 51, letterSpacing: -1.6, fontWeight: '700', maxWidth: 510 },
-  resumo: { color: '#fff', fontSize: 17, lineHeight: 25, maxWidth: 510 },
-  acao: { backgroundColor: '#fff', paddingHorizontal: 22, paddingVertical: 14, borderRadius: 30 },
-  label: { fontWeight: '700', fontSize: 16, color: '#092921' },
+  hero: { paddingVertical: 30, gap: 18, alignItems: 'flex-start' },
+  codigo: { fontSize: 13, fontWeight: '700', letterSpacing: 1.2 },
+  head: { fontSize: 54, lineHeight: 56, letterSpacing: -1.6, fontWeight: '700', maxWidth: 620 },
+  resumo: { fontSize: 17, lineHeight: 25, maxWidth: 510 },
+  acao: { flexDirection: 'row', gap: 12, alignItems: 'center', paddingHorizontal: 22, paddingVertical: 14, borderRadius: 30 },
+  label: { fontWeight: '700', fontSize: 16 },
   titulo: { fontSize: 26, lineHeight: 31, letterSpacing: -0.9, fontWeight: '700', marginTop: 16 },
   linha: { borderTopWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 18 },
   nome: { fontSize: 19, fontWeight: '600', letterSpacing: -0.5 },

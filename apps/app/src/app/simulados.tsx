@@ -1,16 +1,21 @@
-import { useFocusEffect, useRouter } from 'expo-router';
-import { useCallback, useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { useLocalSearchParams, useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
+import { Pressable, View } from 'react-native';
 import { Screen, Title, Body, Muted, Subtitle, Busca, Button, ConfirmacaoModal, Notice } from '@/components/primitives';
 import { listarImportados, excluirImportado } from '@/lib/importacao';
 import { provas, type PraticaSimulado } from '@/lib/catalogo';
 import { listarProgressos } from '@/lib/progress';
+import { Icone } from '@/components/Icone';
 import { useCores } from '@/theme/tema';
 
 export default function Simulados() {
   const router = useRouter();
   const cores = useCores();
+  const { exame } = useLocalSearchParams<{ exame?: string }>();
   const [busca, setBusca] = useState('');
+  useEffect(() => {
+    setBusca(typeof exame === 'string' ? exame : '');
+  }, [exame]);
   const [salvos, setSalvos] = useState<string[]>([]);
   const [locais, setLocais] = useState<PraticaSimulado[]>([]);
   const [remover, setRemover] = useState<PraticaSimulado>();
@@ -42,9 +47,9 @@ export default function Simulados() {
   }
   return (
     <Screen>
-      <Title>Simulados</Title>
-      <Body>Escolha uma prova e defina o tempo de estudo. Seu progresso fica salvo neste dispositivo.</Body>
-      <Button label="Importar simulado JSON" onPress={() => router.push('/importar')} />
+      <Title>Escolha uma prova</Title>
+      <Body>Defina o tempo de estudo antes de começar. Seu progresso fica salvo neste dispositivo.</Body>
+      <Button variant="secundario" label="Importar simulado JSON" onPress={() => router.push('/importar')} />
       <Busca valor={busca} aoMudar={setBusca} placeholder="Título ou código do exame" />
       {!!erro && <Notice titulo="Armazenamento local">{erro}</Notice>}
       {!!meus.length && <Subtitle>Meus simulados</Subtitle>}
@@ -78,7 +83,7 @@ export default function Simulados() {
                   <Muted>{p.question_count} questões · {p.recommended_minutes} min</Muted>
                   {salvos.includes(p.slug) && <Body>Continuar de onde parei</Body>}
                 </View>
-                <Text style={{ fontSize: 22, color: cores.text }}>→</Text>
+                <Icone nome="seta" cor={cores.text} />
               </Pressable>
             ))}
           </View>
