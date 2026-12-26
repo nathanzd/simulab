@@ -850,6 +850,12 @@ function Opcao({
 // ---------------------------------------------------------------------------
 
 
+const resultados = {
+  correta: { cor: '#047857', nome: 'Correta' },
+  incorreta: { cor: '#b91c1c', nome: 'Incorreta' },
+  branca: { cor: '#626b77', nome: 'Em branco' },
+};
+
 function Revisao({ questoes, respostas, aoRecomecar }: {
   questoes: PraticaQuestao[];
   respostas: Sessao['respostas'];
@@ -859,8 +865,19 @@ function Revisao({ questoes, respostas, aoRecomecar }: {
   const cores = useCores();
   const [filtro, setFiltro] = useState('todas');
   const [indice, setIndice] = useState(0);
+  const inicioQuestao = useRef<View>(null);
+  function irPara(destino: number) {
+    setIndice(destino);
+    if (Platform.OS === 'web') {
+      requestAnimationFrame(() => {
+        const elemento = inicioQuestao.current as unknown as HTMLElement | null;
+        elemento?.scrollIntoView({ block: 'start' });
+      });
+    }
+  }
   const { acertos, erros, brancas, dominios } = corrigir(questoes, respostas);
   const lista = questoes.filter(q => {
+    if (filtro === 'acertos') return respostas[q.id] === q.correctAnswer;
     if (filtro === 'brancas') return !respostas[q.id];
     if (filtro === 'erros') return respostas[q.id] && respostas[q.id] !== q.correctAnswer;
     return true;
@@ -883,9 +900,47 @@ function Revisao({ questoes, respostas, aoRecomecar }: {
         setIndice(0);
       }} opcoes={[
         { chave: 'todas', rotulo: 'Todas' },
+        { chave: 'acertos', rotulo: 'Corretas' },
         { chave: 'erros', rotulo: 'Incorretas' },
         { chave: 'brancas', rotulo: 'Em branco' },
       ]} />
+      {atual && (
+        <>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 14 }}>
+            {Object.values(resultados).map(({ cor, nome }) => (
+              <View key={nome} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                <View style={{ backgroundColor: cor, width: 12, height: 12, borderRadius: 3 }} />
+                <Muted>{nome}</Muted>
+              </View>
+            ))}
+          </View>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 5 }}>
+            {lista.map((q, i) => {
+              const resposta = respostas[q.id];
+              const resultado = !resposta ? resultados.branca
+                : resposta === q.correctAnswer ? resultados.correta : resultados.incorreta;
+              const numero = q.position + 1;
+              return (
+                <Pressable key={q.id} accessibilityRole="button"
+                  accessibilityLabel={`Questão ${numero}, ${resultado.nome}`}
+                  accessibilityState={{ selected: i === indice }}
+                  onPress={() => irPara(i)}
+                  style={({ pressed, hovered }: EstadoPressable) => ({
+                    minWidth: 44, height: 44, padding: 2, borderWidth: 2, borderRadius: 9,
+                    borderColor: i === indice ? cores.text : hovered ? cores.textMuted : 'transparent',
+                    opacity: pressed ? 0.75 : 1,
+                  })}>
+                  <View style={{ backgroundColor: resultado.cor, flex: 1, borderRadius: 5,
+                    alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 }}>
+                    <Text style={{ color: '#fff', fontWeight: '700', fontSize: 14 }}>{numero}</Text>
+                  </View>
+                </Pressable>
+              );
+            })}
+          </View>
+        </>
+      )}
+      <View ref={inicioQuestao} />
       {atual ? (
         <Card>
           <Muted>Questão {atual.position + 1} · {atual.area_label}</Muted>
@@ -924,8 +979,8 @@ function Revisao({ questoes, respostas, aoRecomecar }: {
           <Body>{atual.explanation}</Body>
           <Muted>{indice + 1} de {lista.length} nesta revisão</Muted>
           <Row>
-            <Button label="Anterior" disabled={!indice} onPress={() => setIndice(indice - 1)} variant="secundario" />
-            <Button label="Próxima" disabled={indice + 1 === lista.length} onPress={() => setIndice(indice + 1)} />
+            <Button label="Anterior" disabled={!indice} onPress={() => irPara(indice - 1)} variant="secundario" />
+            <Button label="Próxima" disabled={indice + 1 === lista.length} onPress={() => irPara(indice + 1)} />
           </Row>
         </Card>
       ) : <Muted>Nenhuma questão neste filtro.</Muted>}
