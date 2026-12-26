@@ -856,6 +856,7 @@ function Revisao({ questoes, respostas, aoRecomecar }: {
   aoRecomecar: () => void;
 }) {
   const router = useRouter();
+  const cores = useCores();
   const [filtro, setFiltro] = useState('todas');
   const [indice, setIndice] = useState(0);
   const { acertos, erros, brancas, dominios } = corrigir(questoes, respostas);
@@ -889,13 +890,34 @@ function Revisao({ questoes, respostas, aoRecomecar }: {
         <Card>
           <Muted>Questão {atual.position + 1} · {atual.area_label}</Muted>
           <Body>{atual.text}</Body>
-          {atual.options.map(o => (
-            <View key={o.key} style={{ gap: 4, alignItems: 'flex-start' }}>
-              {o.key === atual.correctAnswer && <Pill tone="sucesso">Resposta correta</Pill>}
-              {o.key === escolha && <Pill>{escolha === atual.correctAnswer ? 'Você acertou' : 'Sua resposta'}</Pill>}
-              <Body>{o.key}. {o.text}</Body>
-            </View>
-          ))}
+          {atual.options.map(o => {
+            const correta = o.key === atual.correctAnswer;
+            const marcada = o.key === escolha;
+            const indicador = correta
+              ? (marcada ? 'Você acertou' : 'Correta')
+              : (marcada ? 'Sua resposta' : null);
+            const sucesso = cores.nome === 'claro' ? cores.primaryStrong : cores.success;
+            const erro = cores.nome === 'claro' ? cores.dangerStrong : cores.danger;
+            const cor = correta ? sucesso : erro;
+            return (
+              <View key={o.key} style={{
+                flexDirection: 'row', alignItems: 'center', gap: 10, padding: 10,
+                borderRadius: 8, borderLeftWidth: 3, borderLeftColor: indicador ? cor : cores.border,
+                backgroundColor: correta ? cores.successSurface : marcada ? cores.dangerSurface : 'transparent',
+              }}>
+                <View style={{ flex: 1, minWidth: 0 }}>
+                  <Body>{o.key}. {o.text}</Body>
+                </View>
+                {indicador && (
+                  <Text accessibilityLabel={correta ? indicador : 'Sua resposta, incorreta'}
+                    style={{ color: cor, fontWeight: '700', fontSize: 14, lineHeight: 19,
+                      maxWidth: '40%', textAlign: 'right' }}>
+                    {correta ? '✓' : '✕'} {indicador}
+                  </Text>
+                )}
+              </View>
+            );
+          })}
           {!escolha && <Muted>Você deixou esta questão em branco.</Muted>}
           <Divider />
           <Subtitle>Explicação</Subtitle>
