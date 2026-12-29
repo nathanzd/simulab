@@ -1,4 +1,5 @@
 import { carregarImportado } from '@/lib/importacao';
+import { setStringAsync } from 'expo-clipboard';
 import { Loading } from '@/components/primitives';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -31,7 +32,7 @@ import {
   Subtitle,
   Title,
 } from '@/components/primitives';
-import { provas, corrigir, type PraticaQuestao, type PraticaSimulado } from '@/lib/catalogo';
+import { provas, corrigir, relatorio, type PraticaQuestao, type PraticaSimulado } from '@/lib/catalogo';
 import {
   type ProgressoPratica,
   carregarProgresso,
@@ -489,7 +490,7 @@ function TelaDePratica({ rota, slug }: { rota: string; slug: string }) {
         )
       ) : (
         <Revisao
-          questoes={questoes}
+          simulado={simulado}
           respostas={sessao.respostas}
           aoRecomecar={() => iniciar(sessaoRef.current.limiteMs)}
         />
@@ -856,14 +857,40 @@ const resultados = {
   branca: { cor: '#626b77', nome: 'Em branco' },
 };
 
-function Revisao({ questoes, respostas, aoRecomecar }: {
-  questoes: PraticaQuestao[];
+function Revisao({ simulado, respostas, aoRecomecar }: {
+  simulado: PraticaSimulado;
   respostas: Sessao['respostas'];
   aoRecomecar: () => void;
 }) {
   const router = useRouter();
   const cores = useCores();
   const [filtro, setFiltro] = useState('todas');
+  const questoes = simulado.questions;
+  const [aviso, setAviso] = useState('');
+  async function exportar() {
+    setAviso('');
+    try {
+      const json = JSON.stringify(relatorio(simulado, respostas), null, 2);
+      if (Platform.OS !== 'web') {
+        if (!await setStringAsync(json)) throw new Error();
+        setAviso('Resultado copiado para a área de transferência.');
+        return;
+      }
+      const url = URL.createObjectURL(new Blob([json], { type: 'application/json;charset=utf-8' }));
+      const link = document.createElement('a');
+      try {
+        link.href = url;
+        link.download = `simulab-${simulado.exam_code.replace(/[^a-z0-9_-]/gi, '-')}-${Date.now()}.json`;
+        document.body.appendChild(link);
+        link.click();
+      } finally {
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+      }
+    } catch {
+      setAviso('Não foi possível exportar o resultado. Tente novamente.');
+    }
+  }
   const [indice, setIndice] = useState(0);
   const inicioQuestao = useRef<View>(null);
   function irPara(destino: number) {
@@ -889,6 +916,10 @@ function Revisao({ questoes, respostas, aoRecomecar }: {
     <>
       <Title>{percentual}% de acerto · {acertos}/{questoes.length}</Title>
       <Body>{erros} {erros === 1 ? "incorreta" : "incorretas"} · {brancas} em branco</Body>
+      <Button variant="secundario" onPress={exportar}
+        label={Platform.OS === 'web' ? 'Baixar resultado em JSON' : 'Copiar resultado em JSON'} />
+      <Muted>Compartilhe o JSON com uma IA para identificar o que revisar. Ele inclui todas as questões, suas respostas e o gabarito comentado. Nada é enviado automaticamente.</Muted>
+      {!!aviso && <Text accessibilityLiveRegion="polite" style={{ color: cores.text }}>{aviso}</Text>}
       <Subtitle>Desempenho por domínio</Subtitle>
       {[...dominios].map(([nome, grupo]) => (
         <BarraDominio key={nome} rotulo={nome} {...grupo} />
